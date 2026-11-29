@@ -4,99 +4,212 @@ rules_version = '2';
 // Assumed Data Model & Architecture
 // ===============================================================
 //
-// Architecture: Server-Only Firestore Access (Zero Client SDK Access)
-//   All reads and writes to Cloud Firestore are executed strictly
-//   server-side from Vercel Functions (api/auth.js, api/state.js,
-//   api/health.js) using the Firebase Admin SDK (firebase-admin).
-//   The Firebase Admin SDK authenticates via Google Cloud IAM service
-//   account credentials and bypasses Security Rules by design.
-//
-//   The browser frontend (index.html) does NOT initialize or use the
-//   client-side Firebase/Firestore SDK; it communicates exclusively with
-//   /api/* endpoints authenticated via HttpOnly session cookies.
-//   Therefore, ALL direct client-side Firestore reads and writes must
-//   be unconditionally denied.
-//
-// Collections managed server-side by firebase-admin:
+// Architecture: Vercel Functions + Firebase Auth + Firestore REST (Spark Free Tier)
+//   Clients authenticate via Firebase Auth (Email/Password or Anonymous) and
+//   Vercel Functions interact with Cloud Firestore over the Firestore REST API
+//   using the caller's Firebase Auth ID token, so these Security Rules are
+//   actively evaluated on every request.
 //
 // Collection: mandilens_users
-// Document ID: auto-generated / user ID
+// Document ID: {userId} (must match Firebase Auth request.auth.uid)
 // Fields:
-//   - id: int/string (required, immutable) - unique user identifier
-//   - name: string (required, >= 2 chars) - user display name
-//   - identifier: string (required, unique, PII) - normalized phone or email
-//   - password_hash: string (required, secret) - scrypt salt:hash
-//   - role: int (required, 0..3) - user role index
-//   - village: string (optional) - user village name
-//   - created_at: timestamp (required, immutable) - account creation time
-//
-// Collection: mandilens_sessions
-// Document ID: opaque session token (64-char hex)
-// Fields:
-//   - token: string (required, secret, immutable) - session bearer token
-//   - user_id: int/string (required, immutable) - reference to mandilens_users
-//   - expires_at: timestamp (required) - session expiration time
-//   - created_at: timestamp (required, immutable) - session creation time
+//   - name: string (required, 2..100 chars) - user display name
+//   - identifier: string (required, immutable, 5..120 chars, PII) - normalized phone or email
+//   - role: int (required, 0..3) - marketplace role (0=Farmer, 1=FPO, 2=Buyer, 3=Transporter)
+//   - village: string (required, 0..120 chars) - user village name (empty string if unset)
+//   - createdAt: string (required, immutable, 10..40 chars) - ISO 8601 creation timestamp
 //
 // Collection: mandilens_state
-// Document ID: "1" (singleton platform state document)
+// Document ID: "current" (singleton shared platform state document)
 // Fields:
-//   - pools_json: map (required) - Grade A / Grade B / FAQ pool aggregates
-//   - deal_json: map|null (optional) - accepted buyer bid summary
+//   - pools: map (required, exact keys ['Grade A', 'Grade B', 'FAQ']) - pool aggregates {f, n, mine}
+//   - deal: map|null (required) - accepted buyer bid summary {i, buyer, price, qty, n} or null
 //   - tk: int (required, 0..2) - truck booking status
 //   - milestone: int (required, 0..4) - delivery/payment milestone
-//   - bid_confirmed: bool (required) - buyer bid confirmation flag
-//   - updated_by: string (required) - actor name
-//   - updated_at: timestamp (required) - last update time
+//   - bid: bool (required) - buyer bid confirmation flag
+//   - updatedBy: string (required, 1..100 chars) - actor display name
+//   - updatedAt: string (required, 10..40 chars) - ISO 8601 last update timestamp
 //
 // Collection: mandilens_audit
-// Document ID: auto-generated audit entry ID
+// Document ID: {auditId} (auto-generated append-only audit entry)
 // Fields:
-//   - id: int/string (required, immutable) - audit entry identifier
-//   - user_id: int/string|null (optional, immutable) - actor user ID
-//   - user_name: string (required, immutable) - actor display name
-//   - action: string (required, immutable) - state transition action name
-//   - details: map (optional, immutable) - request payload metadata
-//   - created_at: timestamp (required, immutable) - audit event time
+//   - userId: string|null (required, immutable) - actor Firebase Auth UID or null for guest
+//   - userName: string (required, immutable, 1..100 chars) - actor display name
+//   - action: string (required, immutable, 1..40 chars) - state transition action name
+//   - details: map (required, immutable, <= 10 keys) - action payload metadata
+//   - createdAtMs: int (required, immutable, > 0) - epoch milliseconds for desc ordering
+//   - createdAt: string (required, immutable, 10..40 chars) - ISO 8601 event timestamp
+//
+// Collection: mandilens_sessions (legacy / server-only if ever present)
+//   Unconditionally denied for all client/REST token reads and writes.
 //
 // ===============================================================
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // -----------------------------------------------------------
-    // Explicit Collection Lockdowns (Defense-in-Depth)
-    // -----------------------------------------------------------
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
 
-    // Contains PII (phone/email identifiers) and scrypt password hashes.
-    // Accessed exclusively by Vercel Function api/auth.js via firebase-admin.
-    match /mandilens_users/{userId} {
-      allow read, write: if false;
+    // Check if the caller is authenticated with Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null;
     }
 
-    // Contains active session tokens linked to user accounts.
-    // Accessed exclusively by Vercel Functions via firebase-admin.
+    // Check if the caller owns the user-scoped document
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify UID hasn't been tampered with on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate required fields exist on the document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate the document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate a string field's type and inclusive length bounds
+    function validStringLen(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in both create and update)
+    // ===============================================================
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['name', 'identifier', 'role', 'village', 'createdAt']) &&
+             data.keys().hasOnly(['name', 'identifier', 'role', 'village', 'createdAt']) &&
+             validStringLen(data.name, 2, 100) &&
+             validStringLen(data.identifier, 5, 120) &&
+             data.role is int && data.role >= 0 && data.role <= 3 &&
+             validStringLen(data.village, 0, 120) &&
+             validStringLen(data.createdAt, 10, 40);
+    }
+
+    function isValidPoolEntry(entry) {
+      return entry is map &&
+             entry.keys().hasAll(['f', 'n', 'mine']) &&
+             entry.keys().hasOnly(['f', 'n', 'mine']) &&
+             entry.f is int && entry.f >= 0 && entry.f <= 200 &&
+             entry.n is int && entry.n >= 0 && entry.n <= 10000 &&
+             entry.mine is int && entry.mine >= 0 && entry.mine <= 200;
+    }
+
+    function isValidPools(pools) {
+      return pools is map &&
+             pools.keys().hasAll(['Grade A', 'Grade B', 'FAQ']) &&
+             pools.keys().hasOnly(['Grade A', 'Grade B', 'FAQ']) &&
+             isValidPoolEntry(pools['Grade A']) &&
+             isValidPoolEntry(pools['Grade B']) &&
+             isValidPoolEntry(pools['FAQ']);
+    }
+
+    function isValidDeal(deal) {
+      return deal == null ||
+             (deal is map &&
+              deal.keys().hasAll(['i', 'buyer', 'price', 'qty', 'n']) &&
+              deal.keys().hasOnly(['i', 'buyer', 'price', 'qty', 'n']) &&
+              deal.i is int && deal.i >= 0 && deal.i <= 10 &&
+              validStringLen(deal.buyer, 1, 100) &&
+              deal.price is int && deal.price >= 0 && deal.price <= 1000000 &&
+              deal.qty is int && deal.qty >= 0 && deal.qty <= 200 &&
+              deal.n is int && deal.n >= 0 && deal.n <= 10000);
+    }
+
+    function isValidState(data) {
+      return data.keys().hasAll(['pools', 'deal', 'tk', 'milestone', 'bid', 'updatedBy', 'updatedAt']) &&
+             data.keys().hasOnly(['pools', 'deal', 'tk', 'milestone', 'bid', 'updatedBy', 'updatedAt']) &&
+             isValidPools(data.pools) &&
+             isValidDeal(data.deal) &&
+             data.tk is int && data.tk >= 0 && data.tk <= 2 &&
+             data.milestone is int && data.milestone >= 0 && data.milestone <= 4 &&
+             data.bid is bool &&
+             validStringLen(data.updatedBy, 1, 100) &&
+             validStringLen(data.updatedAt, 10, 40);
+    }
+
+    function isValidAudit(data) {
+      return data.keys().hasAll(['userId', 'userName', 'action', 'details', 'createdAtMs', 'createdAt']) &&
+             data.keys().hasOnly(['userId', 'userName', 'action', 'details', 'createdAtMs', 'createdAt']) &&
+             (data.userId == null || (data.userId is string && data.userId == request.auth.uid)) &&
+             validStringLen(data.userName, 1, 100) &&
+             validStringLen(data.action, 1, 40) &&
+             data.details is map && data.details.keys().size() <= 10 &&
+             data.createdAtMs is int && data.createdAtMs > 0 &&
+             validStringLen(data.createdAt, 10, 40);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Private user profiles containing PII (phone/email identifier).
+    // Strictly isolated to the owning Firebase Auth user.
+    match /mandilens_users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       uidUnchanged() &&
+                       isValidUser(request.resource.data);
+      allow update: if isOwner(userId) &&
+                       uidNotModified() &&
+                       isValidUser(request.resource.data) &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'name', 'village']) &&
+                       areImmutableFieldsUnchanged(['identifier', 'createdAt']);
+      allow delete: if false;
+    }
+
+    // Shared singleton platform state document ("current").
+    // Publicly readable for initial landing load; authenticated writes only.
+    match /mandilens_state/{stateId} {
+      allow read: if stateId == 'current';
+      allow create: if stateId == 'current' &&
+                       isAuthenticated() &&
+                       isValidState(request.resource.data);
+      allow update: if stateId == 'current' &&
+                       isAuthenticated() &&
+                       isValidState(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Append-only audit log for activity feed.
+    // Publicly readable; authenticated users may append entries for themselves or as guest (userId == null).
+    match /mandilens_audit/{auditId} {
+      allow read: if true;
+      allow create: if isAuthenticated() &&
+                       isValidAudit(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // Legacy session store explicitly locked down.
     match /mandilens_sessions/{sessionId} {
       allow read, write: if false;
     }
 
-    // Singleton shared platform state mutated via validated state transitions.
-    // Accessed exclusively by Vercel Function api/state.js via firebase-admin.
-    match /mandilens_state/{stateId} {
-      allow read, write: if false;
-    }
-
-    // Append-only audit log of state mutations and actor actions.
-    // Accessed exclusively by Vercel Function api/state.js via firebase-admin.
-    match /mandilens_audit/{auditId} {
-      allow read, write: if false;
-    }
-
-    // -----------------------------------------------------------
+    // ===============================================================
     // Default Deny Catch-All
-    // -----------------------------------------------------------
-    // Deny all direct client-side reads and writes across the entire
-    // database, including any unlisted collections or nested subcollections.
+    // ===============================================================
     match /{document=**} {
       allow read, write: if false;
     }

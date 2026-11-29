@@ -3,5 +3,11 @@
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json",
     "location": "asia-south1"
+  },
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "emailPassword": true
+    }
   }
 }
