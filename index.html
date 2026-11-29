@@ -756,7 +756,7 @@ const D={"10 t trucks needed: {0} • {1} km • total freight {2} ({3} per quin
 "Backend & Database connected": ["बैकएंड और डेटाबेस जुड़ा है", "बॅकएंड आणि डेटाबेस जोडलेला आहे", "બેકએન્ડ અને ડેટાબેઝ જોડાયેલ છે", "ବ୍ୟାକଏଣ୍ଡ ଓ ଡାଟାବେସ୍ ସଂଯୁକ୍ତ ଅଛି"],
 "Backend ready • Database setup needed": ["बैकएंड तैयार • डेटाबेस सेटअप बाकी", "बॅकएंड तयार • डेटाबेस सेटअप बाकी", "બેકએન્ડ તૈયાર • ડેટાબેઝ સેટઅપ બાકી", "ବ୍ୟାକଏଣ୍ଡ ପ୍ରସ୍ତୁତ • ଡାଟାବେସ୍ ସେଟଅପ୍ ବାକି"],
 "Checking backend…": ["बैकएंड जाँच रहा है…", "बॅकएंड तपासत आहे…", "બેકએન્ડ તપાસી રહ્યું છે…", "ବ୍ୟାକଏଣ୍ଡ ଯାଞ୍ଚ ହେଉଛି…"],
-"Connect Neon Postgres (DATABASE_URL) in Vercel to save user accounts and pool records across sessions.": ["उपयोगकर्ता खाते और पूल रिकॉर्ड सहेजने के लिए Vercel में Neon Postgres (DATABASE_URL) जोड़ें।", "वापरकर्ता खाती आणि पूल नोंदी जतन करण्यासाठी Vercel मध्ये Neon Postgres (DATABASE_URL) जोडा.", "વપરાશકર્તા ખાતાં અને પૂલ રેકોર્ડ સાચવવા Vercel માં Neon Postgres (DATABASE_URL) જોડો.", "ୟୁଜର୍ ଖାତା ଓ ପୁଲ ରେକର୍ଡ ସଞ୍ଚୟ କରିବାକୁ Vercel ରେ Neon Postgres (DATABASE_URL) ଯୋଡ଼ନ୍ତୁ।"],
+"Connect Firebase Firestore (FIREBASE_SERVICE_ACCOUNT_JSON) in Vercel to save user accounts and pool records across sessions.": ["उपयोगकर्ता खाते और पूल रिकॉर्ड सहेजने के लिए Vercel में Firebase Firestore (FIREBASE_SERVICE_ACCOUNT_JSON) जोड़ें।", "वापरकर्ता खाती आणि पूल नोंदी जतन करण्यासाठी Vercel मध्ये Firebase Firestore (FIREBASE_SERVICE_ACCOUNT_JSON) जोडा.", "વપરાશકર્તા ખાતાં અને પૂલ રેકોર્ડ સાચવવા Vercel માં Firebase Firestore (FIREBASE_SERVICE_ACCOUNT_JSON) જોડો.", "ୟୁଜର୍ ଖାତା ଓ ପୁଲ ରେକର୍ଡ ସଞ୍ଚୟ କରିବାକୁ Vercel ରେ Firebase Firestore (FIREBASE_SERVICE_ACCOUNT_JSON) ଯୋଡ଼ନ୍ତୁ।"],
 "Continue in Demo Mode": ["डेमो मोड में आगे बढ़ें", "डेमो मोडमध्ये पुढे जा", "ડેમો મોડમાં આગળ વધો", "ଡେମୋ ମୋଡରେ ଆଗକୁ ବଢ଼ନ୍ତୁ"],
 "Or explore instantly without signing in:": ["या बिना साइन इन किए तुरंत देखें:", "किंवा साइन इन न करता लगेच पाहा:", "અથવા સાઇન ઇન કર્યા વિના તરત જુઓ:", "କିମ୍ବା ସାଇନ୍ ଇନ୍ ନ କରି ତୁରନ୍ତ ଦେଖନ୍ତୁ:"],
 "Demo guest": ["डेमो अतिथि", "डेमो पाहुणे", "ડેમો મહેમાન", "ଡେମୋ ଅତିଥି"],
@@ -1039,7 +1039,7 @@ return h`<div><nav className="sticky z-20 text-white flex flex-wrap items-center
 <p className="mt-3 text-sm" style=${{color:'rgba(255,255,255,.85)'}}>${L('Access your Farmer, FPO Admin, Buyer, or Transporter workspace with saved pools, bids, and order milestones.')}</p>
 <div className="mt-4 rounded-lg p-3 text-xs font-semibold" style=${{background:'rgba(0,0,0,.22)'}}>
 ${!dbStatus.checked?L('Checking backend…'):dbStatus.connected?'🟢 '+L('Backend & Database connected'):'🟡 '+L('Backend ready • Database setup needed')}
-${dbStatus.checked&&!dbStatus.connected?h`<div className="mt-1 font-normal" style=${{color:'rgba(255,255,255,.8)'}}>${L('Connect Neon Postgres (DATABASE_URL) in Vercel to save user accounts and pool records across sessions.')}</div>`:null}
+${dbStatus.checked&&!dbStatus.connected?h`<div className="mt-1 font-normal" style=${{color:'rgba(255,255,255,.8)'}}>${L('Connect Firebase Firestore (FIREBASE_SERVICE_ACCOUNT_JSON) in Vercel to save user accounts and pool records across sessions.')}</div>`:null}
 </div>
 <div className="mt-6 pt-4 border-t" style=${{borderColor:'rgba(255,255,255,.2)'}}>
 <div className="text-sm font-semibold mb-2">${L('Or explore instantly without signing in:')}</div>

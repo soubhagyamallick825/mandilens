@@ -1,4 +1,4 @@
-import { ensureSchema, getSql, isDbConfigured } from '../lib/db.js';
+import { ensureSeedState, getFirestoreDb, isDbConfigured } from '../lib/db.js';
 
 export async function GET() {
   const dbConfigured = isDbConfigured();
@@ -7,19 +7,20 @@ export async function GET() {
 
   if (dbConfigured) {
     try {
-      const sql = getSql();
-      await ensureSchema(sql);
-      await sql`SELECT 1`;
+      const db = getFirestoreDb();
+      await ensureSeedState(db);
       dbConnected = true;
     } catch (err) {
-      console.error('Health check DB error:', err);
-      dbError = err?.message || 'Database connection failed';
+      console.error('Health check Firestore error:', err);
+      dbError = err?.message || 'Firestore connection failed';
     }
   }
 
   return Response.json({
     ok: true,
     service: 'MandiLens API',
+    provider: 'firebase-firestore',
+    projectId: process.env.FIREBASE_PROJECT_ID || 'mandilens-ps04-825',
     dbConfigured,
     dbConnected,
     dbError,

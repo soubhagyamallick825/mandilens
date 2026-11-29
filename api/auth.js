@@ -1,11 +1,11 @@
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import {
   buildSessionCookie,
-  ensureSchema,
+  getFirestoreDb,
   getSessionUser,
-  getSql,
   isDbConfigured,
   parseCookies,
+  userDocId,
 } from '../lib/db.js';
 
 function hashPassword(password) {
@@ -32,9 +32,8 @@ export async function GET(request) {
     return Response.json({ dbConfigured: false, user: null });
   }
   try {
-    const sql = getSql();
-    await ensureSchema(sql);
-    const user = await getSessionUser(request, sql);
+    const db = getFirestoreDb();
+    const user = await getSessionUser(request, db);
     return Response.json({ dbConfigured: true, user });
   } catch (err) {
     console.error('GET /api/auth error:', err);
@@ -49,7 +48,7 @@ export async function POST(request) {
   if (!isDbConfigured()) {
     return Response.json(
       {
-        error: 'Database not connected yet. Connect Neon Postgres (DATABASE_URL) in Vercel.',
+        error: 'Firebase database not connected yet. Set Firebase Service Account credentials in Vercel.',
         code: 'DB_NOT_CONFIGURED',
       },
       { status: 503 }
@@ -64,14 +63,13 @@ export async function POST(request) {
   }
 
   try {
-    const sql = getSql();
-    await ensureSchema(sql);
+    const db = getFirestoreDb();
     const action = String(body.action || '');
 
     if (action === 'logout') {
       const cookies = parseCookies(request);
       if (cookies.mandilens_sid) {
-        await sql`DELETE FROM mandilens_sessions WHERE token = ${cookies.mandilens_sid}`;
+        await db.collection('mandilens_sessions').doc(cookies.mandilens_sid).delete().catch(() => {});
       }
       return Response.json(
         { ok: true },
@@ -80,7 +78,7 @@ export async function POST(request) {
     }
 
     if (action === 'role') {
-      const user = await getSessionUser(request, sql);
+      const user = await getSessionUser(request, db);
       if (!user) {
         return Response.json({ error: 'Not signed in.' }, { status: 401 });
       }
@@ -88,13 +86,8 @@ export async function POST(request) {
       if (!Number.isInteger(nextRole) || nextRole < 0 || nextRole > 3) {
         return Response.json({ error: 'Invalid role.' }, { status: 400 });
       }
-      const updated = await sql`
-        UPDATE mandilens_users
-        SET role = ${nextRole}
-        WHERE id = ${user.id}
-        RETURNING id, name, identifier, role, village
-      `;
-      return Response.json({ user: updated[0] });
+      await db.collection('mandilens_users').doc(user.id).update({ role: nextRole });
+      return Response.json({ user: { ...user, role: nextRole } });
     }
 
     const identifier = normalizeIdentifier(body.identifier);
@@ -115,29 +108,38 @@ export async function POST(request) {
         return Response.json({ error: 'Password must be at least 6 characters.' }, { status: 400 });
       }
 
-      const existing = await sql`
-        SELECT id FROM mandilens_users WHERE identifier = ${identifier} LIMIT 1
-      `;
-      if (existing.length > 0) {
-        return Response.json(
-          { error: 'An account already exists for this phone number or email. Please sign in.' },
-          { status: 409 }
-        );
+      const uid = userDocId(identifier);
+      const userRef = db.collection('mandilens_users').doc(uid);
+      const passwordHash = hashPassword(password);
+      const nowIso = new Date().toISOString();
+
+      try {
+        await userRef.create({
+          name,
+          identifier,
+          passwordHash,
+          role,
+          village,
+          createdAt: nowIso,
+        });
+      } catch (createErr) {
+        if (createErr?.code === 6 || /ALREADY_EXISTS/i.test(String(createErr?.message || ''))) {
+          return Response.json(
+            { error: 'An account already exists for this phone number or email. Please sign in.' },
+            { status: 409 }
+          );
+        }
+        throw createErr;
       }
 
-      const passwordHash = hashPassword(password);
-      const inserted = await sql`
-        INSERT INTO mandilens_users (name, identifier, password_hash, role, village)
-        VALUES (${name}, ${identifier}, ${passwordHash}, ${role}, ${village})
-        RETURNING id, name, identifier, role, village
-      `;
-      const user = inserted[0];
+      const user = { id: uid, name, identifier, role, village };
       const token = randomBytes(32).toString('hex');
       const maxAge = 60 * 60 * 24 * 30;
-      await sql`
-        INSERT INTO mandilens_sessions (token, user_id, expires_at)
-        VALUES (${token}, ${user.id}, NOW() + INTERVAL '30 days')
-      `;
+      await db.collection('mandilens_sessions').doc(token).set({
+        userId: uid,
+        expiresAtMs: Date.now() + maxAge * 1000,
+        createdAt: nowIso,
+      });
 
       return Response.json(
         { user },
@@ -149,29 +151,26 @@ export async function POST(request) {
       if (!identifier || !password) {
         return Response.json({ error: 'Enter both phone/email and password.' }, { status: 400 });
       }
-      const rows = await sql`
-        SELECT id, name, identifier, password_hash, role, village
-        FROM mandilens_users
-        WHERE identifier = ${identifier}
-        LIMIT 1
-      `;
-      const row = rows[0];
-      if (!row || !verifyPassword(password, row.password_hash)) {
+      const uid = userDocId(identifier);
+      const snap = await db.collection('mandilens_users').doc(uid).get();
+      const row = snap.exists ? snap.data() : null;
+      if (!row || !verifyPassword(password, row.passwordHash)) {
         return Response.json({ error: 'Invalid phone/email or password.' }, { status: 401 });
       }
       const user = {
-        id: row.id,
+        id: snap.id,
         name: row.name,
         identifier: row.identifier,
-        role: row.role,
-        village: row.village,
+        role: row.role ?? 0,
+        village: row.village || '',
       };
       const token = randomBytes(32).toString('hex');
       const maxAge = 60 * 60 * 24 * 30;
-      await sql`
-        INSERT INTO mandilens_sessions (token, user_id, expires_at)
-        VALUES (${token}, ${user.id}, NOW() + INTERVAL '30 days')
-      `;
+      await db.collection('mandilens_sessions').doc(token).set({
+        userId: snap.id,
+        expiresAtMs: Date.now() + maxAge * 1000,
+        createdAt: new Date().toISOString(),
+      });
       return Response.json(
         { user },
         { headers: { 'Set-Cookie': buildSessionCookie(token, maxAge, request) } }

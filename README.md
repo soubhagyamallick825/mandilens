@@ -3,15 +3,17 @@ A prototype that helps farmers compare take-home earnings, sell together and fol
 
 ## Features
 - Login and account registration (Phone/Email + Password + Role) with session persistence
-- Backend API (`/api/health`, `/api/auth`, `/api/state`) using Vercel Functions and Neon Postgres (`@neondatabase/serverless`)
+- Backend API (`/api/health`, `/api/auth`, `/api/state`) using Vercel Functions and Firebase Cloud Firestore (`firebase-admin`)
 - Net take-home comparison across mandis with Google Maps locations
 - Grade-wise harvest pools and demo buyer bids
-- Transport and order tracking (persisted to Postgres when `DATABASE_URL` is configured, with Demo Mode fallback)
+- Transport and order tracking (persisted to Firestore when Firebase credentials are configured, with Demo Mode fallback)
 - On-device crop photo check and spoken guide using device voices
 - Screen text in English, Hindi, Marathi, Gujarati and Odia
 
-## Database setup (Vercel)
-Connect **Neon Postgres** from the Vercel Marketplace (or set `DATABASE_URL` in Project Settings -> Environment Variables). Tables (`mandilens_users`, `mandilens_sessions`, `mandilens_state`, `mandilens_audit`) are created automatically on first request.
+## Database setup (Firebase Spark free tier + Vercel)
+- Firebase Project ID: `mandilens-ps04-825` (Cloud Firestore in `asia-south1`)
+- Set `FIREBASE_SERVICE_ACCOUNT_JSON` (or `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`) in Vercel Project Settings -> Environment Variables.
+- `firestore.rules` locks down direct client access so all reads and writes go through the server-side Vercel Functions backend.
 
 ## Note
 Prices, buyers, vehicles and payments are sample data.
@@ -19,4 +21,4 @@ Voice features depend on the browser and device.
 Crop photo analysis runs locally on-device in the browser; a sample report is also available.
 
 ## Built with
-HTML, JavaScript, React, htm, Tailwind CSS, Vercel Functions, and Neon Postgres (`@neondatabase/serverless`)
+HTML, JavaScript, React, htm, Tailwind CSS, Vercel Functions, and Firebase Cloud Firestore (`firebase-admin`)

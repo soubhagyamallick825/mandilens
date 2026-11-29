@@ -1,0 +1,104 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model & Architecture
+// ===============================================================
+//
+// Architecture: Server-Only Firestore Access (Zero Client SDK Access)
+//   All reads and writes to Cloud Firestore are executed strictly
+//   server-side from Vercel Functions (api/auth.js, api/state.js,
+//   api/health.js) using the Firebase Admin SDK (firebase-admin).
+//   The Firebase Admin SDK authenticates via Google Cloud IAM service
+//   account credentials and bypasses Security Rules by design.
+//
+//   The browser frontend (index.html) does NOT initialize or use the
+//   client-side Firebase/Firestore SDK; it communicates exclusively with
+//   /api/* endpoints authenticated via HttpOnly session cookies.
+//   Therefore, ALL direct client-side Firestore reads and writes must
+//   be unconditionally denied.
+//
+// Collections managed server-side by firebase-admin:
+//
+// Collection: mandilens_users
+// Document ID: auto-generated / user ID
+// Fields:
+//   - id: int/string (required, immutable) - unique user identifier
+//   - name: string (required, >= 2 chars) - user display name
+//   - identifier: string (required, unique, PII) - normalized phone or email
+//   - password_hash: string (required, secret) - scrypt salt:hash
+//   - role: int (required, 0..3) - user role index
+//   - village: string (optional) - user village name
+//   - created_at: timestamp (required, immutable) - account creation time
+//
+// Collection: mandilens_sessions
+// Document ID: opaque session token (64-char hex)
+// Fields:
+//   - token: string (required, secret, immutable) - session bearer token
+//   - user_id: int/string (required, immutable) - reference to mandilens_users
+//   - expires_at: timestamp (required) - session expiration time
+//   - created_at: timestamp (required, immutable) - session creation time
+//
+// Collection: mandilens_state
+// Document ID: "1" (singleton platform state document)
+// Fields:
+//   - pools_json: map (required) - Grade A / Grade B / FAQ pool aggregates
+//   - deal_json: map|null (optional) - accepted buyer bid summary
+//   - tk: int (required, 0..2) - truck booking status
+//   - milestone: int (required, 0..4) - delivery/payment milestone
+//   - bid_confirmed: bool (required) - buyer bid confirmation flag
+//   - updated_by: string (required) - actor name
+//   - updated_at: timestamp (required) - last update time
+//
+// Collection: mandilens_audit
+// Document ID: auto-generated audit entry ID
+// Fields:
+//   - id: int/string (required, immutable) - audit entry identifier
+//   - user_id: int/string|null (optional, immutable) - actor user ID
+//   - user_name: string (required, immutable) - actor display name
+//   - action: string (required, immutable) - state transition action name
+//   - details: map (optional, immutable) - request payload metadata
+//   - created_at: timestamp (required, immutable) - audit event time
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -----------------------------------------------------------
+    // Explicit Collection Lockdowns (Defense-in-Depth)
+    // -----------------------------------------------------------
+
+    // Contains PII (phone/email identifiers) and scrypt password hashes.
+    // Accessed exclusively by Vercel Function api/auth.js via firebase-admin.
+    match /mandilens_users/{userId} {
+      allow read, write: if false;
+    }
+
+    // Contains active session tokens linked to user accounts.
+    // Accessed exclusively by Vercel Functions via firebase-admin.
+    match /mandilens_sessions/{sessionId} {
+      allow read, write: if false;
+    }
+
+    // Singleton shared platform state mutated via validated state transitions.
+    // Accessed exclusively by Vercel Function api/state.js via firebase-admin.
+    match /mandilens_state/{stateId} {
+      allow read, write: if false;
+    }
+
+    // Append-only audit log of state mutations and actor actions.
+    // Accessed exclusively by Vercel Function api/state.js via firebase-admin.
+    match /mandilens_audit/{auditId} {
+      allow read, write: if false;
+    }
+
+    // -----------------------------------------------------------
+    // Default Deny Catch-All
+    // -----------------------------------------------------------
+    // Deny all direct client-side reads and writes across the entire
+    // database, including any unlisted collections or nested subcollections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
