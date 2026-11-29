@@ -1,0 +1,929 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MandiLens — Transparent Markets and Collective Selling</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<style>
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+:root, :host {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  --color-red-600: oklch(57.7% 0.245 27.325);
+  --color-black: #000;
+  --color-white: #fff;
+  --spacing: 0.25rem;
+  --container-sm: 24rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-6xl: 72rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: calc(2.25 / 1.875);
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --leading-tight: 1.25;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --blur-sm: 8px;
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-mono);
+}
+*, ::after, ::before, ::backdrop, ::file-selector-button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+html, :host {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+  font-feature-settings: var(--default-font-feature-settings, normal);
+  font-variation-settings: var(--default-font-variation-settings, normal);
+  -webkit-tap-highlight-color: transparent;
+}
+hr {
+  height: 0;
+  color: inherit;
+  border-top-width: 1px;
+}
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+a {
+  color: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+}
+b, strong {
+  font-weight: bolder;
+}
+code, kbd, samp, pre {
+  font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+  font-feature-settings: var(--default-mono-font-feature-settings, normal);
+  font-variation-settings: var(--default-mono-font-variation-settings, normal);
+  font-size: 1em;
+}
+small {
+  font-size: 80%;
+}
+sub, sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sub {
+  bottom: -0.25em;
+}
+sup {
+  top: -0.5em;
+}
+table {
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
+}
+:-moz-focusring:where(:not(iframe)) {
+  outline: auto;
+}
+progress {
+  vertical-align: baseline;
+}
+summary {
+  display: list-item;
+}
+ol, ul, menu {
+  list-style: none;
+}
+img, svg, video, canvas, audio, iframe, embed, object {
+  display: block;
+  vertical-align: middle;
+}
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+button, input, select, optgroup, textarea, ::file-selector-button {
+  font: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border-radius: 0;
+  background-color: transparent;
+  opacity: 1;
+}
+:where(select:is([multiple], [size])) optgroup {
+  font-weight: bolder;
+}
+:where(select:is([multiple], [size])) optgroup option {
+  padding-inline-start: 20px;
+}
+::file-selector-button {
+  margin-inline-end: 4px;
+}
+::placeholder {
+  opacity: 1;
+}
+@supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+  ::placeholder {
+    color: currentcolor;
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, currentcolor 50%, transparent);
+    }
+  }
+}
+textarea {
+  resize: vertical;
+}
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+::-webkit-date-and-time-value {
+  min-height: 1lh;
+  text-align: inherit;
+}
+::-webkit-datetime-edit {
+  display: inline-flex;
+}
+::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+  padding-block: 0;
+}
+::-webkit-calendar-picker-indicator {
+  line-height: 1;
+}
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+  appearance: button;
+}
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+  height: auto;
+}
+[hidden]:where(:not([hidden='until-found'])) {
+  display: none !important;
+}
+*,::before,::after{border-color:#e5e7eb}button:not(:disabled),[role="button"],label.btn{cursor:pointer}
+:root{--bg:#FAF8F5;--card:#fff;--ink:#1A202C;--mut:#59636f;--line:#e4ddd0;--g:#143D2B;--soft:#f1ece2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--card:#16241c;--ink:#f1efe9;--mut:#a9b5ae;--line:#27392d;--g:#8fd4ac;--soft:#1c2d23}}
+:root[data-theme="dark"]{--bg:#0f1a14;--card:#16241c;--ink:#f1efe9;--mut:#a9b5ae;--line:#27392d;--g:#8fd4ac;--soft:#1c2d23}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Source Sans 3','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Oriya',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#143D2B;z-index:30}
+h1,h2,.fr{font-family:Fraunces,'Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Oriya',serif}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.hd{color:var(--g)}.mut{color:var(--mut)}
+.btn{background:#E68A00;color:#1A202C;font-weight:700;border-radius:10px;padding:9px 16px;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:not-allowed}.btn:focus-visible,.in:focus-visible,button:focus-visible{outline:3px solid #E68A00;outline-offset:2px}
+.in{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);width:100%}
+.wv span{display:inline-block;width:4px;border-radius:2px;background:#E68A00;margin:0 2px;animation:w .9s ease-in-out infinite}
+@keyframes w{0%,100%{height:6px}50%{height:24px}}
+@keyframes pl{50%{box-shadow:0 0 0 8px rgba(230,138,0,.25)}}
+.sw{transform-box:fill-box;transform-origin:50% 100%;animation:sw 3.4s ease-in-out infinite}@keyframes sw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.wk{animation:wk 32s linear infinite}@keyframes wk{from{transform:translateX(-450px)}to{transform:translateX(1000px)}}
+.wk2{animation:wk2 48s linear infinite}@keyframes wk2{to{transform:translateX(2700px)}}
+.bob{animation:bob .9s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-3px)}}
+.lg{transform-box:fill-box;transform-origin:50% 0%;animation:lg .9s ease-in-out infinite alternate}@keyframes lg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.cl{animation:cl 70s linear infinite}@keyframes cl{from{transform:translateX(-300px)}to{transform:translateX(1500px)}}
+.bd{animation:bd 24s linear infinite}@keyframes bd{from{transform:translate(-100px,0)}50%{transform:translate(600px,-30px)}to{transform:translate(1300px,10px)}}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .45s ease-in-out infinite alternate}@keyframes fl{to{transform:scaleY(.35)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 50s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.sun{transform-box:fill-box;transform-origin:center;animation:sun 6s ease-in-out infinite alternate}@keyframes sun{to{transform:scale(1.08)}}
+.rs{font-weight:700;animation:rs 7s ease-out infinite}@keyframes rs{0%{transform:translateY(0);opacity:0}15%{opacity:.65}100%{transform:translateY(-170px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:700px){#listen{scroll-margin-top:64px}}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+.absolute {
+  position: absolute;
+}
+.fixed {
+  position: fixed;
+}
+.relative {
+  position: relative;
+}
+.sticky {
+  position: sticky;
+}
+.inset-0 {
+  inset: 0px;
+}
+.z-20 {
+  z-index: 20;
+}
+.mx-auto {
+  margin-inline: auto;
+}
+.my-2 {
+  margin-block: calc(var(--spacing) * 2);
+}
+.mt-1 {
+  margin-top: var(--spacing);
+}
+.mt-2 {
+  margin-top: calc(var(--spacing) * 2);
+}
+.mt-3 {
+  margin-top: calc(var(--spacing) * 3);
+}
+.mt-4 {
+  margin-top: calc(var(--spacing) * 4);
+}
+.mt-6 {
+  margin-top: calc(var(--spacing) * 6);
+}
+.mt-8 {
+  margin-top: calc(var(--spacing) * 8);
+}
+.mr-auto {
+  margin-right: auto;
+}
+.mb-2 {
+  margin-bottom: calc(var(--spacing) * 2);
+}
+.mb-3 {
+  margin-bottom: calc(var(--spacing) * 3);
+}
+.mb-4 {
+  margin-bottom: calc(var(--spacing) * 4);
+}
+.block {
+  display: block;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.inline-block {
+  display: inline-block;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.w-full {
+  width: 100%;
+}
+.max-w-2xl {
+  max-width: var(--container-2xl);
+}
+.max-w-3xl {
+  max-width: var(--container-3xl);
+}
+.max-w-6xl {
+  max-width: var(--container-6xl);
+}
+.max-w-sm {
+  max-width: var(--container-sm);
+}
+.transform {
+  transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-center {
+  align-items: center;
+}
+.items-start {
+  align-items: flex-start;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-center {
+  justify-content: center;
+}
+.gap-1 {
+  gap: var(--spacing);
+}
+.gap-2 {
+  gap: calc(var(--spacing) * 2);
+}
+.gap-3 {
+  gap: calc(var(--spacing) * 3);
+}
+.gap-4 {
+  gap: calc(var(--spacing) * 4);
+}
+:where(.space-y-1 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+  margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+}
+:where(.space-y-2 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+  margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+}
+.gap-x-4 {
+  column-gap: calc(var(--spacing) * 4);
+}
+.gap-x-6 {
+  column-gap: calc(var(--spacing) * 6);
+}
+.gap-y-2 {
+  row-gap: calc(var(--spacing) * 2);
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.rounded {
+  border-radius: 0.25rem;
+}
+.rounded-full {
+  border-radius: calc(infinity * 1px);
+}
+.rounded-lg {
+  border-radius: var(--radius-lg);
+}
+.rounded-xl {
+  border-radius: var(--radius-xl);
+}
+.border {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+.border-t {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+}
+.border-b {
+  border-bottom-style: var(--tw-border-style);
+  border-bottom-width: 1px;
+}
+.border-white\/30 {
+  border-color: color-mix(in srgb, #fff 30%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    border-color: color-mix(in oklab, var(--color-white) 30%, transparent);
+  }
+}
+.bg-black\/25 {
+  background-color: color-mix(in srgb, #000 25%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--color-black) 25%, transparent);
+  }
+}
+.object-cover {
+  object-fit: cover;
+}
+.p-2 {
+  padding: calc(var(--spacing) * 2);
+}
+.p-3 {
+  padding: calc(var(--spacing) * 3);
+}
+.p-4 {
+  padding: calc(var(--spacing) * 4);
+}
+.px-2 {
+  padding-inline: calc(var(--spacing) * 2);
+}
+.px-3 {
+  padding-inline: calc(var(--spacing) * 3);
+}
+.px-4 {
+  padding-inline: calc(var(--spacing) * 4);
+}
+.py-0\.5 {
+  padding-block: calc(var(--spacing) * 0.5);
+}
+.py-1 {
+  padding-block: var(--spacing);
+}
+.py-1\.5 {
+  padding-block: calc(var(--spacing) * 1.5);
+}
+.py-2 {
+  padding-block: calc(var(--spacing) * 2);
+}
+.py-8 {
+  padding-block: calc(var(--spacing) * 8);
+}
+.py-10 {
+  padding-block: calc(var(--spacing) * 10);
+}
+.pt-2 {
+  padding-top: calc(var(--spacing) * 2);
+}
+.pb-5 {
+  padding-bottom: calc(var(--spacing) * 5);
+}
+.text-center {
+  text-align: center;
+}
+.text-2xl {
+  font-size: var(--text-2xl);
+  line-height: var(--tw-leading, var(--text-2xl--line-height));
+}
+.text-3xl {
+  font-size: var(--text-3xl);
+  line-height: var(--tw-leading, var(--text-3xl--line-height));
+}
+.text-lg {
+  font-size: var(--text-lg);
+  line-height: var(--tw-leading, var(--text-lg--line-height));
+}
+.text-sm {
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
+}
+.text-xl {
+  font-size: var(--text-xl);
+  line-height: var(--tw-leading, var(--text-xl--line-height));
+}
+.text-xs {
+  font-size: var(--text-xs);
+  line-height: var(--tw-leading, var(--text-xs--line-height));
+}
+.leading-tight {
+  --tw-leading: var(--leading-tight);
+  line-height: var(--leading-tight);
+}
+.font-bold {
+  --tw-font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-bold);
+}
+.font-extrabold {
+  --tw-font-weight: var(--font-weight-extrabold);
+  font-weight: var(--font-weight-extrabold);
+}
+.font-semibold {
+  --tw-font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold);
+}
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+}
+.text-red-600 {
+  color: var(--color-red-600);
+}
+.text-white {
+  color: var(--color-white);
+}
+.text-white\/70 {
+  color: color-mix(in srgb, #fff 70%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 70%, transparent);
+  }
+}
+.text-white\/80 {
+  color: color-mix(in srgb, #fff 80%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 80%, transparent);
+  }
+}
+.underline {
+  text-decoration-line: underline;
+}
+.accent-\[\#E68A00\] {
+  accent-color: #E68A00;
+}
+.backdrop-blur-sm {
+  --tw-backdrop-blur: blur(var(--blur-sm));
+  -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+}
+.focus-within\:outline:focus-within {
+  outline-style: var(--tw-outline-style);
+  outline-width: 1px;
+}
+.focus-within\:outline-2:focus-within {
+  outline-style: var(--tw-outline-style);
+  outline-width: 2px;
+}
+@media (hover: hover) {
+  .hover\:bg-white\/10:hover {
+    background-color: color-mix(in srgb, #fff 10%, transparent);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    .hover\:bg-white\/10:hover {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+}
+@media (width >= 48rem) {
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .md\:py-14 {
+    padding-block: calc(var(--spacing) * 14);
+  }
+  .md\:text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .md\:text-5xl {
+    font-size: var(--text-5xl);
+    line-height: var(--tw-leading, var(--text-5xl--line-height));
+  }
+}
+@media (width >= 64rem) {
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-outline-style: solid;
+    }
+  }
+}
+</style></head><body><div id="root"></div>
+<script>
+const{useState:S}=React,h=htm.bind(React.createElement);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const T={en:{hero:'See what you really take home, not just the headline price.',sub:'MandiLens shows earnings after transport and handling, pools harvests for collective bargaining, and tracks every payment milestone.',ask:'Ask MandiLens',q:'Where should I sell 40 quintals of Grade-A Onion near Pune today?',mic:'Listening… speak now',go:'Compare',cmp:'Net realization and mandi comparison',pool:'Collective harvest pools',track:'Order, weighing and payment tracker',impact:'Impact and sustainability',sim:'Simulate next milestone',contrib:'Contribute my harvest',net:'Net take-home',head:'Headline price',best:'Best net',disc:'Prototype: all prices, distances and costs are sample data, not live or verified market rates. Check current rates before selling.',r:['Farmer','FPO Admin','Buyer']},
+hi:{hero:'जानिए हाथ में असल में कितना आएगा, सिर्फ़ घोषित भाव नहीं।',sub:'MandiLens ढुलाई और हैंडलिंग के बाद असली कमाई दिखाता है, सामूहिक मोलभाव के लिए उपज जोड़ता है और हर भुगतान चरण ट्रैक करता है।',ask:'MandiLens से पूछें',q:'पुणे के पास 40 क्विंटल ग्रेड-A प्याज़ आज कहाँ बेचूँ?',mic:'सुन रहा हूँ… बोलिए',go:'तुलना करें',cmp:'शुद्ध प्राप्ति और मंडी तुलना',pool:'सामूहिक उपज पूल',track:'ऑर्डर, तौल और भुगतान ट्रैकर',impact:'प्रभाव और स्थिरता',sim:'अगला चरण दिखाएँ',contrib:'मेरी उपज पूल में जोड़ें',net:'हाथ में आने वाली राशि',head:'घोषित भाव',best:'सर्वश्रेष्ठ नेट',disc:'प्रोटोटाइप: सभी भाव, दूरी और खर्च नमूना डेटा हैं, लाइव या सत्यापित बाज़ार भाव नहीं। बेचने से पहले आज के भाव जाँचें।',r:['किसान','एफ़पीओ एडमिन','खरीदार']},
+mr:{hero:'हातात प्रत्यक्षात किती येईल ते पाहा, फक्त जाहीर भाव नव्हे.',sub:'MandiLens वाहतूक व हाताळणीनंतरची खरी कमाई दाखवतो, सामूहिक सौदेबाजीसाठी माल एकत्र करतो आणि प्रत्येक पेमेंट टप्पा ट्रॅक करतो.',ask:'MandiLens ला विचारा',q:'पुण्याजवळ ४० क्विंटल ग्रेड-A कांदा आज कुठे विकू?',mic:'ऐकत आहे… बोला',go:'तुलना करा',cmp:'निव्वळ प्राप्ती व मंडी तुलना',pool:'सामूहिक शेतमाल पूल',track:'ऑर्डर, वजन व पेमेंट ट्रॅकर',impact:'प्रभाव व शाश्वतता',sim:'पुढचा टप्पा दाखवा',contrib:'माझा माल पूलमध्ये द्या',net:'प्रत्यक्ष हातात येणारी रक्कम',head:'जाहीर भाव',best:'सर्वोत्तम निव्वळ',disc:'प्रोटोटाइप: सर्व भाव, अंतर आणि खर्च नमुना डेटा आहेत, थेट किंवा सत्यापित बाजारभाव नाहीत. विक्रीपूर्वी आजचे भाव तपासा.',r:['शेतकरी','एफपीओ अॅडमिन','खरेदीदार']},
+gu:{hero:'તમારા હાથમાં ખરેખર કેટલું આવશે તે જુઓ, ફક્ત જાહેર ભાવ નહીં.',sub:'MandiLens પરિવહન અને હેન્ડલિંગ પછીની સાચી કમાણી બતાવે છે, સામૂહિક સોદાબાજી માટે ઉપજ એકઠી કરે છે અને ચુકવણીના દરેક તબક્કાને ટ્રૅક કરે છે.',ask:'MandiLens ને પૂછો',q:'પુણે નજીક 40 ક્વિન્ટલ ગ્રેડ-A ડુંગળી આજે ક્યાં વેચું?',mic:'સાંભળી રહ્યો છું… બોલો',go:'સરખામણી કરો',cmp:'ચોખ્ખી પ્રાપ્તિ અને મંડી સરખામણી',pool:'સામૂહિક ઉપજ પૂલ',track:'ઓર્ડર, વજન અને ચુકવણી ટ્રૅકર',impact:'અસર અને ટકાઉપણું',sim:'આગલો તબક્કો બતાવો',contrib:'મારી ઉપજ પૂલમાં ઉમેરો',net:'હાથમાં આવતી રકમ',head:'જાહેર ભાવ',best:'શ્રેષ્ઠ નેટ',disc:'પ્રોટોટાઇપ: બધા ભાવ, અંતર અને ખર્ચ નમૂના ડેટા છે, લાઇવ કે ચકાસાયેલ બજાર ભાવ નથી. વેચતા પહેલાં આજના ભાવ તપાસો.',r:['ખેડૂત','FPO એડમિન','ખરીદદાર']},
+or:{hero:'ଆପଣଙ୍କ ହାତକୁ ପ୍ରକୃତରେ କେତେ ଆସିବ ଦେଖନ୍ତୁ, କେବଳ ଘୋଷିତ ଦର ନୁହେଁ।',sub:'MandiLens ପରିବହନ ଓ ପରିଚାଳନା ପରେ ପ୍ରକୃତ ଆୟ ଦେଖାଏ, ସାମୂହିକ ମୂଲ୍ୟ ବୁଝାମଣା ପାଇଁ ଫସଲ ଏକତ୍ର କରେ ଏବଂ ପ୍ରତ୍ୟେକ ଦେୟ ପର୍ଯ୍ୟାୟକୁ ଟ୍ରାକ୍ କରେ।',ask:'MandiLens କୁ ପଚାରନ୍ତୁ',q:'ପୁଣେ ପାଖରେ 40 କ୍ୱିଣ୍ଟାଲ ଗ୍ରେଡ୍-A ପିଆଜ ଆଜି କେଉଁଠି ବିକିବି?',mic:'ଶୁଣୁଛି… କୁହନ୍ତୁ',go:'ତୁଳନା କରନ୍ତୁ',cmp:'ନିଟ୍ ପ୍ରାପ୍ତି ଓ ମଣ୍ଡି ତୁଳନା',pool:'ସାମୂହିକ ଫସଲ ପୁଲ',track:'ଅର୍ଡର, ଓଜନ ଓ ଦେୟ ଟ୍ରାକର',impact:'ପ୍ରଭାବ ଓ ସ୍ଥାୟିତ୍ୱ',sim:'ପରବର୍ତ୍ତୀ ପର୍ଯ୍ୟାୟ ଦେଖାନ୍ତୁ',contrib:'ମୋ ଫସଲ ପୁଲରେ ଯୋଡ଼ନ୍ତୁ',net:'ହାତକୁ ଆସୁଥିବା ଟଙ୍କା',head:'ଘୋଷିତ ଦର',best:'ସର୍ବୋତ୍ତମ ନିଟ୍',disc:'ପ୍ରୋଟୋଟାଇପ୍: ସମସ୍ତ ଦର, ଦୂରତା ଓ ଖର୍ଚ୍ଚ ନମୁନା ତଥ୍ୟ, ଲାଇଭ୍ କିମ୍ବା ଯାଞ୍ଚିତ ବଜାର ଦର ନୁହେଁ। ବିକିବା ପୂର୍ବରୁ ଆଜିର ଦର ଯାଞ୍ଚ କରନ୍ତୁ।',r:['କୃଷକ','FPO ଆଡମିନ୍','କ୍ରେତା']}};
+const M=[{n:'Lasalgaon APMC',p:2450,c:.04,hd:30},{n:'Pune Gultekdi APMC',p:2380,c:.04,hd:25},{n:'Baramati APMC',p:2340,c:.035,hd:25},{n:'Satara APMC',p:2310,c:.02,hd:20}];
+const O=[['Loni Kalbhor, Haveli',[215,24,82,118]],['Supa, Baramati',[255,72,16,112]],['Pirangut, Mulshi',[238,20,105,120]]];
+const C={Onion:1,Tomato:.62,Soybean:2.02,'Tur Dal':3.05,Pomegranate:3.9},G={'Grade A':1,'Grade B':.9,FAQ:.82};
+const CK=[['Onion',/onion|ପିଆଜ|प्याज|कांदा|ડુંગળી/],['Tomato',/tomato|ଟମାଟୋ|टमाटर|टोमॅटो|ટામેટા/],['Soybean',/soy|ସୋୟାବିନ|सोयाबीन|સોયાબીન/],['Tur Dal',/tur dal|ଅରହର|\btur\b|तूर|તુવેર/],['Pomegranate',/pomegranate|ଡାଳିମ୍ବ|अनार|डाळिंब|દાડમ/]];
+const D={"10 t trucks needed: {0} • {1} km • total freight {2} ({3} per quintal)": ["10 t के ट्रक चाहिए: {0} • {1} km • कुल भाड़ा {2} ({3} प्रति क्विंटल)", "10 t चे ट्रक हवेत: {0} • {1} km • एकूण भाडे {2} (प्रति क्विंटल {3})", "10 t ના ટ્રક જોઈએ: {0} • {1} km • કુલ ભાડું {2} (ક્વિન્ટલ દીઠ {3})", "10 t ଟ୍ରକ୍ ଆବଶ୍ୟକ: {0} • {1} km • ମୋଟ ଭଡ଼ା {2} (କ୍ୱିଣ୍ଟାଲ ପିଛା {3})"], "A solo 40 quintal trip costs {0} per quintal. Sharing saves about {1} on 40 quintals.": ["अकेले 40 क्विंटल भेजने पर {0} प्रति क्विंटल लगते हैं। साझा करने से 40 क्विंटल पर लगभग {1} बचते हैं।", "एकट्याने 40 क्विंटल पाठवल्यास प्रति क्विंटल {0} लागतात. एकत्र पाठवल्याने 40 क्विंटलवर सुमारे {1} वाचतात.", "એકલા 40 ક્વિન્ટલ મોકલવાનો ખર્ચ ક્વિન્ટલ દીઠ {0} છે. સાથે મોકલવાથી 40 ક્વિન્ટલ પર આશરે {1} બચે છે.", "ଏକା 40 କ୍ୱିଣ୍ଟାଲ ପଠାଇଲେ କ୍ୱିଣ୍ଟାଲ ପିଛା {0} ଲାଗେ। ମିଳିତ ଭାବେ ପଠାଇଲେ 40 କ୍ୱିଣ୍ଟାଲରେ ପ୍ରାୟ {1} ସଞ୍ଚୟ ହୁଏ।"], "Accept a bid before booking trucks": ["ट्रक बुक करने से पहले बोली स्वीकार करें", "ट्रक बुक करण्यापूर्वी बोली स्वीकारा", "ટ્રક બુક કરતાં પહેલાં બોલી સ્વીકારો", "ଟ୍ରକ୍ ବୁକ୍ କରିବା ପୂର୍ବରୁ ଏକ ଡାକ ଗ୍ରହଣ କରନ୍ତୁ"], "Accept bid": ["बोली स्वीकारें", "बोली स्वीकारा", "બોલી સ્વીકારો", "ଡାକ ଗ୍ରହଣ କରନ୍ତୁ"], "Accept this load": ["यह लोड स्वीकारें", "हा माल स्वीकारा", "આ લોડ સ્વીકારો", "ଏହି ଲୋଡ୍ ଗ୍ରହଣ କରନ୍ତୁ"], "Accepted": ["स्वीकृत", "स्वीकारली", "સ્વીકાર્યું", "ଗୃହୀତ"], "Accepted. Pickup 7:30 AM": ["स्वीकार किया। पिकअप सुबह 7:30", "स्वीकारले. पिकअप सकाळी 7:30", "સ્વીકાર્યું. પિકઅપ સવારે 7:30", "ଗ୍ରହଣ ହେଲା। ପିକଅପ୍ ସକାଳ 7:30"], "Accepting a bid closes the Grade A pool and starts the order tracker.": ["बोली स्वीकारने पर ग्रेड A पूल बंद होता है और ऑर्डर ट्रैकर शुरू होता है।", "बोली स्वीकारल्यावर ग्रेड A पूल बंद होतो आणि ऑर्डर ट्रॅकर सुरू होतो.", "બોલી સ્વીકારતાં ગ્રેડ A પૂલ બંધ થાય છે અને ઓર્ડર ટ્રૅકર શરૂ થાય છે.", "ଡାକ ଗ୍ରହଣ କଲେ ଗ୍ରେଡ୍ A ପୁଲ ବନ୍ଦ ହୁଏ ଓ ଅର୍ଡର ଟ୍ରାକର ଆରମ୍ଭ ହୁଏ।"], "Agreed premium": ["तय अतिरिक्त भाव", "ठरलेला जादा भाव", "નક્કી થયેલો વધારાનો ભાવ", "ସ୍ଥିର ଅତିରିକ୍ତ ଦର"], "All trust figures are made-up demo data. A live version would calculate them from recorded payments and dispute logs.": ["भरोसे के सभी आँकड़े काल्पनिक डेमो डेटा हैं। असली संस्करण इन्हें दर्ज भुगतान और विवाद रिकॉर्ड से निकालेगा।", "विश्वासाचे सर्व आकडे काल्पनिक डेमो डेटा आहेत. प्रत्यक्ष आवृत्तीत ते नोंदवलेल्या पेमेंट व वाद नोंदींवरून काढले जातील.", "વિશ્વાસના બધા આંકડા કાલ્પનિક ડેમો ડેટા છે. વાસ્તવિક સંસ્કરણ તેમને નોંધાયેલી ચુકવણી અને વિવાદ રેકોર્ડમાંથી ગણશે.", "ସମସ୍ତ ବିଶ୍ୱାସ ତଥ୍ୟ କାଳ୍ପନିକ ଡେମୋ ତଥ୍ୟ। ପ୍ରକୃତ ସଂସ୍କରଣ ଦେୟ ଓ ବିବାଦ ରେକର୍ଡରୁ ଏହା ହିସାବ କରିବ।"], "Anita Shinde": ["Anita Shinde", "Anita Shinde", "Anita Shinde", "Anita Shinde"], "Santosh Jadhav": ["Santosh Jadhav", "Santosh Jadhav", "Santosh Jadhav", "Santosh Jadhav"], "Meena Pawar": ["Meena Pawar", "Meena Pawar", "Meena Pawar", "Meena Pawar"], "Vikas More": ["Vikas More", "Vikas More", "Vikas More", "Vikas More"], "Ravi Kale": ["Ravi Kale", "Ravi Kale", "Ravi Kale", "Ravi Kale"], "You": ["आप", "तुम्ही", "તમે", "ଆପଣ"], "Assigned": ["नियुक्त", "नेमलेला", "ફાળવેલ", "ନିଯୁକ୍ତ"], "Available": ["उपलब्ध", "उपलब्ध", "ઉપલબ્ધ", "ଉପଲବ୍ଧ"], "On trip": ["यात्रा पर", "फेरीवर", "ટ્રિપ પર", "ଯାତ୍ରାରେ"], "Assumed today: 14 days (336 h)": ["आज का अनुमान: 14 दिन (336 घंटे)", "सध्याचा अंदाज: 14 दिवस (336 तास)", "હાલનો અંદાજ: 14 દિવસ (336 કલાક)", "ବର୍ତ୍ତମାନର ଅନୁମାନ: 14 ଦିନ (336 ଘଣ୍ଟା)"], "Best price for 25 quintals Tomato Grade B near Baramati": ["बारामती के पास 25 क्विंटल टमाटर ग्रेड B का सबसे अच्छा भाव", "बारामतीजवळ 25 क्विंटल टोमॅटो ग्रेड B चा सर्वोत्तम भाव", "બારામતી પાસે 25 ક્વિન્ટલ ટામેટા ગ્રેડ B નો શ્રેષ્ઠ ભાવ", "ବାରାମତୀ ପାଖରେ 25 କ୍ୱିଣ୍ଟାଲ ଟମାଟୋ ଗ୍ରେଡ୍ B ର ସର୍ବୋତ୍ତମ ଦର"], "Sell 60 quintals Soybean from Pirangut": ["पिरंगुट से 60 क्विंटल सोयाबीन बेचें", "पिरंगुटहून 60 क्विंटल सोयाबीन विका", "પિરંગુટથી 60 ક્વિન્ટલ સોયાબીન વેચો", "ପିରଙ୍ଗୁଟରୁ 60 କ୍ୱିଣ୍ଟାଲ ସୋୟାବିନ ବିକନ୍ତୁ"], "Bid accepted. The Grade A pool is now closed at {0} quintals.": ["बोली स्वीकार हुई। ग्रेड A पूल {0} क्विंटल पर बंद हो गया।", "बोली स्वीकारली. ग्रेड A पूल {0} क्विंटलवर बंद झाला.", "બોલી સ્વીકારાઈ. ગ્રેડ A પૂલ {0} ક્વિન્ટલ પર બંધ થયો.", "ଡାକ ଗୃହୀତ ହେଲା। ଗ୍ରେଡ୍ A ପୁଲ {0} କ୍ୱିଣ୍ଟାଲରେ ବନ୍ଦ ହେଲା।"], "Bid confirmed": ["बोली पक्की", "बोली निश्चित", "બોલી પાકી", "ଡାକ ନିଶ୍ଚିତ"], "Confirm my bid": ["मेरी बोली पक्की करें", "माझी बोली निश्चित करा", "મારી બોલી પાકી કરો", "ମୋ ଡାକ ନିଶ୍ଚିତ କରନ୍ତୁ"], "Book trucks for this pool": ["इस पूल के लिए ट्रक बुक करें", "या पूलसाठी ट्रक बुक करा", "આ પૂલ માટે ટ્રક બુક કરો", "ଏହି ପୁଲ ପାଇଁ ଟ୍ରକ୍ ବୁକ୍ କରନ୍ତୁ"], "Request sent. Switch to the Transporter role": ["अनुरोध भेजा गया। ट्रांसपोर्टर भूमिका चुनें", "विनंती पाठवली. ट्रान्सपोर्टर भूमिका निवडा", "વિનંતી મોકલી. ટ્રાન્સપોર્ટર ભૂમિકા પસંદ કરો", "ଅନୁରୋଧ ପଠାଗଲା। ଟ୍ରାନ୍ସପୋର୍ଟର ଭୂମିକା ବାଛନ୍ତୁ"], "Trucks booked. Pickup 7:30 AM": ["ट्रक बुक हुए। पिकअप सुबह 7:30", "ट्रक बुक झाले. पिकअप सकाळी 7:30", "ટ્રક બુક થયા. પિકઅપ સવારે 7:30", "ଟ୍ରକ୍ ବୁକ୍ ହେଲା। ପିକଅପ୍ ସକାଳ 7:30"], "Bulk buyers: membership for bid access plus a small transaction fee.": ["थोक खरीदार: बोली लगाने के लिए सदस्यता और छोटा लेन-देन शुल्क।", "घाऊक खरेदीदार: बोलीसाठी सदस्यत्व आणि लहान व्यवहार शुल्क.", "જથ્થાબંધ ખરીદદારો: બોલી માટે સભ્યપદ અને નાની વ્યવહાર ફી.", "ଥୋକ କ୍ରେତା: ଡାକ ପାଇଁ ସଦସ୍ୟତା ଓ ସାମାନ୍ୟ କାରବାର ଶୁଳ୍କ।"], "FPOs and cooperatives: software subscription plus a small fee on settled sales.": ["एफ़पीओ और सहकारी समितियाँ: सॉफ़्टवेयर सदस्यता और पूरी हुई बिक्री पर छोटा शुल्क।", "एफपीओ व सहकारी संस्था: सॉफ्टवेअर सदस्यत्व आणि पूर्ण विक्रीवर लहान शुल्क.", "FPO અને સહકારી મંડળીઓ: સોફ્ટવેર સભ્યપદ અને પૂર્ણ વેચાણ પર નાની ફી.", "FPO ଓ ସମବାୟ ସମିତି: ସଫ୍ଟୱେର ସଦସ୍ୟତା ଓ ସମ୍ପୂର୍ଣ୍ଣ ବିକ୍ରିରେ ସାମାନ୍ୟ ଶୁଳ୍କ।"], "Farmers: free. Price comparison, voice help, pools and tracking.": ["किसान: मुफ़्त। भाव तुलना, आवाज़ सहायता, पूल और ट्रैकिंग।", "शेतकरी: मोफत. भाव तुलना, आवाज मदत, पूल व ट्रॅकिंग.", "ખેડૂતો: મફત. ભાવ સરખામણી, અવાજ સહાય, પૂલ અને ટ્રૅકિંગ.", "କୃଷକ: ମାଗଣା। ଦର ତୁଳନା, ସ୍ୱର ସହାୟତା, ପୁଲ ଓ ଟ୍ରାକିଂ।"], "Buyer delivery accepted": ["खरीदार ने डिलीवरी स्वीकारी", "खरेदीदाराने माल स्वीकारला", "ખરીદદારે ડિલિવરી સ્વીકારી", "କ୍ରେତା ମାଲ ଗ୍ରହଣ କଲେ"], "Checks required in a live version:": ["असली संस्करण में ज़रूरी जाँच:", "प्रत्यक्ष आवृत्तीत आवश्यक तपासण्या:", "વાસ્તવિક સંસ્કરણમાં જરૂરી ચકાસણી:", "ପ୍ରକୃତ ସଂସ୍କରଣରେ ଆବଶ୍ୟକ ଯାଞ୍ଚ:"], "FPC registration and bank account check": ["FPC पंजीकरण और बैंक खाते की जाँच", "FPC नोंदणी व बँक खाते तपासणी", "FPC નોંધણી અને બેંક ખાતાની ચકાસણી", "FPC ପଞ୍ଜୀକରଣ ଓ ବ୍ୟାଙ୍କ ଖାତା ଯାଞ୍ଚ"], "Member KYC": ["सदस्यों का KYC", "सदस्यांचे KYC", "સભ્યોનું KYC", "ସଦସ୍ୟଙ୍କ KYC"], "Weighbridge slip for every truck": ["हर ट्रक की तौल पर्ची", "प्रत्येक ट्रकची वजन पावती", "દરેક ટ્રકની વજન સ્લિપ", "ପ୍ରତ୍ୟେକ ଟ୍ରକର ଓଜନ ରସିଦ"], "Grade certificate for every lot": ["हर लॉट का ग्रेड प्रमाणपत्र", "प्रत्येक लॉटचे ग्रेड प्रमाणपत्र", "દરેક લોટનું ગ્રેડ પ્રમાણપત્ર", "ପ୍ରତ୍ୟେକ ଲଟ୍‌ର ଗ୍ରେଡ୍ ପ୍ରମାଣପତ୍ର"], "Collective lots and tonnage pooled": ["सामूहिक लॉट और जोड़ा गया वज़न", "सामूहिक लॉट व एकत्रित टनेज", "સામૂહિક લોટ અને એકત્ર ટનેજ", "ସାମୂହିକ ଲଟ୍ ଓ ଏକତ୍ରିତ ଟନ"], "Collective premium": ["सामूहिक अतिरिक्त राशि", "सामूहिक जादा रक्कम", "સામૂહિક વધારાની રકમ", "ସାମୂହିକ ଅତିରିକ୍ତ ରାଶି"], "Est. collective premium": ["अनुमानित सामूहिक अतिरिक्त राशि", "अंदाजे सामूहिक जादा रक्कम", "અંદાજિત સામૂહિક વધારાની રકમ", "ଆନୁମାନିକ ସାମୂହିକ ଅତିରିକ୍ତ ରାଶି"], "Target premium": ["लक्ष्य अतिरिक्त भाव", "लक्ष्य जादा भाव", "લક્ષ્ય વધારાનો ભાવ", "ଲକ୍ଷ୍ୟ ଅତିରିକ୍ତ ଦର"], "Commodity": ["फसल", "पीक", "પાક", "ଫସଲ"], "Crop name and what you noticed (optional)": ["फसल का नाम और आपने क्या देखा (वैकल्पिक)", "पिकाचे नाव व तुम्हाला काय दिसले (ऐच्छिक)", "પાકનું નામ અને તમે શું જોયું (વૈકલ્પિક)", "ଫସଲ ନାମ ଓ ଆପଣ କ'ଣ ଦେଖିଲେ (ଇଚ୍ଛାଧୀନ)"], "Day 1": ["दिन 1", "दिवस 1", "દિવસ 1", "ଦିନ 1"], "Day 7": ["दिन 7", "दिवस 7", "દિવસ 7", "ଦିନ 7"], "Demo batch MLB-1129": ["डेमो बैच MLB-1129", "डेमो बॅच MLB-1129", "ડેમો બેચ MLB-1129", "ଡେମୋ ବ୍ୟାଚ୍ MLB-1129"], "Demo buyer bids for Grade A": ["ग्रेड A के लिए डेमो खरीदार बोलियाँ", "ग्रेड A साठी डेमो खरेदीदार बोली", "ગ્રેડ A માટે ડેમો ખરીદદાર બોલીઓ", "ଗ୍ରେଡ୍ A ପାଇଁ ଡେମୋ କ୍ରେତା ଡାକ"], "Demo profile": ["डेमो प्रोफ़ाइल", "डेमो प्रोफाइल", "ડેમો પ્રોફાઇલ", "ଡେମୋ ପ୍ରୋଫାଇଲ"], "Demo reference DEMO-1129. No real money has moved. This buyer usually pays in {0} hours.": ["डेमो संदर्भ DEMO-1129। कोई असली पैसा नहीं भेजा गया। यह खरीदार आम तौर पर {0} घंटे में भुगतान करता है।", "डेमो संदर्भ DEMO-1129. खरे पैसे पाठवलेले नाहीत. हा खरेदीदार साधारणपणे {0} तासांत पैसे देतो.", "ડેમો સંદર્ભ DEMO-1129. કોઈ સાચા પૈસા મોકલાયા નથી. આ ખરીદદાર સામાન્ય રીતે {0} કલાકમાં ચૂકવે છે.", "ଡେମୋ ରେଫରେନ୍ସ DEMO-1129। କୌଣସି ପ୍ରକୃତ ଟଙ୍କା ପଠାଯାଇନାହିଁ। ଏହି କ୍ରେତା ସାଧାରଣତଃ {0} ଘଣ୍ଟାରେ ଦେୟ ଦିଅନ୍ତି।"], "Direct payment (simulated)": ["सीधा भुगतान (सिमुलेशन)", "थेट पेमेंट (सिम्युलेशन)", "સીધી ચુકવણી (સિમ્યુલેશન)", "ସିଧାସଳଖ ଦେୟ (ଅନୁକରଣ)"], "Dispatch and transit": ["रवानगी और परिवहन", "रवानगी व वाहतूक", "રવાનગી અને પરિવહન", "ପ୍ରେରଣ ଓ ପରିବହନ"], "Distance, loading and fees decide what reaches your bank account.": ["दूरी, लोडिंग और शुल्क तय करते हैं कि आपके खाते में कितना पहुँचेगा।", "अंतर, भरणी आणि शुल्क ठरवतात की खात्यात किती येईल.", "અંતર, લોડિંગ અને ફી નક્કી કરે છે કે તમારા ખાતામાં કેટલું આવશે.", "ଦୂରତା, ଲୋଡିଂ ଓ ଶୁଳ୍କ ସ୍ଥିର କରେ ଆପଣଙ୍କ ଖାତାକୁ କେତେ ଆସିବ।"], "Each farmer pays freight in proportion to quintals sent.": ["हर किसान भेजे गए क्विंटल के अनुपात में भाड़ा देता है।", "प्रत्येक शेतकरी पाठवलेल्या क्विंटलच्या प्रमाणात भाडे देतो.", "દરેક ખેડૂત મોકલેલા ક્વિન્ટલના પ્રમાણમાં ભાડું ચૂકવે છે.", "ପ୍ରତ୍ୟେକ କୃଷକ ପଠାଇଥିବା କ୍ୱିଣ୍ଟାଲ ଅନୁପାତରେ ଭଡ଼ା ଦିଅନ୍ତି।"], "Each grade is pooled, certified and sold separately.": ["हर ग्रेड अलग पूल, प्रमाणित और बेचा जाता है।", "प्रत्येक ग्रेडचा पूल, प्रमाणन व विक्री वेगळी होते.", "દરેક ગ્રેડ અલગથી એકત્ર, પ્રમાણિત અને વેચાય છે.", "ପ୍ରତ୍ୟେକ ଗ୍ରେଡ୍ ଅଲଗା ଭାବେ ଏକତ୍ରିତ, ପ୍ରମାଣିତ ଓ ବିକ୍ରି ହୁଏ।"], "Example onion grade rules. Buyers may ask for a grade certificate, a weighbridge slip and delivery within 48 hours.": ["प्याज़ ग्रेड के उदाहरण नियम। खरीदार ग्रेड प्रमाणपत्र, तौल पर्ची और 48 घंटे में डिलीवरी माँग सकते हैं।", "कांदा ग्रेडचे उदाहरण नियम. खरेदीदार ग्रेड प्रमाणपत्र, वजन पावती व 48 तासांत माल मागू शकतात.", "ડુંગળી ગ્રેડના ઉદાહરણ નિયમો. ખરીદદાર ગ્રેડ પ્રમાણપત્ર, વજન સ્લિપ અને 48 કલાકમાં ડિલિવરી માગી શકે.", "ପିଆଜ ଗ୍ରେଡ୍‌ର ଉଦାହରଣ ନିୟମ। କ୍ରେତା ଗ୍ରେଡ୍ ପ୍ରମାଣପତ୍ର, ଓଜନ ରସିଦ ଓ 48 ଘଣ୍ଟାରେ ଡେଲିଭରି ମାଗିପାରନ୍ତି।"], "Grade": ["ग्रेड", "ग्रेड", "ગ્રેડ", "ଗ୍ରେଡ୍"], "Grade A": ["ग्रेड A", "ग्रेड A", "ગ્રેડ A", "ଗ୍ରେଡ୍ A"], "Grade B": ["ग्रेड B", "ग्रेड B", "ગ્રેડ B", "ଗ୍ରେଡ୍ B"], "FAQ": ["FAQ", "FAQ", "FAQ", "FAQ"], "Moisture up to 10%, size 55–70 mm, uniform colour, no sprouting. Earns the top rate.": ["नमी 10% तक, आकार 55–70 mm, एक-सा रंग, अंकुर नहीं। सबसे ऊँचा भाव।", "ओलावा 10% पर्यंत, आकार 55–70 mm, एकसारखा रंग, कोंब नाही. सर्वाधिक भाव.", "ભેજ 10% સુધી, કદ 55–70 mm, એકસરખો રંગ, ફણગા નહીં. સૌથી ઊંચો ભાવ.", "ଆର୍ଦ୍ରତା 10% ପର୍ଯ୍ୟନ୍ତ, ଆକାର 55–70 mm, ସମାନ ରଙ୍ଗ, ଗଜା ନାହିଁ। ସର୍ବୋଚ୍ଚ ଦର।"], "Size 40–55 mm, moisture up to 12%, under 5% minor blemish. Usually about 10% below Grade A.": ["आकार 40–55 mm, नमी 12% तक, 5% से कम हल्के दाग। आम तौर पर ग्रेड A से लगभग 10% कम।", "आकार 40–55 mm, ओलावा 12% पर्यंत, 5% पेक्षा कमी किरकोळ डाग. साधारणपणे ग्रेड A पेक्षा 10% कमी.", "કદ 40–55 mm, ભેજ 12% સુધી, 5% થી ઓછા નાના ડાઘ. સામાન્ય રીતે ગ્રેડ A થી આશરે 10% ઓછો.", "ଆକାର 40–55 mm, ଆର୍ଦ୍ରତା 12% ପର୍ଯ୍ୟନ୍ତ, 5% ରୁ କମ୍ ସାମାନ୍ୟ ଦାଗ। ସାଧାରଣତଃ ଗ୍ରେଡ୍ A ଠାରୁ ପ୍ରାୟ 10% କମ୍।"], "Fair Average Quality: mixed sizes, up to 10% defects. Sold at the base mandi rate.": ["उचित औसत गुणवत्ता: मिले-जुले आकार, 10% तक खराबी। मंडी के आधार भाव पर बिकता है।", "सर्वसाधारण दर्जा: मिश्र आकार, 10% पर्यंत दोष. मंडीच्या मूळ भावाने विक्री.", "સરેરાશ ગુણવત્તા: મિશ્ર કદ, 10% સુધી ખામી. મંડીના મૂળ ભાવે વેચાય છે.", "ହାରାହାରି ଗୁଣବତ୍ତା: ମିଶ୍ରିତ ଆକାର, 10% ପର୍ଯ୍ୟନ୍ତ ତ୍ରୁଟି। ମଣ୍ଡିର ମୂଳ ଦରରେ ବିକ୍ରି।"], "Farmers": ["किसान", "शेतकरी", "ખેડૂતો", "କୃଷକ"], "Pooled tonnage": ["जोड़ा गया वज़न", "एकत्रित टनेज", "એકત્ર ટનેજ", "ଏକତ୍ରିତ ଟନ"], "Freight on offer: {0} ({1} per quintal)": ["प्रस्तावित भाड़ा: {0} ({1} प्रति क्विंटल)", "देऊ केलेले भाडे: {0} (प्रति क्विंटल {1})", "ઓફર કરેલું ભાડું: {0} (ક્વિન્ટલ દીઠ {1})", "ପ୍ରସ୍ତାବିତ ଭଡ଼ା: {0} (କ୍ୱିଣ୍ଟାଲ ପିଛା {1})"], "Freight request": ["भाड़े का अनुरोध", "वाहतूक विनंती", "ભાડા વિનંતી", "ପରିବହନ ଅନୁରୋଧ"], "Grade A Onion Pool to {0} hub, Pune": ["ग्रेड A प्याज़ पूल से {0} हब, पुणे", "ग्रेड A कांदा पूल ते {0} हब, पुणे", "ગ્રેડ A ડુંગળી પૂલથી {0} હબ, પુણે", "ଗ୍ରେଡ୍ A ପିଆଜ ପୁଲରୁ {0} ହବ୍, ପୁଣେ"], "Grade A pool • {0} quintals • {1} farmers • {2} at {3}/qtl": ["ग्रेड A पूल • {0} क्विंटल • {1} किसान • {2}, {3}/qtl पर", "ग्रेड A पूल • {0} क्विंटल • {1} शेतकरी • {2}, {3}/qtl दराने", "ગ્રેડ A પૂલ • {0} ક્વિન્ટલ • {1} ખેડૂતો • {2}, {3}/qtl ભાવે", "ଗ୍ରେଡ୍ A ପୁଲ • {0} କ୍ୱିଣ୍ଟାଲ • {1} କୃଷକ • {2}, {3}/qtl ଦରରେ"], "Gross {0} kg − Tare {1} kg = Net {2} kg": ["कुल {0} kg − खाली ट्रक {1} kg = शुद्ध {2} kg", "एकूण {0} kg − रिकामा ट्रक {1} kg = निव्वळ {2} kg", "કુલ {0} kg − ખાલી ટ્રક {1} kg = ચોખ્ખું {2} kg", "ମୋଟ {0} kg − ଖାଲି ଟ୍ରକ୍ {1} kg = ନିଟ୍ {2} kg"], "Handling and loading": ["हैंडलिंग और लोडिंग", "हाताळणी व भरणी", "હેન્ડલિંગ અને લોડિંગ", "ପରିଚାଳନା ଓ ଲୋଡିଂ"], "Haveli Onion Pool, {0}: {1} / {2} quintals filled": ["हवेली प्याज़ पूल, {0}: {1} / {2} क्विंटल भरा", "हवेली कांदा पूल, {0}: {1} / {2} क्विंटल भरले", "હવેલી ડુંગળી પૂલ, {0}: {1} / {2} ક્વિન્ટલ ભરાયું", "ହବେଲି ପିଆଜ ପୁଲ, {0}: {1} / {2} କ୍ୱିଣ୍ଟାଲ ପୂରଣ"], "Headline vs net (₹ per quintal)": ["घोषित बनाम शुद्ध (₹ प्रति क्विंटल)", "जाहीर विरुद्ध निव्वळ (₹ प्रति क्विंटल)", "જાહેર સામે ચોખ્ખો (₹ ક્વિન્ટલ દીઠ)", "ଘୋଷିତ ବନାମ ନିଟ୍ (₹ କ୍ୱିଣ୍ଟାଲ ପିଛା)"], "Highest headline, not highest net": ["सबसे ऊँचा घोषित भाव, पर सबसे ज़्यादा कमाई नहीं", "सर्वाधिक जाहीर भाव, पण सर्वाधिक निव्वळ नाही", "સૌથી ઊંચો જાહેર ભાવ, પણ સૌથી વધુ ચોખ્ખી રકમ નહીં", "ସର୍ବାଧିକ ଘୋଷିତ ଦର, କିନ୍ତୁ ସର୍ବାଧିକ ନିଟ୍ ନୁହେଁ"], "Hours to pay after delivery. Target: 36 h or less.": ["डिलीवरी के बाद भुगतान में लगे घंटे। लक्ष्य: 36 घंटे या कम।", "माल पोहोचल्यानंतर पेमेंटचे तास. लक्ष्य: 36 तास किंवा कमी.", "ડિલિવરી પછી ચુકવણીના કલાક. લક્ષ્ય: 36 કલાક કે ઓછા.", "ଡେଲିଭରି ପରେ ଦେୟ ପାଇଁ ଘଣ୍ଟା। ଲକ୍ଷ୍ୟ: 36 ଘଣ୍ଟା ବା କମ୍।"], "How buyers are scored": ["खरीदारों का स्कोर कैसे बनता है", "खरेदीदारांचा गुणांक कसा ठरतो", "ખરીદદારોનો સ્કોર કેવી રીતે ગણાય છે", "କ୍ରେତାଙ୍କ ସ୍କୋର କିପରି ହିସାବ ହୁଏ"], "Your buyer profile: {0}": ["आपकी खरीदार प्रोफ़ाइल: {0}", "तुमची खरेदीदार प्रोफाइल: {0}", "તમારી ખરીદદાર પ્રોફાઇલ: {0}", "ଆପଣଙ୍କ କ୍ରେତା ପ୍ରୋଫାଇଲ: {0}"], "Illustrative scenario, not measured results": ["उदाहरण परिदृश्य, मापे गए नतीजे नहीं", "उदाहरणादाखल परिस्थिती, मोजलेले निकाल नाहीत", "ઉદાહરણ રૂપ સ્થિતિ, માપેલા પરિણામો નથી", "ଉଦାହରଣ ପରିସ୍ଥିତି, ମାପାଯାଇଥିବା ଫଳାଫଳ ନୁହେଁ"], "Indicative only. Confirm with your local agriculture officer before spraying anything.": ["केवल संकेत के लिए। कुछ भी छिड़कने से पहले स्थानीय कृषि अधिकारी से पूछें।", "फक्त मार्गदर्शनासाठी. काहीही फवारण्यापूर्वी स्थानिक कृषी अधिकाऱ्याचा सल्ला घ्या.", "માત્ર સૂચક. કંઈપણ છાંટતા પહેલાં સ્થાનિક કૃષિ અધિકારીની સલાહ લો.", "କେବଳ ସୂଚକ। କିଛି ସିଞ୍ଚନ କରିବା ପୂର୍ବରୁ ସ୍ଥାନୀୟ କୃଷି ଅଧିକାରୀଙ୍କୁ ପଚାରନ୍ତୁ।"], "Language": ["भाषा", "भाषा", "ભાષા", "ଭାଷା"], "Role": ["भूमिका", "भूमिका", "ભૂમિકા", "ଭୂମିକା"], "Lot aggregated and quality graded": ["लॉट जोड़ा गया और ग्रेड तय हुआ", "माल एकत्र करून प्रतवारी केली", "લોટ એકત્ર કરી ગ્રેડ નક્કી થયો", "ଲଟ୍ ଏକତ୍ରିତ ଓ ଗ୍ରେଡ୍ ନିର୍ଣ୍ଣୟ"], "Weighing record for each truck": ["हर ट्रक का तौल रिकॉर्ड", "प्रत्येक ट्रकची वजन नोंद", "દરેક ટ્રકનો વજન રેકોર્ડ", "ପ୍ରତ୍ୟେକ ଟ୍ରକର ଓଜନ ରେକର୍ଡ"], "Mandi fee ({0}%)": ["मंडी शुल्क ({0}%)", "मंडी शुल्क ({0}%)", "મંડી ફી ({0}%)", "ମଣ୍ଡି ଶୁଳ୍କ ({0}%)"], "Member lots (FPO admin)": ["सदस्यों के लॉट (एफ़पीओ एडमिन)", "सदस्यांचे लॉट (एफपीओ अॅडमिन)", "સભ્યોના લોટ (FPO એડમિન)", "ସଦସ୍ୟଙ୍କ ଲଟ୍ (FPO ଆଡମିନ୍)"], "My fleet": ["मेरे वाहन", "माझी वाहने", "મારાં વાહનો", "ମୋ ଗାଡ଼ିଗୁଡ଼ିକ"], "Net price compared with a distress local sale": ["मजबूरी की स्थानीय बिक्री की तुलना में शुद्ध भाव", "नाईलाजाने केलेल्या स्थानिक विक्रीच्या तुलनेत निव्वळ भाव", "મજબૂરીના સ્થાનિક વેચાણ સામે ચોખ્ખો ભાવ", "ବାଧ୍ୟତାମୂଳକ ସ୍ଥାନୀୟ ବିକ୍ରି ତୁଳନାରେ ନିଟ୍ ଦର"], "Payment cycle, compared with 14 days": ["भुगतान समय, 14 दिन की तुलना में", "पेमेंट कालावधी, 14 दिवसांच्या तुलनेत", "ચુકવણી સમય, 14 દિવસની સરખામણીએ", "ଦେୟ ସମୟ, 14 ଦିନ ତୁଳନାରେ"], "Unsold or wasted produce after harvest": ["कटाई के बाद न बिकी या खराब उपज", "काढणीनंतर न विकलेला किंवा वाया गेलेला माल", "લણણી પછી ન વેચાયેલી કે બગડેલી ઉપજ", "ଅମଳ ପରେ ଅବିକ୍ରିତ ବା ନଷ୍ଟ ଉତ୍ପାଦ"], "Next step: switch to the FPO Admin role and accept a bid.": ["अगला कदम: एफ़पीओ एडमिन भूमिका चुनें और बोली स्वीकारें।", "पुढची पायरी: एफपीओ अॅडमिन भूमिका निवडा आणि बोली स्वीकारा.", "આગલું પગલું: FPO એડમિન ભૂમિકા પસંદ કરી બોલી સ્વીકારો.", "ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପ: FPO ଆଡମିନ୍ ଭୂମିକା ବାଛି ଡାକ ଗ୍ରହଣ କରନ୍ତୁ।"], "Next: accept the load in the Transporter role.": ["अगला: ट्रांसपोर्टर भूमिका में लोड स्वीकारें।", "पुढे: ट्रान्सपोर्टर भूमिकेत माल स्वीकारा.", "આગળ: ટ્રાન્સપોર્ટર ભૂમિકામાં લોડ સ્વીકારો.", "ପରେ: ଟ୍ରାନ୍ସପୋର୍ଟର ଭୂମିକାରେ ଲୋଡ୍ ଗ୍ରହଣ କରନ୍ତୁ।"], "Next: book trucks in the pool section (Farmer or FPO Admin role).": ["अगला: पूल हिस्से में ट्रक बुक करें (किसान या एफ़पीओ एडमिन भूमिका)।", "पुढे: पूल विभागात ट्रक बुक करा (शेतकरी किंवा एफपीओ अॅडमिन भूमिका).", "આગળ: પૂલ વિભાગમાં ટ્રક બુક કરો (ખેડૂત કે FPO એડમિન ભૂમિકા).", "ପରେ: ପୁଲ ବିଭାଗରେ ଟ୍ରକ୍ ବୁକ୍ କରନ୍ତୁ (କୃଷକ ବା FPO ଆଡମିନ୍ ଭୂମିକା)।"], "No open requests. When the FPO books trucks for a pool, the request appears here.": ["कोई खुला अनुरोध नहीं। एफ़पीओ के ट्रक बुक करने पर अनुरोध यहाँ दिखेगा।", "सध्या विनंती नाही. एफपीओने ट्रक बुक केल्यावर ती येथे दिसेल.", "કોઈ ખુલ્લી વિનંતી નથી. FPO ટ્રક બુક કરે ત્યારે અહીં દેખાશે.", "କୌଣସି ଖୋଲା ଅନୁରୋଧ ନାହିଁ। FPO ଟ୍ରକ୍ ବୁକ୍ କଲେ ଏଠାରେ ଦେଖାଯିବ।"], "No order yet. The tracker starts when the FPO admin accepts a bid.": ["अभी कोई ऑर्डर नहीं। एफ़पीओ एडमिन के बोली स्वीकारने पर ट्रैकर शुरू होगा।", "अजून ऑर्डर नाही. एफपीओ अॅडमिनने बोली स्वीकारल्यावर ट्रॅकर सुरू होईल.", "હજુ કોઈ ઓર્ડર નથી. FPO એડમિન બોલી સ્વીકારે ત્યારે ટ્રૅકર શરૂ થશે.", "ଏପର୍ଯ୍ୟନ୍ତ ଅର୍ଡର ନାହିଁ। FPO ଆଡମିନ୍ ଡାକ ଗ୍ରହଣ କଲେ ଟ୍ରାକର ଆରମ୍ଭ ହେବ।"], "Quick demo: accept the GreenCart Foods bid": ["झटपट डेमो: GreenCart Foods की बोली स्वीकारें", "झटपट डेमो: GreenCart Foods ची बोली स्वीकारा", "ઝડપી ડેમો: GreenCart Foods ની બોલી સ્વીકારો", "ଶୀଘ୍ର ଡେମୋ: GreenCart Foods ର ଡାକ ଗ୍ରହଣ କରନ୍ତୁ"], "Order, weighing and payment tracker": ["ऑर्डर, तौल और भुगतान ट्रैकर", "ऑर्डर, वजन व पेमेंट ट्रॅकर", "ઓર્ડર, વજન અને ચુકવણી ટ્રૅકર", "ଅର୍ଡର, ଓଜନ ଓ ଦେୟ ଟ୍ରାକର"], "Restart demo": ["डेमो फिर शुरू करें", "डेमो पुन्हा सुरू करा", "ડેમો ફરી શરૂ કરો", "ଡେମୋ ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ"], "Simulate next milestone": ["अगला चरण दिखाएँ", "पुढचा टप्पा दाखवा", "આગલો તબક્કો બતાવો", "ପରବର୍ତ୍ତୀ ପର୍ଯ୍ୟାୟ ଦେଖାନ୍ତୁ"], "Other members ({0})": ["अन्य सदस्य ({0})", "इतर सदस्य ({0})", "અન્ય સભ્યો ({0})", "ଅନ୍ୟ ସଦସ୍ୟ ({0})"], "Payment cycle target": ["भुगतान समय का लक्ष्य", "पेमेंट कालावधीचे लक्ष्य", "ચુકવણી સમયનું લક્ષ્ય", "ଦେୟ ସମୟ ଲକ୍ଷ୍ୟ"], "Target with MandiLens: 36 h": ["MandiLens के साथ लक्ष्य: 36 घंटे", "MandiLens सह लक्ष्य: 36 तास", "MandiLens સાથે લક્ષ્ય: 36 કલાક", "MandiLens ସହ ଲକ୍ଷ୍ୟ: 36 ଘଣ୍ଟା"], "Pool closed": ["पूल बंद", "पूल बंद", "પૂલ બંધ", "ପୁଲ ବନ୍ଦ"], "Premium is compared with the sample Pune Grade A headline price of {0}/qtl, before costs.": ["अतिरिक्त भाव की तुलना पुणे के नमूना ग्रेड A घोषित भाव {0}/qtl से है, खर्च से पहले।", "जादा भावाची तुलना पुण्याच्या नमुना ग्रेड A जाहीर भाव {0}/qtl शी आहे, खर्चापूर्वी.", "વધારાનો ભાવ પુણેના નમૂના ગ્રેડ A જાહેર ભાવ {0}/qtl સામે છે, ખર્ચ પહેલાં.", "ଅତିରିକ୍ତ ଦର ପୁଣେର ନମୁନା ଗ୍ରେଡ୍ A ଘୋଷିତ ଦର {0}/qtl ସହ ତୁଳନା, ଖର୍ଚ୍ଚ ପୂର୍ବରୁ।"], "Proposed business model": ["प्रस्तावित व्यवसाय मॉडल", "प्रस्तावित व्यवसाय मॉडेल", "સૂચિત બિઝનેસ મોડેલ", "ପ୍ରସ୍ତାବିତ ବ୍ୟବସାୟ ମଡେଲ"], "Prototype with sample data": ["नमूना डेटा वाला प्रोटोटाइप", "नमुना डेटासह प्रोटोटाइप", "નમૂના ડેટા સાથેનો પ્રોટોટાઇપ", "ନମୁନା ତଥ୍ୟ ସହିତ ପ୍ରୋଟୋଟାଇପ୍"], "Pune Gultekdi sample 7-day trend (₹/qtl)": ["पुणे गुलटेकड़ी का नमूना 7-दिन रुझान (₹/qtl)", "पुणे गुलटेकडीचा नमुना 7-दिवसांचा कल (₹/qtl)", "પુણે ગુલટેકડીનો નમૂના 7-દિવસનો ટ્રેન્ડ (₹/qtl)", "ପୁଣେ ଗୁଲଟେକଡ଼ି ନମୁନା 7-ଦିନିଆ ଧାରା (₹/qtl)"], "Quantity: {0} quintals": ["मात्रा: {0} क्विंटल", "प्रमाण: {0} क्विंटल", "જથ્થો: {0} ક્વિન્ટલ", "ପରିମାଣ: {0} କ୍ୱିଣ୍ଟାଲ"], "SAMPLE REPORT: onion example. This is not an analysis of your photo.": ["नमूना रिपोर्ट: प्याज़ का उदाहरण। यह आपकी फ़ोटो की जाँच नहीं है।", "नमुना अहवाल: कांद्याचे उदाहरण. हे तुमच्या फोटोचे विश्लेषण नाही.", "નમૂના રિપોર્ટ: ડુંગળીનું ઉદાહરણ. આ તમારા ફોટાનું વિશ્લેષણ નથી.", "ନମୁନା ରିପୋର୍ଟ: ପିଆଜ ଉଦାହରଣ। ଏହା ଆପଣଙ୍କ ଫଟୋର ବିଶ୍ଳେଷଣ ନୁହେଁ।"], "What I see: small pale leaf spots with purple centres, and leaf tips drying.": ["क्या दिख रहा है: पत्तों पर छोटे हल्के धब्बे, बीच में बैंगनी रंग, और सूखते सिरे।", "काय दिसते: पानांवर जांभळ्या मध्याचे लहान फिकट ठिपके आणि वाळणारी टोके.", "શું દેખાય છે: પાન પર જાંબલી કેન્દ્રવાળા નાના ઝાંખા ડાઘ અને સુકાતી ટોચ.", "କ'ଣ ଦେଖାଯାଉଛି: ପତ୍ରରେ ବାଇଗଣୀ କେନ୍ଦ୍ର ଥିବା ଛୋଟ ଫିକା ଦାଗ ଓ ଶୁଖୁଥିବା ଅଗ।"], "Likely cause: this pattern is typical of purple blotch, a fungal disease. A real photo needs checking to confirm it.": ["संभावित कारण: यह लक्षण पर्पल ब्लॉच नामक फफूंद रोग जैसा है। पुष्टि के लिए असली फ़ोटो की जाँच ज़रूरी है।", "संभाव्य कारण: ही लक्षणे जांभळा करपा या बुरशीजन्य रोगासारखी आहेत. खात्रीसाठी खरा फोटो तपासावा लागेल.", "સંભવિત કારણ: આ લક્ષણ પર્પલ બ્લોચ નામના ફૂગજન્ય રોગ જેવું છે. ખાતરી માટે સાચો ફોટો તપાસવો પડે.", "ସମ୍ଭାବ୍ୟ କାରଣ: ଏହି ଲକ୍ଷଣ ପର୍ପଲ ବ୍ଲଚ୍ ନାମକ କବକ ରୋଗ ପରି। ନିଶ୍ଚିତ କରିବାକୁ ପ୍ରକୃତ ଫଟୋ ଯାଞ୍ଚ ଆବଶ୍ୟକ।"], "Low-cost prevention: remove badly affected leaves, avoid overhead and evening watering, keep good spacing and rotate crops.": ["सस्ता बचाव: ज़्यादा खराब पत्ते हटाएँ, ऊपर से और शाम को पानी न दें, उचित दूरी रखें और फसल चक्र अपनाएँ।", "स्वस्त उपाय: जास्त बाधित पाने काढा, वरून व संध्याकाळी पाणी देऊ नका, योग्य अंतर ठेवा व पीक फेरपालट करा.", "સસ્તો ઉપાય: વધુ બગડેલાં પાન કાઢો, ઉપરથી અને સાંજે પાણી ન આપો, યોગ્ય અંતર રાખો અને પાક ફેરબદલી કરો.", "କମ୍ ଖର୍ଚ୍ଚ ପ୍ରତିରୋଧ: ଅଧିକ ପ୍ରଭାବିତ ପତ୍ର କାଢ଼ନ୍ତୁ, ଉପରୁ ଓ ସନ୍ଧ୍ୟାରେ ପାଣି ଦିଅନ୍ତୁ ନାହିଁ, ଠିକ୍ ଦୂରତା ରଖନ୍ତୁ ଓ ଫସଲ ପର୍ଯ୍ୟାୟ କରନ୍ତୁ।"], "Effect on grade and price: smaller bulbs may fall to a lower grade. Cure and sort the crop before selling.": ["ग्रेड और भाव पर असर: छोटे कंद निचले ग्रेड में जा सकते हैं। बेचने से पहले सुखाएँ और छाँटें।", "प्रतवारी व भावावर परिणाम: लहान कांदे खालच्या ग्रेडमध्ये जाऊ शकतात. विक्रीपूर्वी सुकवून निवड करा.", "ગ્રેડ અને ભાવ પર અસર: નાના કંદ નીચા ગ્રેડમાં જઈ શકે. વેચતા પહેલાં સૂકવીને છટણી કરો.", "ଗ୍ରେଡ୍ ଓ ଦର ଉପରେ ପ୍ରଭାବ: ଛୋଟ କନ୍ଦ ନିମ୍ନ ଗ୍ରେଡ୍‌କୁ ଯାଇପାରେ। ବିକିବା ପୂର୍ବରୁ ଶୁଖାଇ ବାଛନ୍ତୁ।"], "When to get help: contact the Krishi Vigyan Kendra if spots spread over several days.": ["मदद कब लें: कई दिनों तक धब्बे फैलें तो कृषि विज्ञान केंद्र से संपर्क करें।", "मदत केव्हा घ्यावी: अनेक दिवस ठिपके पसरत राहिल्यास कृषी विज्ञान केंद्राशी संपर्क करा.", "મદદ ક્યારે લેવી: ઘણા દિવસ ડાઘ ફેલાય તો કૃષિ વિજ્ઞાન કેન્દ્રનો સંપર્ક કરો.", "କେବେ ସାହାଯ୍ୟ ନେବେ: କିଛି ଦିନ ଧରି ଦାଗ ବ୍ୟାପିଲେ କୃଷି ବିଜ୍ଞାନ କେନ୍ଦ୍ରକୁ ଯୋଗାଯୋଗ କରନ୍ତୁ।"], "Sale value {0} − freight {1} = {2} to {3} farmers, before any other charges": ["बिक्री {0} − भाड़ा {1} = {2}, {3} किसानों को, बाकी शुल्क से पहले", "विक्री {0} − भाडे {1} = {2}, {3} शेतकऱ्यांना, इतर शुल्कापूर्वी", "વેચાણ {0} − ભાડું {1} = {2}, {3} ખેડૂતોને, અન્ય ચાર્જ પહેલાં", "ବିକ୍ରି {0} − ଭଡ଼ା {1} = {2}, {3} କୃଷକଙ୍କୁ, ଅନ୍ୟ ଶୁଳ୍କ ପୂର୍ବରୁ"], "Sample Grade A certificate": ["नमूना ग्रेड A प्रमाणपत्र", "नमुना ग्रेड A प्रमाणपत्र", "નમૂના ગ્રેડ A પ્રમાણપત્ર", "ନମୁନା ଗ୍ରେଡ୍ A ପ୍ରମାଣପତ୍ର"], "Sample price, not a live feed": ["नमूना भाव, लाइव फ़ीड नहीं", "नमुना भाव, थेट फीड नाही", "નમૂના ભાવ, લાઇવ ફીડ નથી", "ନମୁନା ଦର, ଲାଇଭ୍ ଫିଡ୍ ନୁହେଁ"], "Score = on-time payments 50%, payment speed 30%, disputes 20%. Trusted 85 and above, Reliable 75 to 84, Pays slowly below 75.": ["स्कोर = समय पर भुगतान 50%, भुगतान गति 30%, विवाद 20%। 85+ भरोसेमंद, 75–84 विश्वसनीय, 75 से कम धीमा भुगतान।", "गुणांक = वेळेवर पेमेंट 50%, पेमेंट वेग 30%, वाद 20%. 85+ विश्वासू, 75–84 भरवशाचा, 75 खाली हळू पेमेंट.", "સ્કોર = સમયસર ચુકવણી 50%, ઝડપ 30%, વિવાદ 20%. 85+ વિશ્વાસપાત્ર, 75–84 ભરોસાપાત્ર, 75 થી ઓછા ધીમી ચુકવણી.", "ସ୍କୋର = ଠିକ୍ ସମୟରେ ଦେୟ 50%, ଗତି 30%, ବିବାଦ 20%। 85+ ବିଶ୍ୱସ୍ତ, 75–84 ନିର୍ଭରଯୋଗ୍ୟ, 75 ରୁ କମ୍ ଧୀର ଦେୟ।"], "Shared trucks and freight split": ["साझा ट्रक और भाड़े का बँटवारा", "सामायिक ट्रक व भाडे वाटणी", "સહિયારા ટ્રક અને ભાડાની વહેંચણી", "ମିଳିତ ଟ୍ରକ୍ ଓ ଭଡ଼ା ବଣ୍ଟନ"], "The highest bid ({0}, {1}/qtl) comes from the slowest payer: {2} hours to pay. Compare payment speed before you accept.": ["सबसे ऊँची बोली ({0}, {1}/qtl) सबसे धीमे भुगतान करने वाले की है: {2} घंटे। स्वीकारने से पहले भुगतान गति देखें।", "सर्वोच्च बोली ({0}, {1}/qtl) सर्वात हळू पैसे देणाऱ्याची आहे: {2} तास. स्वीकारण्यापूर्वी पेमेंट वेग तपासा.", "સૌથી ઊંચી બોલી ({0}, {1}/qtl) સૌથી ધીમા ચૂકવનારની છે: {2} કલાક. સ્વીકારતાં પહેલાં ચુકવણી ઝડપ જુઓ.", "ସର୍ବୋଚ୍ଚ ଡାକ ({0}, {1}/qtl) ସବୁଠାରୁ ଧୀରେ ଦେୟ ଦେଉଥିବା କ୍ରେତାଙ୍କର: {2} ଘଣ୍ଟା। ଗ୍ରହଣ ପୂର୍ବରୁ ଦେୟ ଗତି ଦେଖନ୍ତୁ।"], "These figures are assumptions to test in a pilot. MandiLens does not guarantee prices or outcomes.": ["ये आँकड़े पायलट में परखे जाने वाले अनुमान हैं। MandiLens भाव या नतीजों की गारंटी नहीं देता।", "हे आकडे पायलटमध्ये तपासायचे अंदाज आहेत. MandiLens भाव किंवा निकालाची हमी देत नाही.", "આ આંકડા પાયલટમાં ચકાસવાના અંદાજ છે. MandiLens ભાવ કે પરિણામની ગેરંટી આપતું નથી.", "ଏହି ତଥ୍ୟଗୁଡ଼ିକ ପାଇଲଟରେ ପରୀକ୍ଷା କରିବା ପାଇଁ ଅନୁମାନ। MandiLens ଦର ବା ଫଳାଫଳର ନିଶ୍ଚିତତା ଦିଏ ନାହିଁ।"], "Thin bar: headline • Thick bar: net take-home": ["पतली पट्टी: घोषित • मोटी पट्टी: हाथ में आने वाली", "बारीक पट्टी: जाहीर • जाड पट्टी: हातात येणारी", "પાતળી પટ્ટી: જાહેર • જાડી પટ્ટી: હાથમાં આવતી", "ସରୁ ପଟି: ଘୋଷିତ • ମୋଟା ପଟି: ହାତକୁ ଆସୁଥିବା"], "Onion": ["प्याज़", "कांदा", "ડુંગળી", "ପିଆଜ"], "Tomato": ["टमाटर", "टोमॅटो", "ટામેટા", "ଟମାଟୋ"], "Soybean": ["सोयाबीन", "सोयाबीन", "સોયાબીન", "ସୋୟାବିନ"], "Tur Dal": ["तूर दाल", "तूर डाळ", "તુવેર દાળ", "ହରଡ଼ ଡାଲି"], "Pomegranate": ["अनार", "डाळिंब", "દાડમ", "ଡାଳିମ୍ବ"], "Total net: {0} kg": ["कुल शुद्ध: {0} kg", "एकूण निव्वळ: {0} kg", "કુલ ચોખ્ખું: {0} kg", "ମୋଟ ନିଟ୍: {0} kg"], "Total {0} qtl from {1} farmers.": ["कुल {0} qtl, {1} किसानों से।", "एकूण {0} qtl, {1} शेतकऱ्यांकडून.", "કુલ {0} qtl, {1} ખેડૂતો પાસેથી.", "ମୋଟ {0} qtl, {1} କୃଷକଙ୍କଠାରୁ।"], "Transport ({0} km)": ["ढुलाई ({0} km)", "वाहतूक ({0} km)", "પરિવહન ({0} km)", "ପରିବହନ ({0} km)"], "Transporter desk": ["ट्रांसपोर्टर डेस्क", "ट्रान्सपोर्टर डेस्क", "ટ્રાન્સપોર્ટર ડેસ્ક", "ଟ୍ରାନ୍ସପୋର୍ଟର ଡେସ୍କ"], "Trust signals": ["भरोसे के संकेत", "विश्वासाचे निर्देशक", "વિશ્વાસના સંકેતો", "ବିଶ୍ୱାସ ସୂଚକ"], "Vehicles, drivers and rates are sample data.": ["वाहन, चालक और दरें नमूना डेटा हैं।", "वाहने, चालक व दर नमुना डेटा आहेत.", "વાહનો, ડ્રાઇવર અને દર નમૂના ડેટા છે.", "ଗାଡ଼ି, ଚାଳକ ଓ ଦର ନମୁନା ତଥ୍ୟ।"], "View sample report": ["नमूना रिपोर्ट देखें", "नमुना अहवाल पाहा", "નમૂના રિપોર્ટ જુઓ", "ନମୁନା ରିପୋର୍ଟ ଦେଖନ୍ତୁ"], "Village": ["गाँव", "गाव", "ગામ", "ଗାଁ"], "Voice and text": ["आवाज़ और टेक्स्ट", "आवाज व मजकूर", "અવાજ અને લખાણ", "ସ୍ୱର ଓ ଲେଖା"], "Voice query": ["बोलकर पूछें", "बोलून विचारा", "બોલીને પૂછો", "କହି ପଚାରନ୍ତୁ"], "Your contribution: {0} qtl": ["आपका योगदान: {0} qtl", "तुमचे योगदान: {0} qtl", "તમારું યોગદાન: {0} qtl", "ଆପଣଙ୍କ ଯୋଗଦାନ: {0} qtl"], "Your crop photo": ["आपकी फसल की फ़ोटो", "तुमच्या पिकाचा फोटो", "તમારા પાકનો ફોટો", "ଆପଣଙ୍କ ଫସଲ ଫଟୋ"], "Your diagnosis and low-cost prevention steps will appear here.": ["जाँच का नतीजा और सस्ते बचाव के कदम यहाँ दिखेंगे।", "निदान व स्वस्त उपाय येथे दिसतील.", "નિદાન અને સસ્તા ઉપાય અહીં દેખાશે.", "ନିର୍ଣ୍ଣୟ ଓ ସସ୍ତା ପ୍ରତିରୋଧ ଉପାୟ ଏଠାରେ ଦେଖାଯିବ।"], "Analysing…": ["जाँच हो रही है…", "तपासणी सुरू आहे…", "વિશ્લેષણ ચાલુ છે…", "ବିଶ୍ଳେଷଣ ଚାଲିଛି…"], "Stop": ["रोकें", "थांबवा", "રોકો", "ବନ୍ଦ କରନ୍ତୁ"], "dispatched on time": ["समय पर रवाना", "वेळेवर रवाना", "સમયસર રવાના", "ଠିକ୍ ସମୟରେ ପ୍ରେରିତ"], "grade matched the certificate": ["ग्रेड प्रमाणपत्र से मेल", "ग्रेड प्रमाणपत्राशी जुळला", "ગ્રેડ પ્રમાણપત્ર સાથે મેળ", "ଗ୍ରେଡ୍ ପ୍ରମାଣପତ୍ର ସହ ମେଳ"], "lots settled": ["लॉट निपटाए", "लॉट पूर्ण", "લોટ પૂર્ણ", "ଲଟ୍ ସମ୍ପୂର୍ଣ୍ଣ"], "weight disputes": ["वज़न विवाद", "वजन वाद", "વજન વિવાદ", "ଓଜନ ବିବାଦ"], "{0} accepted {1} kg, 0 kg rejected": ["{0} ने {1} kg स्वीकारा, 0 kg अस्वीकार", "{0} ने {1} kg स्वीकारले, 0 kg नाकारले", "{0} એ {1} kg સ્વીકાર્યું, 0 kg નકાર્યું", "{0} {1} kg ଗ୍ରହଣ କଲେ, 0 kg ପ୍ରତ୍ୟାଖ୍ୟାନ"], "{0} h to pay • {1}% on time • disputes: {2} in {3} orders": ["भुगतान {0} घंटे • {1}% समय पर • विवाद: {3} ऑर्डर में {2}", "पेमेंट {0} तास • {1}% वेळेवर • वाद: {3} ऑर्डरमध्ये {2}", "ચુકવણી {0} કલાક • {1}% સમયસર • વિવાદ: {3} ઓર્ડરમાં {2}", "ଦେୟ {0} ଘଣ୍ଟା • {1}% ଠିକ୍ ସମୟରେ • ବିବାଦ: {3} ଅର୍ଡରରେ {2}"], "{0} pays {1}/qtl more on paper, yet {2} puts {3} more in your hands.": ["{0} काग़ज़ पर {1}/qtl ज़्यादा देती है, फिर भी {2} से आपके हाथ में {3} ज़्यादा आते हैं।", "{0} कागदावर {1}/qtl जास्त देते, तरीही {2} मुळे हातात {3} जास्त येतात.", "{0} કાગળ પર {1}/qtl વધુ આપે છે, છતાં {2} થી તમારા હાથમાં {3} વધુ આવે છે.", "{0} କାଗଜରେ {1}/qtl ଅଧିକ ଦିଏ, ତଥାପି {2} ରେ ଆପଣଙ୍କ ହାତକୁ {3} ଅଧିକ ଆସେ।"], "{0} leads on both headline price and net take-home for this lot.": ["इस लॉट में {0} घोषित भाव और हाथ में आने वाली राशि दोनों में आगे है।", "या लॉटसाठी {0} जाहीर भाव व निव्वळ रक्कम दोन्हींत पुढे आहे.", "આ લોટ માટે {0} જાહેર ભાવ અને ચોખ્ખી રકમ બંનેમાં આગળ છે.", "ଏହି ଲଟ୍ ପାଇଁ {0} ଘୋଷିତ ଦର ଓ ନିଟ୍ ରାଶି ଉଭୟରେ ଆଗରେ।"], "{0} per quintal": ["{0} प्रति क्विंटल", "प्रति क्विंटल {0}", "ક્વિન્ટલ દીઠ {0}", "କ୍ୱିଣ୍ଟାଲ ପିଛା {0}"], "{0} quintals ({1} t) • {2} km • trucks needed: {3}": ["{0} क्विंटल ({1} t) • {2} km • ट्रक चाहिए: {3}", "{0} क्विंटल ({1} t) • {2} km • ट्रक हवेत: {3}", "{0} ક્વિન્ટલ ({1} t) • {2} km • ટ્રક જોઈએ: {3}", "{0} କ୍ୱିଣ୍ଟାଲ ({1} t) • {2} km • ଟ୍ରକ୍ ଆବଶ୍ୟକ: {3}"], "{0} quintals still open in this pool.": ["इस पूल में {0} क्विंटल जगह बाकी है।", "या पूलमध्ये {0} क्विंटल जागा शिल्लक आहे.", "આ પૂલમાં {0} ક્વિન્ટલ જગ્યા બાકી છે.", "ଏହି ପୁଲରେ {0} କ୍ୱିଣ୍ଟାଲ ସ୍ଥାନ ବାକି।"], "This adds {0} quintals to the {1} pool.": ["इससे {1} पूल में {0} क्विंटल जुड़ेंगे।", "यामुळे {1} पूलमध्ये {0} क्विंटल जोडले जातील.", "આનાથી {1} પૂલમાં {0} ક્વિન્ટલ ઉમેરાશે.", "ଏହା {1} ପୁଲରେ {0} କ୍ୱିଣ୍ଟାଲ ଯୋଡ଼ିବ।"], "This pool is still collecting. The demo buyer bids below apply to Grade A only.": ["यह पूल अभी भर रहा है। डेमो बोलियाँ केवल ग्रेड A के लिए हैं।", "हा पूल अजून भरत आहे. डेमो बोली फक्त ग्रेड A साठी आहेत.", "આ પૂલ હજુ ભરાઈ રહ્યો છે. ડેમો બોલીઓ ફક્ત ગ્રેડ A માટે છે.", "ଏହି ପୁଲ ଏବେ ବି ପୂରଣ ହେଉଛି। ଡେମୋ ଡାକ କେବଳ ଗ୍ରେଡ୍ A ପାଇଁ।"], "Add to pool": ["पूल में जोड़ें", "पूलमध्ये जोडा", "પૂલમાં ઉમેરો", "ପୁଲରେ ଯୋଡ଼ନ୍ତୁ"], "Cancel": ["रद्द करें", "रद्द करा", "રદ કરો", "ବାତିଲ କରନ୍ତୁ"], "Quintals": ["क्विंटल", "क्विंटल", "ક્વિન્ટલ", "କ୍ୱିଣ୍ଟାଲ"], "Run demo question (typed, not voice)": ["डेमो सवाल चलाएँ (टाइप किया हुआ, आवाज़ नहीं)", "डेमो प्रश्न चालवा (टाइप केलेला, आवाज नाही)", "ડેમો પ્રશ્ન ચલાવો (ટાઇપ કરેલો, અવાજ નહીં)", "ଡେମୋ ପ୍ରଶ୍ନ ଚଲାନ୍ତୁ (ଟାଇପ୍ କରାଯାଇଥିବା, ସ୍ୱର ନୁହେଁ)"], "Voice input is not supported in this browser. Type your question, or run the demo question.": ["इस ब्राउज़र में आवाज़ इनपुट नहीं चलता। सवाल टाइप करें या डेमो सवाल चलाएँ।", "या ब्राउझरमध्ये आवाज इनपुट चालत नाही. प्रश्न टाइप करा किंवा डेमो प्रश्न चालवा.", "આ બ્રાઉઝરમાં અવાજ ઇનપુટ ચાલતું નથી. પ્રશ્ન ટાઇપ કરો કે ડેમો પ્રશ્ન ચલાવો.", "ଏହି ବ୍ରାଉଜରରେ ସ୍ୱର ଇନପୁଟ୍ ସମର୍ଥିତ ନୁହେଁ। ପ୍ରଶ୍ନ ଟାଇପ୍ କରନ୍ତୁ ବା ଡେମୋ ପ୍ରଶ୍ନ ଚଲାନ୍ତୁ।"], "Microphone access is blocked. Allow it, or type your question.": ["माइक्रोफ़ोन बंद है। अनुमति दें या सवाल टाइप करें।", "मायक्रोफोन अडवला आहे. परवानगी द्या किंवा प्रश्न टाइप करा.", "માઇક્રોફોન બંધ છે. મંજૂરી આપો કે પ્રશ્ન ટાઇપ કરો.", "ମାଇକ୍ରୋଫୋନ୍ ଅବରୋଧିତ। ଅନୁମତି ଦିଅନ୍ତୁ ବା ପ୍ରଶ୍ନ ଟାଇପ୍ କରନ୍ତୁ।"], "Voice input did not work. Check your internet and try again, or type your question.": ["आवाज़ इनपुट नहीं चला। इंटरनेट जाँचकर फिर कोशिश करें या टाइप करें।", "आवाज इनपुट चालले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा किंवा टाइप करा.", "અવાજ ઇનપુટ ચાલ્યું નહીં. ઇન્ટરનેટ તપાસી ફરી પ્રયાસ કરો કે ટાઇપ કરો.", "ସ୍ୱର ଇନପୁଟ୍ କାମ କଲା ନାହିଁ। ଇଣ୍ଟରନେଟ୍ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ ବା ଟାଇପ୍ କରନ୍ତୁ।"], "No speech was heard. Try again or type your question.": ["कोई आवाज़ नहीं सुनी गई। फिर कोशिश करें या टाइप करें।", "आवाज ऐकू आला नाही. पुन्हा प्रयत्न करा किंवा टाइप करा.", "કોઈ અવાજ સંભળાયો નહીં. ફરી પ્રયાસ કરો કે ટાઇપ કરો.", "କୌଣସି ସ୍ୱର ଶୁଣାଗଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ ବା ଟାଇପ୍ କରନ୍ତୁ।"], "AI analysis needs Claude access on this page. Open it in claude.ai and allow it.": ["AI जाँच के लिए इस पेज को Claude की पहुँच चाहिए। इसे claude.ai में खोलकर अनुमति दें।", "AI विश्लेषणासाठी या पेजला Claude प्रवेश हवा. claude.ai मध्ये उघडून परवानगी द्या.", "AI વિશ્લેષણ માટે આ પેજને Claude ઍક્સેસ જોઈએ. claude.ai માં ખોલી મંજૂરી આપો.", "AI ବିଶ୍ଳେଷଣ ପାଇଁ ଏହି ପୃଷ୍ଠାକୁ Claude ପ୍ରବେଶ ଆବଶ୍ୟକ। claude.ai ରେ ଖୋଲି ଅନୁମତି ଦିଅନ୍ତୁ।"], "Photo analysis is not available in this view.": ["इस व्यू में फ़ोटो जाँच उपलब्ध नहीं है।", "या दृश्यात फोटो विश्लेषण उपलब्ध नाही.", "આ વ્યૂમાં ફોટો વિશ્લેષણ ઉપલબ્ધ નથી.", "ଏହି ଭ୍ୟୁରେ ଫଟୋ ବିଶ୍ଳେଷଣ ଉପଲବ୍ଧ ନାହିଁ।"], "Too many requests. Please wait a minute and try again.": ["बहुत ज़्यादा अनुरोध। एक मिनट रुककर फिर कोशिश करें।", "खूप विनंत्या. एक मिनिट थांबून पुन्हा प्रयत्न करा.", "ઘણી બધી વિનંતીઓ. એક મિનિટ રાહ જોઈ ફરી પ્રયાસ કરો.", "ବହୁତ ଅନୁରୋଧ। ଏକ ମିନିଟ୍ ଅପେକ୍ଷା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"], "This photo could not be read. Please try another JPG or PNG.": ["यह फ़ोटो पढ़ी नहीं जा सकी। दूसरी JPG या PNG आज़माएँ।", "हा फोटो वाचता आला नाही. दुसरा JPG किंवा PNG वापरा.", "આ ફોટો વાંચી શકાયો નહીં. બીજો JPG કે PNG અજમાવો.", "ଏହି ଫଟୋ ପଢ଼ିହେଲା ନାହିଁ। ଅନ୍ୟ JPG ବା PNG ଚେଷ୍ଟା କରନ୍ତୁ।"], "Stopped.": ["रोक दिया गया।", "थांबवले.", "રોકાયું.", "ବନ୍ଦ ହେଲା।"], "Something went wrong. Please try again.": ["कुछ गड़बड़ हुई। फिर कोशिश करें।", "काहीतरी चूक झाली. पुन्हा प्रयत्न करा.", "કંઈક ખોટું થયું. ફરી પ્રયાસ કરો.", "କିଛି ତ୍ରୁଟି ହେଲା। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"], "✔ Trusted": ["✔ भरोसेमंद", "✔ विश्वासू", "✔ વિશ્વાસપાત્ર", "✔ ବିଶ୍ୱସ୍ତ"], "✔ Reliable": ["✔ विश्वसनीय", "✔ भरवशाचा", "✔ ભરોસાપાત્ર", "✔ ନିର୍ଭରଯୋଗ୍ୟ"], "⚠ Pays slowly": ["⚠ धीमा भुगतान", "⚠ हळू पेमेंट", "⚠ ધીમી ચુકવણી", "⚠ ଧୀର ଦେୟ"], "Listen: no reading needed": ["सुनिए: पढ़ने की ज़रूरत नहीं", "ऐका: वाचण्याची गरज नाही", "સાંભળો: વાંચવાની જરૂર નથી", "ଶୁଣନ୍ତୁ: ପଢ଼ିବା ଆବଶ୍ୟକ ନାହିଁ"], "Tap a picture. The app will speak to you.": ["किसी चित्र को दबाएँ। ऐप बोलकर बताएगा।", "चित्रावर टॅप करा. अॅप बोलून सांगेल.", "ચિત્ર પર ટૅપ કરો. ઍપ બોલીને સમજાવશે.", "ଏକ ଚିତ୍ର ଛୁଅଁନ୍ତୁ। ଆପ୍ କହି ବୁଝାଇବ।"], "Best market": ["सबसे अच्छी मंडी", "सर्वोत्तम बाजार", "શ્રેષ્ઠ મંડી", "ସର୍ବୋତ୍ତମ ମଣ୍ଡି"], "Group selling": ["मिलकर बेचना", "एकत्र विक्री", "સાથે મળી વેચાણ", "ମିଳିମିଶି ବିକ୍ରି"], "My order and money": ["मेरा ऑर्डर और पैसा", "माझी ऑर्डर व पैसे", "મારો ઓર્ડર અને પૈસા", "ମୋ ଅର୍ଡର ଓ ଟଙ୍କା"], "How to use": ["कैसे इस्तेमाल करें", "कसे वापरावे", "કેવી રીતે વાપરવું", "କିପରି ବ୍ୟବହାର କରିବେ"], "Stop voice": ["आवाज़ रोकें", "आवाज थांबवा", "અવાજ બંધ કરો", "ସ୍ୱର ବନ୍ଦ କରନ୍ତୁ"], "Slow voice (from the next tap)": ["धीमी आवाज़ (अगली बार से)", "हळू आवाज (पुढच्या टॅपपासून)", "ધીમો અવાજ (આગલા ટૅપથી)", "ଧୀର ସ୍ୱର (ପରବର୍ତ୍ତୀ ଥରରୁ)"], "Words being spoken": ["बोले जा रहे शब्द", "बोलले जाणारे शब्द", "બોલાતા શબ્દો", "କୁହାଯାଉଥିବା ଶବ୍ଦ"], "Read aloud": ["पढ़कर सुनाएँ", "वाचून दाखवा", "વાંચી સંભળાવો", "ପଢ଼ି ଶୁଣାନ୍ତୁ"], "For {0} quintals of {1}, {2}, you keep the most money at {3}.": ["{0} क्विंटल {1}, {2}, के लिए सबसे ज़्यादा पैसा {3} में बचता है।", "{0} क्विंटल {1}, {2}, साठी सर्वाधिक पैसे {3} येथे हातात राहतात.", "{0} ક્વિન્ટલ {1}, {2}, માટે સૌથી વધુ પૈસા {3} માં હાથમાં રહે છે.", "{0} କ୍ୱିଣ୍ଟାଲ {1}, {2}, ପାଇଁ ସର୍ବାଧିକ ଟଙ୍କା {3} ରେ ହାତରେ ରହେ।"], "After transport, loading and mandi fee, you get about {0} rupees.": ["ढुलाई, लोडिंग और मंडी शुल्क के बाद आपको लगभग {0} रुपये मिलते हैं।", "वाहतूक, भरणी आणि मंडी शुल्कानंतर तुम्हाला सुमारे {0} रुपये मिळतात.", "પરિવહન, લોડિંગ અને મંડી ફી પછી તમને આશરે {0} રૂપિયા મળે છે.", "ପରିବହନ, ଲୋଡିଂ ଓ ମଣ୍ଡି ଶୁଳ୍କ ପରେ ଆପଣଙ୍କୁ ପ୍ରାୟ {0} ଟଙ୍କା ମିଳେ।"], "These are sample prices. Check the price today before you sell.": ["ये नमूना भाव हैं। बेचने से पहले आज का भाव पता करें।", "हे नमुना भाव आहेत. विकण्यापूर्वी आजचा भाव तपासा.", "આ નમૂના ભાવ છે. વેચતા પહેલાં આજનો ભાવ તપાસો.", "ଏଗୁଡ଼ିକ ନମୁନା ଦର। ବିକିବା ପୂର୍ବରୁ ଆଜିର ଦର ଯାଞ୍ଚ କରନ୍ତୁ।"], "In the Grade A onion group, {0} of {1} quintals are collected. Farmers in the group: {2}.": ["ग्रेड A प्याज़ समूह में {1} में से {0} क्विंटल जमा हुए हैं। समूह के किसान: {2}।", "ग्रेड A कांदा गटात {1} पैकी {0} क्विंटल जमा झाले आहेत. गटातील शेतकरी: {2}.", "ગ્રેડ A ડુંગળી જૂથમાં {1} માંથી {0} ક્વિન્ટલ ભેગા થયા છે. જૂથના ખેડૂતો: {2}.", "ଗ୍ରେଡ୍ A ପିଆଜ ଗୋଷ୍ଠୀରେ {1} ମଧ୍ୟରୁ {0} କ୍ୱିଣ୍ଟାଲ ସଂଗ୍ରହ ହୋଇଛି। ଗୋଷ୍ଠୀର କୃଷକ: {2}।"], "The buyer {0} is accepted at {1} rupees per quintal.": ["खरीदार {0} को {1} रुपये प्रति क्विंटल पर स्वीकार किया गया है।", "खरेदीदार {0} ला {1} रुपये प्रति क्विंटल दराने स्वीकारले आहे.", "ખરીદદાર {0} ને ક્વિન્ટલ દીઠ {1} રૂપિયાના ભાવે સ્વીકાર્યા છે.", "କ୍ରେତା {0} କୁ କ୍ୱିଣ୍ଟାଲ ପିଛା {1} ଟଙ୍କାରେ ଗ୍ରହଣ କରାଯାଇଛି।"], "No buyer is accepted yet. The highest price is from {0}, but this buyer pays slowly.": ["अभी कोई खरीदार तय नहीं हुआ है। सबसे ऊँचा भाव {0} का है, पर यह खरीदार देर से पैसा देता है।", "अजून खरेदीदार ठरलेला नाही. सर्वाधिक भाव {0} चा आहे, पण हा खरेदीदार उशिरा पैसे देतो.", "હજુ કોઈ ખરીદદાર નક્કી થયો નથી. સૌથી ઊંચો ભાવ {0} નો છે, પણ તે મોડા પૈસા ચૂકવે છે.", "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି କ୍ରେତା ସ୍ଥିର ହୋଇନାହାନ୍ତି। ସର୍ବାଧିକ ଦର {0} ର, କିନ୍ତୁ ଏହି କ୍ରେତା ଡେରିରେ ଟଙ୍କା ଦିଅନ୍ତି।"], "This is demo information.": ["यह डेमो जानकारी है।", "ही डेमो माहिती आहे.", "આ ડેમો માહિતી છે.", "ଏହା ଡେମୋ ସୂଚନା।"], "There is no order yet.": ["अभी कोई ऑर्डर नहीं है।", "अजून ऑर्डर नाही.", "હજુ કોઈ ઓર્ડર નથી.", "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଅର୍ଡର ନାହିଁ।"], "The order starts after the group admin accepts a buyer.": ["समूह के एडमिन के खरीदार चुनने के बाद ऑर्डर शुरू होता है।", "गटाच्या अॅडमिनने खरेदीदार स्वीकारल्यावर ऑर्डर सुरू होते.", "જૂથના એડમિન ખરીદદાર સ્વીકારે પછી ઓર્ડર શરૂ થાય છે.", "ଗୋଷ୍ଠୀ ଆଡମିନ୍ କ୍ରେତା ଗ୍ରହଣ କଲା ପରେ ଅର୍ଡର ଆରମ୍ଭ ହୁଏ।"], "The current step is: {0}.": ["अभी का चरण है: {0}।", "सध्याचा टप्पा: {0}.", "હાલનો તબક્કો: {0}.", "ବର୍ତ୍ତମାନ ପର୍ଯ୍ୟାୟ: {0}।"], "Trucks are not booked yet.": ["ट्रक अभी बुक नहीं हुए हैं।", "ट्रक अजून बुक झालेले नाहीत.", "ટ્રક હજુ બુક થયા નથી.", "ଟ୍ରକ୍ ଏପର୍ଯ୍ୟନ୍ତ ବୁକ୍ ହୋଇନାହିଁ।"], "Waiting for the transporter to accept.": ["ट्रांसपोर्टर की मंज़ूरी का इंतज़ार है।", "ट्रान्सपोर्टरच्या स्वीकृतीची वाट पाहत आहोत.", "ટ્રાન્સપોર્ટરની સ્વીકૃતિની રાહ છે.", "ଟ୍ରାନ୍ସପୋର୍ଟରଙ୍କ ସ୍ୱୀକୃତିକୁ ଅପେକ୍ଷା।"], "Sale money after truck cost is {0} rupees. This is for all {1} farmers together, before other charges.": ["ट्रक भाड़े के बाद बिक्री का पैसा {0} रुपये है। यह सभी {1} किसानों का मिलाकर है, बाकी शुल्क से पहले।", "ट्रक भाड्यानंतर विक्रीची रक्कम {0} रुपये आहे. ही सर्व {1} शेतकऱ्यांची एकत्रित रक्कम आहे, इतर शुल्कापूर्वी.", "ટ્રક ભાડા પછી વેચાણની રકમ {0} રૂપિયા છે. આ બધા {1} ખેડૂતોની ભેગી રકમ છે, અન્ય ચાર્જ પહેલાં.", "ଟ୍ରକ୍ ଭଡ଼ା ପରେ ବିକ୍ରି ଟଙ୍କା {0} ଟଙ୍କା। ଏହା ସମସ୍ତ {1} କୃଷକଙ୍କ ମିଳିତ ରାଶି, ଅନ୍ୟ ଶୁଳ୍କ ପୂର୍ବରୁ।"], "This is a demo. No real money has been paid.": ["यह डेमो है। कोई असली पैसा नहीं दिया गया है।", "हा डेमो आहे. खरे पैसे दिलेले नाहीत.", "આ ડેમો છે. કોઈ સાચા પૈસા ચૂકવાયા નથી.", "ଏହା ଏକ ଡେମୋ। କୌଣସି ପ୍ରକୃତ ଟଙ୍କା ଦିଆଯାଇନାହିଁ।"], "Tap a picture to hear information.": ["जानकारी सुनने के लिए चित्र दबाएँ।", "माहिती ऐकण्यासाठी चित्रावर टॅप करा.", "માહિતી સાંભળવા ચિત્ર પર ટૅપ કરો.", "ସୂଚନା ଶୁଣିବାକୁ ଚିତ୍ର ଛୁଅଁନ୍ତୁ।"], "The money bag tells you the best market.": ["पैसों की थैली सबसे अच्छी मंडी बताती है।", "पैशांची पिशवी सर्वोत्तम बाजार सांगते.", "પૈસાની થેલી શ્રેષ્ઠ મંડી જણાવે છે.", "ଟଙ୍କା ଥଳି ସର୍ବୋତ୍ତମ ମଣ୍ଡି ବିଷୟରେ କହେ।"], "The handshake tells you about group selling.": ["हाथ मिलाने वाला चित्र मिलकर बेचने के बारे में बताता है।", "हस्तांदोलनाचे चित्र एकत्र विक्रीबद्दल सांगते.", "હાથ મિલાવવાનું ચિત્ર સાથે વેચાણ વિશે જણાવે છે.", "ହାତ ମିଳାଇବା ଚିତ୍ର ମିଳିତ ବିକ୍ରି ବିଷୟରେ କହେ।"], "The truck tells you about your order and money.": ["ट्रक का चित्र आपके ऑर्डर और पैसे के बारे में बताता है।", "ट्रकचे चित्र तुमच्या ऑर्डर व पैशांबद्दल सांगते.", "ટ્રકનું ચિત્ર તમારા ઓર્ડર અને પૈસા વિશે જણાવે છે.", "ଟ୍ରକ୍ ଚିତ୍ର ଆପଣଙ୍କ ଅର୍ଡର ଓ ଟଙ୍କା ବିଷୟରେ କହେ।"], "The red button stops the voice.": ["लाल बटन आवाज़ रोकता है।", "लाल बटण आवाज थांबवते.", "લાલ બટન અવાજ બંધ કરે છે.", "ନାଲି ବଟନ୍ ସ୍ୱର ବନ୍ଦ କରେ।"], "To change the language, tap a language name at the top.": ["भाषा बदलने के लिए ऊपर भाषा का नाम दबाएँ।", "भाषा बदलण्यासाठी वरील भाषेच्या नावावर टॅप करा.", "ભાષા બદલવા ઉપર ભાષાના નામ પર ટૅપ કરો.", "ଭାଷା ବଦଳାଇବାକୁ ଉପରେ ଭାଷା ନାମ ଛୁଅଁନ୍ତୁ।"], "Ask a trusted helper before you sell.": ["बेचने से पहले किसी भरोसेमंद मददगार से पूछें।", "विकण्यापूर्वी विश्वासू व्यक्तीचा सल्ला घ्या.", "વેચતા પહેલાં કોઈ વિશ્વાસુ મદદગારને પૂછો.", "ବିକିବା ପୂର୍ବରୁ ଜଣେ ବିଶ୍ୱସ୍ତ ସହାୟକଙ୍କୁ ପଚାରନ୍ତୁ।"], "This browser cannot speak. Try Chrome, or ask a helper to read.": ["यह ब्राउज़र बोल नहीं सकता। Chrome आज़माएँ या किसी से पढ़वाएँ।", "हा ब्राउझर बोलू शकत नाही. Chrome वापरा किंवा कोणाकडून वाचून घ्या.", "આ બ્રાઉઝર બોલી શકતું નથી. Chrome અજમાવો કે કોઈ પાસે વંચાવો.", "ଏହି ବ୍ରାଉଜର କହିପାରେ ନାହିଁ। Chrome ଚେଷ୍ଟା କରନ୍ତୁ ବା କାହାକୁ ପଢ଼ିବାକୁ କୁହନ୍ତୁ।"], "No Marathi voice found, so a Hindi voice is reading the Marathi text. Some words may sound different.": ["मराठी आवाज़ नहीं मिली, इसलिए हिंदी आवाज़ मराठी पढ़ रही है। कुछ शब्द अलग सुनाई दे सकते हैं।", "मराठी आवाज सापडला नाही, त्यामुळे हिंदी आवाज मराठी मजकूर वाचत आहे. काही शब्द वेगळे ऐकू येऊ शकतात.", "મરાઠી અવાજ મળ્યો નથી, તેથી હિન્દી અવાજ મરાઠી વાંચે છે. કેટલાક શબ્દો અલગ સંભળાઈ શકે.", "ମରାଠୀ ସ୍ୱର ମିଳିଲା ନାହିଁ, ତେଣୁ ହିନ୍ଦୀ ସ୍ୱର ମରାଠୀ ପଢ଼ୁଛି। କିଛି ଶବ୍ଦ ଭିନ୍ନ ଶୁଣାଯାଇପାରେ।"], "This device has no voice for this language. Add the voice in device settings, or choose another language.": ["इस डिवाइस में इस भाषा की आवाज़ नहीं है। सेटिंग्स में आवाज़ जोड़ें या दूसरी भाषा चुनें।", "या डिव्हाइसमध्ये या भाषेचा आवाज नाही. सेटिंग्जमध्ये आवाज जोडा किंवा दुसरी भाषा निवडा.", "આ ડિવાઇસમાં આ ભાષાનો અવાજ નથી. સેટિંગ્સમાં અવાજ ઉમેરો કે બીજી ભાષા પસંદ કરો.", "ଏହି ଡିଭାଇସରେ ଏହି ଭାଷାର ସ୍ୱର ନାହିଁ। ସେଟିଂସରେ ସ୍ୱର ଯୋଡ଼ନ୍ତୁ ବା ଅନ୍ୟ ଭାଷା ବାଛନ୍ତୁ।"], "The voice did not play. Check the sound and try again.": ["आवाज़ नहीं चली। साउंड जाँचकर फिर कोशिश करें।", "आवाज वाजला नाही. साउंड तपासून पुन्हा प्रयत्न करा.", "અવાજ વાગ્યો નહીં. સાઉન્ડ તપાસી ફરી પ્રયાસ કરો.", "ସ୍ୱର ବାଜିଲା ନାହିଁ। ସାଉଣ୍ଡ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"]};
+let LG='en';
+const L=(s,...a)=>{let r=s;if(LG!=='en'){const e=D[s];if(e)r=e[['hi','mr','gu','or'].indexOf(LG)];else if(window.__miss)window.__miss.add(s)}return String(r).replace(/\{(\d)\}/g,(m,i)=>a[i])};
+const Sec=({id,title,children})=>h`<section id=${id} className="max-w-6xl mx-auto px-4 py-8"><h2 className="hd text-2xl md:text-3xl font-extrabold mb-4">${title}</h2>${children}</section>`;
+const Sel=({v,set,o})=>h`<select className="in" value=${v} onChange=${e=>set(e.target.value)}>${o.map(x=>h`<option key=${x} value=${x}>${L(x)}</option>`)}</select>`;
+const Fm=()=>h`<g className="bob"><g className="lg"><line x1="-3" y1="-38" x2="-3" y2="0" stroke="#f4efe4" strokeWidth="6" strokeLinecap="round"/></g><g className="lg" style=${{animationDelay:'-.45s'}}><line x1="3" y1="-38" x2="3" y2="0" stroke="#f4efe4" strokeWidth="6" strokeLinecap="round"/></g><path d="M-11 -74 L11 -74 L9 -36 L-9 -36Z" fill="#f4efe4"/><line x1="8" y1="-70" x2="18" y2="-60" stroke="#d9a066" strokeWidth="4" strokeLinecap="round"/><circle cx="0" cy="-84" r="9" fill="#d9a066"/><path d="M-19 -90 L0 -113 L19 -90Z" fill="#E68A00"/><path d="M10 -60 h24 l-4 18 h-16z" fill="#8a5a2b"/><circle cx="17" cy="-63" r="5" fill="#b2476b"/><circle cx="27" cy="-63" r="5" fill="#d56a8f"/></g>`;
+const SK=[];for(let r=0;r<3;r++)for(let i=0;i<32;i++)SK.push(h`<g key=${r+'-'+i} transform=${'translate('+(i*38+(r%2)*19-10)+' '+(505+r*42)+') scale('+(.7+r*.25)+')'}><g className="sw" style=${{animationDelay:-(i*.23+r*.4)+'s'}}><path d="M0 0 Q-4 -20 0 -40" stroke="#8fd4ac" strokeWidth="3" fill="none" opacity=".55"/><ellipse cx="0" cy="-44" rx="4" ry="9" fill="#E68A00" opacity=".7"/></g></g>`);
+const Scene=React.memo(()=>h`<svg aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" style=${{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none'}}>
+<g className="sun"><circle cx="930" cy="150" r="75" fill="#E68A00" opacity=".18"/><circle cx="930" cy="150" r="52" fill="#E68A00"/><circle cx="930" cy="150" r="88" fill="none" stroke="#E68A00" strokeWidth="12" strokeDasharray="3 20" opacity=".6" className="spin"/></g>
+${[[70,'-5s'],[160,'-38s'],[40,'-22s']].map(([y,d])=>h`<g key=${d} className="cl" style=${{animationDelay:d}} fill="#fff" opacity=".13"><ellipse cx="0" cy=${y} rx="70" ry="16"/><ellipse cx="38" cy=${y-12} rx="44" ry="16"/></g>`)}
+${[[110,'0s',1],[190,'-9s',.7],[60,'-16s',.5]].map(([y,d,s])=>h`<g key=${d} className="bd" style=${{animationDelay:d}}><g transform=${'translate(0 '+y+') scale('+s+')'}><path className="fl" d="M-12 0 Q-6 -10 0 0 Q6 -10 12 0" stroke="#fff" strokeWidth="2.5" fill="none" opacity=".7"/></g></g>`)}
+<path d="M0 420 Q300 340 600 400 T1200 380 V600 H0Z" fill="#194d36"/><path d="M0 480 Q350 430 700 470 T1200 450 V600 H0Z" fill="#14412e"/>
+<g transform="translate(1300 478) scale(-.55 .55)"><g className="wk2"><${Fm}/></g></g>
+${SK.slice(0,64)}
+<g transform="translate(300 560) scale(1.1)"><g className="wk"><${Fm}/></g></g>
+${SK.slice(64)}
+${[[180,'0s'],[520,'-2s'],[760,'-4s'],[1010,'-5.5s']].map(([x,d])=>h`<text key=${x} className="rs" x=${x} y="470" fill="#E68A00" fontSize="30" style=${{animationDelay:d,opacity:0}}>₹</text>`)}
+</svg>`);
+const SPEECH={en:'en-IN',hi:'hi-IN',mr:'mr-IN',gu:'gu-IN',or:'or-IN'};
+function Hero({t,ask,lang}){const[tx,setTx]=S(''),[lis,setLis]=S(0),[err,setErr]=S(''),rec=React.useRef(null);
+React.useEffect(()=>{setErr('');setTx('');return()=>{if(rec.current){rec.current.onresult=rec.current.onerror=rec.current.onend=null;rec.current.abort();rec.current=null;setLis(0)}}},[lang]);
+const mic=()=>{if(lis){rec.current&&rec.current.stop();return}
+const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){setErr('Voice input is not supported in this browser. Type your question, or run the demo question.');return}
+let got=0,bad=0;try{const r=new R();rec.current=r;r.lang=SPEECH[lang];r.interimResults=false;r.maxAlternatives=1;
+r.onresult=e=>{got=1;const x=e.results[0][0].transcript;setTx(x);ask(x)};
+r.onerror=e=>{bad=1;setErr(e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone access is blocked. Allow it, or type your question.':'Voice input did not work. Check your internet and try again, or type your question.')};
+r.onend=()=>{setLis(0);if(!got&&!bad)setErr('No speech was heard. Try again or type your question.')};
+setErr('');r.start();setLis(1)}catch(e){setLis(0);setErr('Voice input did not work. Check your internet and try again, or type your question.')}};
+const go=x=>{setErr('');setTx(x);ask(x)};
+return h`<div style=${{background:'linear-gradient(#143D2B 0%,#1d5a3e 65%,#2b6b45 100%)'}} className="text-white relative overflow-hidden"><${Scene}/><div className="max-w-6xl mx-auto px-4 py-10 md:py-14 relative" style=${{zIndex:2}}>
+<div className="inline-block rounded-full text-xs font-bold px-3 py-1 mb-3" style=${{background:'#FFF3D6',color:'#5a3a00'}}>${L('Prototype with sample data')}</div>
+<h1 className="text-3xl md:text-5xl font-extrabold leading-tight max-w-3xl">${t.hero}</h1>
+<p className="mt-3 max-w-2xl text-white/80 text-lg">${t.sub}</p>
+<div className="mt-6 max-w-3xl"><div className="text-sm font-bold mb-2">${t.ask} · ${L('Voice and text')}</div>
+<div className="flex gap-2"><input className="in" style=${{background:'#fff',color:'#1A202C'}} aria-label=${t.ask} value=${lis?t.mic:tx} readOnly=${!!lis} onChange=${e=>setTx(e.target.value)} onKeyDown=${e=>e.key==='Enter'&&go(tx||t.q)} placeholder=${t.q}/>
+<button className="btn" aria-label=${L('Voice query')} aria-pressed=${!!lis} onClick=${mic}>${lis?h`<span className="wv" style=${{display:'inline-flex',alignItems:'center',height:24}}>${[0,1,2,3,4].map(i=>h`<span key=${i} style=${{animationDelay:i*.12+'s',background:'#1A202C'}}/>`)}</span>`:'🎙️'}</button>
+<button className="btn" onClick=${()=>go(tx||t.q)}>${t.go}</button></div>
+${err?h`<div role="alert" className="mt-2 text-sm rounded-lg p-2" style=${{background:'#FFF3D6',color:'#5a3a00'}}>${L(err)} <button className="font-bold underline" onClick=${()=>go(t.q)}>${L('Run demo question (typed, not voice)')}</button></div>`:null}
+<div className="mt-2 flex flex-wrap gap-2 text-sm">${['Best price for 25 quintals Tomato Grade B near Baramati','Sell 60 quintals Soybean from Pirangut'].map(s=>h`<button key=${s} className="rounded-full border border-white/30 px-3 py-1 hover:bg-white/10" onClick=${()=>go(L(s))}>${L(s)}</button>`)}</div></div>
+<div className="grid md:grid-cols-3 gap-3 mt-8 text-sm">${[['Grade A','Moisture up to 10%, size 55–70 mm, uniform colour, no sprouting. Earns the top rate.'],['Grade B','Size 40–55 mm, moisture up to 12%, under 5% minor blemish. Usually about 10% below Grade A.'],['FAQ','Fair Average Quality: mixed sizes, up to 10% defects. Sold at the base mandi rate.']].map(([a,b])=>h`<div key=${a} className="rounded-xl bg-black/25 backdrop-blur-sm p-3"><b>${L(a)}</b><div className="text-white/80">${L(b)}</div></div>`)}</div>
+<p className="mt-3 text-sm text-white/70">${L('Example onion grade rules. Buyers may ask for a grade certificate, a weighbridge slip and delivery within 48 hours.')}</p></div></div>`}
+
+const calc=(crop,gr,q,o)=>M.map((m,i)=>{const pr=Math.round(m.p*C[crop]*G[gr]/10)*10,d=O[o][1][i],tr=Math.ceil(q/100)*Math.max(900,38*d),hd=m.hd*q,cm=m.c*pr*q;return{...m,pr,d,tr,hd,cm,net:pr*q-tr-hd-cm}});
+
+function Compare({t,st}){const{crop,gr,q,o,setC,setG,setQ,setO}=st;
+const rows=calc(crop,gr,q,o);
+const bn=Math.max(...rows.map(r=>r.net)),hp=Math.max(...rows.map(r=>r.pr)),B=rows.find(r=>r.net===bn),H=rows.find(r=>r.pr===hp);
+const tr=[2290,2310,2340,2330,2360,2370,2380].map(v=>Math.round(v*C[crop]*G[gr]/10)*10),lo=Math.min(...tr),hi=Math.max(...tr);
+const pts=tr.map((v,i)=>`${i*48+8},${64-(v-lo)/(hi-lo||1)*52}`).join(' ');
+return h`<${Sec} id="cmp" title=${t.cmp}>
+<div className="cd grid md:grid-cols-4 gap-3 mb-4"><label className="text-sm font-semibold">${L('Commodity')}<${Sel} v=${crop} set=${setC} o=${Object.keys(C)}/></label><label className="text-sm font-semibold">${L('Grade')}<${Sel} v=${gr} set=${setG} o=${Object.keys(G)}/></label>
+<label className="text-sm font-semibold">${L('Village')}<select className="in" value=${o} onChange=${e=>setO(+e.target.value)}>${O.map((x,i)=>h`<option key=${i} value=${i}>${x[0]}</option>`)}</select></label>
+<label className="text-sm font-semibold">${L('Quantity: {0} quintals',q)}<input type="range" min="5" max="300" value=${q} onChange=${e=>setQ(+e.target.value)} className="w-full accent-[#E68A00]"/><${Num} v=${q} set=${setQ} min=${5} max=${300}/></label></div>
+<div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3">${rows.map(r=>h`<div key=${r.n} className="cd" style=${r===B?{borderColor:'#E68A00',borderWidth:2}:{}}>
+<div className="flex justify-between items-start gap-2"><b className="fr text-lg">${r.n}</b>${r===B?h`<span className="btn text-xs" style=${{padding:'2px 8px'}}>${t.best}</span>`:null}</div>
+<div className="text-xs mut mt-1">${L('Sample price, not a live feed')}</div>
+<div className="mt-3 text-sm mut">${t.head}</div><div className="text-2xl font-bold">${inr(r.pr)}<span className="text-sm mut">/qtl</span></div>
+${r===H&&H!==B?h`<div className="text-xs font-bold text-red-600">${L('Highest headline, not highest net')}</div>`:null}
+<div className="mt-3 text-sm space-y-1 border-t pt-2" style=${{borderColor:'var(--line)'}}><div className="flex justify-between"><span>${L('Transport ({0} km)',r.d)}</span><span>−${inr(r.tr)}</span></div><div className="flex justify-between"><span>${L('Handling and loading')}</span><span>−${inr(r.hd)}</span></div><div className="flex justify-between"><span>${L('Mandi fee ({0}%)',(r.c*100).toFixed(1))}</span><span>−${inr(r.cm)}</span></div></div>
+<div className="mt-3 rounded-lg p-2" style=${{background:r===B?'#E68A00':'var(--soft)',color:r===B?'#1A202C':'inherit'}}><div className="text-xs font-bold">${t.net}</div><div className="text-2xl font-extrabold">${inr(r.net)}</div><div className="text-xs">${L('{0} per quintal',inr(r.net/q))}</div></div></div>`)}</div>
+<div className="cd mt-4" style=${{background:'var(--soft)'}}><b>${H!==B?L('{0} pays {1}/qtl more on paper, yet {2} puts {3} more in your hands.',H.n,inr(H.pr-B.pr),B.n,inr(bn-H.net)):L('{0} leads on both headline price and net take-home for this lot.',B.n)}</b><div className="text-sm mut mt-1">${L('Distance, loading and fees decide what reaches your bank account.')}</div></div>
+<div className="grid md:grid-cols-2 gap-3 mt-4"><div className="cd"><b>${L('Headline vs net (₹ per quintal)')}</b>${rows.map(r=>h`<div key=${r.n} className="mt-2 text-xs"><div>${r.n}</div><div style=${{height:8,width:r.pr/hp*100+'%',background:'var(--line)',borderRadius:4}}/><div className="mt-1" style=${{height:12,width:r.net/q/hp*100+'%',background:r===B?'#E68A00':'#2F7A55',borderRadius:4}}/></div>`)}<div className="text-xs mut mt-2">${L('Thin bar: headline • Thick bar: net take-home')}</div></div>
+<div className="cd"><b>${L('Pune Gultekdi sample 7-day trend (₹/qtl)')}</b><svg viewBox="0 0 310 80" className="w-full mt-2" role="img" aria-label=${L('Pune Gultekdi sample 7-day trend (₹/qtl)')}><polyline points=${pts} fill="none" stroke="#E68A00" strokeWidth="3"/>${tr.map((v,i)=>h`<circle key=${i} cx=${i*48+8} cy=${64-(v-lo)/(hi-lo||1)*52} r="3.5" fill="#2F7A55"/>`)}</svg><div className="text-xs mut flex justify-between"><span>${L('Day 1')}: ${inr(tr[0])}</span><span>${L('Day 7')}: ${inr(tr[6])}</span></div></div></div>
+<div className="mt-4 rounded-lg p-3 text-sm font-semibold" style=${{background:'#FFF3D6',color:'#5a3a00',border:'1px solid #E68A00'}}>⚠ ${t.disc}</div><//>`}
+
+function Num({v,set,min,max}){const[x,setX]=S(String(v));React.useEffect(()=>setX(String(v)),[v]);
+const done=()=>{const n=Math.min(max,Math.max(min,Math.round(+x)||min));setX(String(n));set(n)};
+return h`<input type="number" className="in mt-1" min=${min} max=${max} value=${x} onChange=${e=>{setX(e.target.value);const n=+e.target.value;if(Number.isInteger(n)&&n>=min&&n<=max)set(n)}} onBlur=${done}/>`}
+
+const BT={'Konkan Fresh Retail':{h:72,o:88,d:6,n:96},'GreenCart Foods':{h:31,o:98,d:1,n:142},'Sahyadri Agro Exports':{h:40,o:96,d:2,n:118}};
+const BIDS=[['Konkan Fresh Retail',2560],['GreenCart Foods',2540],['Sahyadri Agro Exports',2520]];
+const sc=b=>Math.round(b.o*.5+Math.max(0,100-b.h)*.3+(100-b.d/b.n*400)*.2);
+const Badge=({b})=>{const s=sc(b),g=s>=85?['✔ Trusted','#2F7A55']:s>=75?['✔ Reliable','#9a6b00']:['⚠ Pays slowly','#b8452f'];return h`<span className="inline-block rounded-full text-xs font-bold px-2 py-0.5" style=${{background:g[1],color:'#fff'}}>${L(g[0])} ${s}</span>`};
+const stats=n=>L('{0} h to pay • {1}% on time • disputes: {2} in {3} orders',BT[n].h,BT[n].o,BT[n].d,BT[n].n);
+function Trust({role}){return h`<${Sec} id="trust" title=${L('Trust signals')}><div className="grid md:grid-cols-2 gap-3">
+<div className="cd"><b className="fr text-lg">Haveli Growers FPC</b> <span className="text-xs font-bold rounded-full px-2 py-0.5" style=${{background:'var(--soft)'}}>${L('Demo profile')}</span>
+<div className="grid grid-cols-2 gap-2 mt-3">${[['63','lots settled'],['97%','dispatched on time'],['94%','grade matched the certificate'],['2 / 63','weight disputes']].map(([a,c])=>h`<div key=${c} className="rounded-lg p-2" style=${{background:'var(--soft)'}}><div className="text-xl font-extrabold hd">${a}</div><div className="text-xs mut">${L(c)}</div></div>`)}</div>
+<div className="text-sm mt-3 font-semibold">${L('Checks required in a live version:')}</div><ul className="text-sm mt-1 space-y-1">${['FPC registration and bank account check','Member KYC','Weighbridge slip for every truck','Grade certificate for every lot'].map(f=>h`<li key=${f}>• ${L(f)}</li>`)}</ul></div>
+<div className="cd"><b className="fr text-lg">${role===2?L('Your buyer profile: {0}','GreenCart Foods'):L('How buyers are scored')}</b>${role===2?h` <${Badge} b=${BT['GreenCart Foods']}/>`:null}
+<div className="text-sm mut mt-1">${L('Hours to pay after delivery. Target: 36 h or less.')}</div>
+${BIDS.map(([n])=>h`<div key=${n} className="mt-2 text-xs"><div><b>${n}</b>: ${stats(n)}</div><div style=${{height:10,width:BT[n].h/72*100+'%',background:BT[n].h<=36?'#2F7A55':'#b8452f',borderRadius:4}}/></div>`)}
+<p className="text-xs mut mt-3">${L('Score = on-time payments 50%, payment speed 30%, disputes 20%. Trusted 85 and above, Reliable 75 to 84, Pays slowly below 75.')}</p></div></div>
+<p className="text-xs mut mt-2">${L('All trust figures are made-up demo data. A live version would calculate them from recorded payments and dispute logs.')}</p><//>`}
+const TR={en:'Transporter',hi:'ट्रांसपोर्टर',mr:'ट्रान्सपोर्टर',gu:'ટ્રાન્સપોર્ટર',or:'ଟ୍ରାନ୍ସପୋର୍ଟର'};
+const KM=24,FRT=f=>Math.ceil(f/100)*Math.max(900,38*KM),REF=2380;
+const TRUCKS=[['MH-12-QR-4471','Dilip More'],['MH-12-LP-3306','Sunil Gaikwad']];
+const loads=q=>{const n=Math.ceil(q/100),base=Math.floor(q/n);return Array.from({length:n},(_,i)=>base+(i<q-base*n?1:0))};
+function Fleet({deal,tk,setTk}){const fr=deal?FRT(deal.qty):0,need=deal?loads(deal.qty).length:0;
+return h`<${Sec} id="flt" title=${L('Transporter desk')}><div className="grid md:grid-cols-2 gap-3">
+<div className="cd"><b className="fr text-lg">${L('Freight request')}</b>
+${tk===0?h`<p className="mut mt-2 text-sm">${L('No open requests. When the FPO books trucks for a pool, the request appears here.')}</p>`:h`<div className="mt-2 text-sm space-y-1"><div>${L('Grade A Onion Pool to {0} hub, Pune',deal.buyer)}</div><div>${L('{0} quintals ({1} t) • {2} km • trucks needed: {3}',deal.qty,(deal.qty/10).toFixed(1),KM,need)}</div><div>${L('Freight on offer: {0} ({1} per quintal)',inr(fr),inr(fr/deal.qty))}</div><button className="btn mt-2" disabled=${tk>1} onClick=${()=>setTk(2)}>${L(tk===1?'Accept this load':'Accepted. Pickup 7:30 AM')}</button></div>`}</div>
+<div className="cd"><b className="fr text-lg">${L('My fleet')}</b>${[[TRUCKS[0][0],'10 t',38],[TRUCKS[1][0],'10 t',38],['MH-14-GH-2290','5 t',34]].map(([v,c,r],i)=>{const s=i===2?'On trip':tk===2&&i<need?'Assigned':'Available';return h`<div key=${v} className="flex justify-between py-1.5 border-b text-sm" style=${{borderColor:'var(--line)'}}><span>${v} • ${c} • ₹${r}/km</span><b style=${{color:s==='Available'?'#2F7A55':'var(--mut)'}}>${L(s)}</b></div>`})}</div></div>
+<p className="text-xs mut mt-2">${L('Vehicles, drivers and rates are sample data.')}</p><//>`}
+
+const LN={en:'English',hi:'Hindi (Devanagari script)',mr:'Marathi (Devanagari script)',gu:'Gujarati',or:'Odia'};
+const DT={en:{t:'AI crop doctor: check your crop photo',h:'Add a photo of the leaf, fruit or field. Get the likely problem and low-cost ways to prevent it.',p:'📷 Add crop photo',g:'Analyse photo'},
+hi:{t:'एआई फसल डॉक्टर: अपनी फसल की फ़ोटो जाँचें',h:'पत्ते, फल या खेत की फ़ोटो डालें। संभावित समस्या और सस्ते बचाव के तरीके पाएँ।',p:'📷 फसल की फ़ोटो जोड़ें',g:'फ़ोटो जाँचें'},
+mr:{t:'एआय पीक डॉक्टर: तुमच्या पिकाचा फोटो तपासा',h:'पान, फळ किंवा शेताचा फोटो टाका. संभाव्य समस्या आणि स्वस्त उपाय मिळवा.',p:'📷 पिकाचा फोटो जोडा',g:'फोटो तपासा'},
+gu:{t:'AI પાક ડૉક્ટર: તમારા પાકનો ફોટો તપાસો',h:'પાન, ફળ કે ખેતરનો ફોટો ઉમેરો. સંભવિત સમસ્યા અને સસ્તા ઉપાયો મેળવો.',p:'📷 પાકનો ફોટો ઉમેરો',g:'ફોટો તપાસો'},
+or:{t:'AI ଫସଲ ଡାକ୍ତର: ଆପଣଙ୍କ ଫସଲର ଫଟୋ ଯାଞ୍ଚ କରନ୍ତୁ',h:'ପତ୍ର, ଫଳ ବା ଜମିର ଫଟୋ ଯୋଡ଼ନ୍ତୁ। ସମ୍ଭାବ୍ୟ ସମସ୍ୟା ଓ ସସ୍ତା ସମାଧାନ ପାଆନ୍ତୁ।',p:'📷 ଫସଲ ଫଟୋ ଯୋଡ଼ନ୍ତୁ',g:'ଫଟୋ ଯାଞ୍ଚ କରନ୍ତୁ'}};
+const ER={not_granted:'AI analysis needs Claude access on this page. Open it in claude.ai and allow it.',images_unavailable:'Photo analysis is not available in this view.',rate_limited:'Too many requests. Please wait a minute and try again.',image_rejected:'This photo could not be read. Please try another JPG or PNG.',cancelled:'Stopped.',x:'Something went wrong. Please try again.'};
+const SAMPLE=['What I see: small pale leaf spots with purple centres, and leaf tips drying.','Likely cause: this pattern is typical of purple blotch, a fungal disease. A real photo needs checking to confirm it.','Low-cost prevention: remove badly affected leaves, avoid overhead and evening watering, keep good spacing and rotate crops.','Effect on grade and price: smaller bulbs may fall to a lower grade. Cure and sort the crop before selling.','When to get help: contact the Krishi Vigyan Kendra if spots spread over several days.'];
+function Doctor({lang,sp}){const d=DT[lang],[f,setF]=S(null),[u,setU]=S(''),[o,setO]=S(''),[code,setCode]=S(''),[demo,setDemo]=S(0),[b,setB]=S(0),[n,setN]=S(''),ac=React.useRef(null);
+const run=async()=>{setB(1);setDemo(0);setCode('');setO('');ac.current=new AbortController();try{const sm=window.claude&&await window.claude.use('sample');if(!sm)throw{code:'not_granted'};const lim=await sm.limits();if(!lim.images)throw{code:'images_unavailable'};
+await sm('You are an agronomy assistant helping a smallholder farmer in Maharashtra, India. Study the crop photo and explain what has happened to the crop and how to prevent it cheaply. Reply in '+LN[lang]+' with simple words, plain text only (no asterisks or markdown). Use exactly these 5 short parts, each starting with its heading and a colon: What I see; Likely cause (say how sure you are); Low-cost prevention (local or home-made options, ideally under ₹500 per acre); Effect on grade and price, and what to do before selling; When to call the Krishi Vigyan Kendra or agriculture officer. Keep it under 200 words. Never give pesticide doses; for chemicals, tell the farmer to ask the agriculture officer. If the photo is unclear or not a crop, say so and ask for a clearer close-up in daylight.'+(n?' Farmer note: '+n:''),{images:[f],cache:false,signal:ac.current.signal,onText:({text})=>setO(text)})}catch(e){if(e&&e.text)setO(e.text);setCode(e&&ER[e.code]?e.code:'x')}setB(0)};
+const sample=()=>{setDemo(1);setCode('');setO('')};
+return h`<${Sec} id="doc" title=${d.t}><div className="cd grid md:grid-cols-2 gap-4"><div><p className="mut mb-3">${d.h}</p>
+<label className="btn inline-block cursor-pointer focus-within:outline focus-within:outline-2">${d.p}<input type="file" accept="image/*" className="sr-only" onChange=${e=>{const x=e.target.files[0];if(x){setF(x);setU(URL.createObjectURL(x));setO('');setCode('');setDemo(0)}}}/></label>
+${u?h`<img src=${u} alt=${L('Your crop photo')} className="mt-3 rounded-lg w-full object-cover" style=${{maxHeight:240}}/>`:null}
+<input className="in mt-3" placeholder=${L('Crop name and what you noticed (optional)')} value=${n} onChange=${e=>setN(e.target.value)}/>
+<div className="flex flex-wrap gap-2 mt-3"><button className="btn" disabled=${!f||b} onClick=${run}>${d.g}</button><button className="in" style=${{width:'auto',cursor:'pointer'}} disabled=${!!b} onClick=${sample}>${L('View sample report')}</button>${b?h`<button className="in" style=${{width:'auto',cursor:'pointer'}} onClick=${()=>ac.current&&ac.current.abort()}>${L('Stop')}</button>`:null}</div></div>
+<div className="rounded-lg p-3 whitespace-pre-wrap text-sm" style=${{background:'var(--soft)',minHeight:128}} aria-live="polite">${demo?h`<div><div className="rounded-lg p-2 mb-2 font-bold" style=${{background:'#FFF3D6',color:'#5a3a00'}}>${L('SAMPLE REPORT: onion example. This is not an analysis of your photo.')}</div>${SAMPLE.map(s=>h`<p key=${s} className="mb-2">${L(s)}</p>`)}</div>`:h`<div>${o||(b?L('Analysing…'):code?'':L('Your diagnosis and low-cost prevention steps will appear here.'))}${code?h`<div role="alert" className="mt-2 font-semibold">${L(ER[code])}</div>`:null}</div>`}</div></div>
+${demo||(o&&!b)?h`<button className="btn mt-3" onClick=${()=>sp.on==='doctor'?sp.stop():sp.say('doctor',demo?['SAMPLE REPORT: onion example. This is not an analysis of your photo.',...SAMPLE,'Indicative only. Confirm with your local agriculture officer before spraying anything.'].map(x=>L(x)):[...o.split(/\n+|(?<=[.!?।])\s+/).filter(x=>x.trim()),L('Indicative only. Confirm with your local agriculture officer before spraying anything.')])}>${sp.on==='doctor'?'⏹ '+L('Stop voice'):'🔊 '+L('Read aloud')}</button>`:null}
+<p className="text-xs mut mt-2">${L('Indicative only. Confirm with your local agriculture officer before spraying anything.')}</p><//>`}
+
+const NAMED={'Grade A':[['Santosh Jadhav',22],['Meena Pawar',18],['Vikas More',30],['Anita Shinde',15]],'Grade B':[['Ravi Kale',30]],FAQ:[]};
+const POOLS={'Grade A':{f:185,n:14,mine:0},'Grade B':{f:30,n:1,mine:0},FAQ:{f:0,n:0,mine:0}};
+const CAP=200;
+const addTo=(p,a)=>({f:p.f+a,n:p.n+(a>0&&p.mine===0?1:0),mine:p.mine+a});
+function Pool({t,role,pools,setPools,pg,setPg,bid,setBid,deal,accept,tk,setTk}){const[open,setOpen]=S(0),[pq,setPq]=S(10),[mg,setMg]=S('Grade A');
+const A=pg==='Grade A',P=pools[pg],left=CAP-P.f,locked=A&&!!deal,mp=pools[mg],mleft=mg==='Grade A'&&deal?0:CAP-mp.f,add=Math.max(0,Math.min(pq,mleft)),fr=P.f?FRT(P.f):0;
+const hi=BIDS[0],top=Math.max(...BIDS.map(b=>sc(BT[b[0]])));
+const members=[...NAMED[pg],...(P.mine?[['You',P.mine]]:[])];
+const others=P.n-members.length,otherQ=P.f-members.reduce((s,m)=>s+m[1],0);
+const split=others>0?[...members,['Other members ({0})',otherQ,others]]:members;
+const solo=Math.max(900,38*KM)/40;
+return h`<${Sec} id="pool" title=${t.pool}><div className="cd">
+<div className="flex flex-wrap gap-2 mb-3" role="group" aria-label=${L('Grade')}>${Object.keys(POOLS).map(g=>h`<button key=${g} className=${g===pg?'btn':'in'} style=${g===pg?{}:{width:'auto',cursor:'pointer'}} aria-pressed=${g===pg} onClick=${()=>setPg(g)}>${L(g)} • ${pools[g].f} qtl</button>`)}</div>
+<b className="fr text-xl">${L('Haveli Onion Pool, {0}: {1} / {2} quintals filled',L(pg),P.f,CAP)}</b>
+<div className="text-xs mut">${L('Each grade is pooled, certified and sold separately.')}</div>
+<div className="mt-3 rounded-full overflow-hidden" style=${{height:16,background:'var(--soft)'}} role="progressbar" aria-valuenow=${P.f/2} aria-valuemin="0" aria-valuemax="100"><div style=${{width:P.f/2+'%',height:'100%',background:'linear-gradient(90deg,#2F7A55,#E68A00)',transition:'width .6s'}}/></div>
+<div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">${[['Farmers',P.n],['Pooled tonnage',(P.f/10).toFixed(1)+' t'],...(A?[[deal?'Agreed premium':'Target premium','+'+inr(deal?deal.price-REF:160)+'/qtl'],[deal?'Collective premium':'Est. collective premium',inr(P.f*(deal?deal.price-REF:160))]]:[])].map(([a,b])=>h`<div key=${a} className="rounded-lg p-2" style=${{background:'var(--soft)'}}><div className="text-xs mut">${L(a)}</div><div className="text-xl font-bold">${b}</div></div>`)}</div>
+${A?h`<div className="text-xs mut mt-1">${L('Premium is compared with the sample Pune Grade A headline price of {0}/qtl, before costs.',inr(REF))}</div>`:null}
+${P.mine?h`<div className="mt-3 text-sm font-semibold hd">${L('Your contribution: {0} qtl',P.mine)}</div>`:null}
+${!A?h`<div className="mt-3 text-sm">${L('This pool is still collecting. The demo buyer bids below apply to Grade A only.')}</div>`:null}
+${A?h`<div className="mt-4"><b>${L('Demo buyer bids for Grade A')}</b>
+<div className="text-sm font-semibold mt-1" style=${{color:'#b8452f'}}>${L('The highest bid ({0}, {1}/qtl) comes from the slowest payer: {2} hours to pay. Compare payment speed before you accept.',hi[0],inr(hi[1]),BT[hi[0]].h)}</div>
+${BIDS.map(([n,p],i)=>h`<div key=${n} className="flex flex-wrap justify-between items-center gap-2 py-2 border-b" style=${{borderColor:'var(--line)'}}><div><b>${n}</b> <${Badge} b=${BT[n]}/><div className="text-xs mut">${stats(n)}</div></div><span className="flex items-center gap-3"><b>${inr(p)}/qtl</b>
+${role===1&&!deal?h`<button className="btn text-sm" onClick=${()=>accept(i)}>${L('Accept bid')}</button>`:null}
+${role===2&&n==='GreenCart Foods'&&!deal?h`<button className="btn text-sm" disabled=${bid} onClick=${()=>setBid(true)}>${L(bid?'Bid confirmed':'Confirm my bid')}</button>`:null}
+${deal&&deal.i===i?h`<b className="hd">✓ ${L('Accepted')}</b>`:null}</span></div>`)}
+${deal?h`<div className="mt-2 text-sm font-semibold hd">${L('Bid accepted. The Grade A pool is now closed at {0} quintals.',deal.qty)}</div>`:role===1?h`<div className="mt-2 text-xs mut">${L('Accepting a bid closes the Grade A pool and starts the order tracker.')}</div>`:h`<div className="mt-2 text-xs mut">${L('Next step: switch to the FPO Admin role and accept a bid.')}</div>`}</div>`:null}
+${role===1?h`<div className="mt-4 text-sm"><b>${L('Member lots (FPO admin)')}</b><div className="grid md:grid-cols-2 gap-x-6">${split.map(m=>h`<div key=${m[0]} className="flex justify-between py-1"><span>${L(m[0],m[2])}</span><span>${m[1]} qtl • ${L(pg)}</span></div>`)}</div><div className="mut">${L('Total {0} qtl from {1} farmers.',P.f,P.n)}</div></div>`:null}
+${A&&role<2?h`<div className="mt-4 rounded-lg p-3" style=${{background:'var(--soft)'}}><b>🚚 ${L('Shared trucks and freight split')}</b>
+<div className="text-sm mt-1">${L('10 t trucks needed: {0} • {1} km • total freight {2} ({3} per quintal)',Math.ceil(P.f/100),KM,inr(fr),inr(fr/P.f))}</div>
+<div className="text-sm mt-1">${L('A solo 40 quintal trip costs {0} per quintal. Sharing saves about {1} on 40 quintals.',inr(solo),inr((solo-fr/P.f)*40))}</div>
+<div className="text-sm mt-2 grid md:grid-cols-2 gap-x-6">${split.map(m=>h`<div key=${m[0]} className="flex justify-between py-0.5"><span>${L(m[0],m[2])} (${m[1]} qtl)</span><b>${inr(fr*m[1]/P.f)}</b></div>`)}</div>
+<div className="text-xs mut">${L('Each farmer pays freight in proportion to quintals sent.')}</div>
+<button className="btn mt-3" disabled=${!deal||tk>0} onClick=${()=>setTk(1)}>${L(!deal?'Accept a bid before booking trucks':tk===0?'Book trucks for this pool':tk===1?'Request sent. Switch to the Transporter role':'Trucks booked. Pickup 7:30 AM')}</button></div>`:null}
+${role<2?h`<button className="btn mt-4" disabled=${left<=0||locked} onClick=${()=>{setMg(pg);setPq(Math.min(10,left));setOpen(1)}}>${locked?L('Pool closed'):t.contrib}</button>`:null}</div>
+${open?h`<div className="fixed inset-0 flex items-center justify-center p-4" style=${{background:'rgba(0,0,0,.55)',zIndex:40}} onClick=${()=>setOpen(0)}><div className="cd w-full max-w-sm" onClick=${e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label=${t.contrib}><b className="fr text-xl">${t.contrib}</b>
+<label className="text-sm font-semibold mt-2 block">${L('Grade')}<${Sel} v=${mg} set=${setMg} o=${Object.keys(POOLS)}/></label>
+<div className="text-sm mut my-2">${mg==='Grade A'&&deal?L('Pool closed'):L('{0} quintals still open in this pool.',mleft)}</div>
+<label className="text-sm font-semibold">${L('Quintals')}<${Num} v=${pq} set=${setPq} min=${1} max=${CAP}/></label>
+<div className="text-sm mt-3">${L('This adds {0} quintals to the {1} pool.',add,L(mg))}</div>
+<div className="flex gap-2 mt-4"><button className="btn" disabled=${add<=0} onClick=${()=>{setPools(s=>({...s,[mg]:addTo(s[mg],add)}));setPg(mg);setOpen(0)}}>${L('Add to pool')}</button><button className="in" style=${{width:'auto',cursor:'pointer'}} onClick=${()=>setOpen(0)}>${L('Cancel')}</button></div></div></div>`:null}<//>`}
+
+const ST=['Lot aggregated and quality graded','Weighing record for each truck','Dispatch and transit','Buyer delivery accepted','Direct payment (simulated)'];
+const kg=n=>n.toLocaleString('en-IN');
+function Track({deal,tk,s,setS,quick,reset}){
+if(!deal)return h`<${Sec} id="trk" title=${L('Order, weighing and payment tracker')}><div className="cd"><p>${L('No order yet. The tracker starts when the FPO admin accepts a bid.')}</p><button className="btn mt-3" onClick=${quick}>${L('Quick demo: accept the GreenCart Foods bid')}</button></div><//>`;
+const ld=loads(deal.qty),sale=deal.qty*deal.price,fr=FRT(deal.qty),need=tk<2&&s===0;
+const detail=i=>i===0?h`<div>${L('Grade A pool • {0} quintals • {1} farmers • {2} at {3}/qtl',deal.qty,deal.n,deal.buyer,inr(deal.price))}<div className="inline-block mt-1 text-xs rounded border px-2 py-1" style=${{borderColor:'var(--line)'}}>📄 ${L('Sample Grade A certificate')}</div></div>`
+:i===1?h`<div>${ld.map((q,j)=>h`<div key=${j}>${TRUCKS[j][0]}: ${L('Gross {0} kg − Tare {1} kg = Net {2} kg',kg(q*100+3460),kg(3460),kg(q*100))}</div>`)}<b>${L('Total net: {0} kg',kg(deal.qty*100))}</b></div>`
+:i===2?h`<div>${ld.map((q,j)=>h`<div key=${j}>${TRUCKS[j][0]} • ${TRUCKS[j][1]} • ${q} qtl</div>`)}</div>`
+:i===3?h`<div>${L('{0} accepted {1} kg, 0 kg rejected',deal.buyer,kg(deal.qty*100))}</div>`
+:h`<div>${L('Sale value {0} − freight {1} = {2} to {3} farmers, before any other charges',inr(sale),inr(fr),inr(sale-fr),deal.n)}<div>${L('Demo reference DEMO-1129. No real money has moved. This buyer usually pays in {0} hours.',BT[deal.buyer].h)}</div></div>`;
+return h`<${Sec} id="trk" title=${L('Order, weighing and payment tracker')}><div className="cd"><div className="flex flex-wrap justify-between items-center gap-2 mb-4"><span className="mut">${L('Demo batch MLB-1129')}</span><button className="btn" disabled=${need} onClick=${()=>s>=4?reset():setS(s+1)}>${L(s>=4?'Restart demo':'Simulate next milestone')}</button></div>
+${need?h`<div className="mb-3 text-sm font-semibold" style=${{color:'#b8452f'}}>${L(tk===0?'Next: book trucks in the pool section (Farmer or FPO Admin role).':'Next: accept the load in the Transporter role.')}</div>`:null}
+${ST.map((x,i)=>{const done=i<s||(i===4&&s===4),cur=i===s&&!done;return h`<div key=${i} className="flex gap-3" style=${{opacity:i<=s?1:.45}}><div className="flex flex-col items-center"><div style=${{width:30,height:30,borderRadius:99,display:'grid',placeItems:'center',fontWeight:700,background:done?'#2F7A55':cur?'#E68A00':'var(--soft)',color:done?'#fff':cur?'#1A202C':'var(--mut)',animation:cur?'pl 1.6s infinite':'none'}}>${done?'✓':i+1}</div>${i<4?h`<div style=${{width:2,flex:1,minHeight:28,background:i<s?'#2F7A55':'var(--line)'}}/>`:null}</div>
+<div className="pb-5"><b>${L(x)}</b>${i<=s?h`<div className="text-sm mut">${detail(i)}</div>`:null}</div></div>`})}</div><//>`}
+
+function Impact({t}){return h`<${Sec} id="imp" title=${t.impact}>
+<div className="mb-2 text-sm font-bold">${L('Illustrative scenario, not measured results')}</div>
+<div className="grid grid-cols-2 md:grid-cols-4 gap-3">${[['+14.8%','Net price compared with a distress local sale'],['38 • 912 t','Collective lots and tonnage pooled'],['36 h','Payment cycle, compared with 14 days'],['−32%','Unsold or wasted produce after harvest']].map(([a,b])=>h`<div key=${a} className="cd"><div className="fr text-3xl font-extrabold hd">${a}</div><div className="text-sm mut mt-1">${L(b)}</div></div>`)}</div>
+<div className="grid md:grid-cols-2 gap-3 mt-3"><div className="cd"><b>${L('Payment cycle target')}</b><div className="mt-3 text-sm">${L('Assumed today: 14 days (336 h)')}</div><div style=${{height:14,width:'100%',background:'#b8452f',borderRadius:6}}/><div className="mt-2 text-sm">${L('Target with MandiLens: 36 h')}</div><div style=${{height:14,width:'10.7%',background:'#2F7A55',borderRadius:6}}/></div>
+<div className="cd"><b>${L('Proposed business model')}</b><div className="text-sm mt-2 space-y-2"><div>🌾 ${L('Farmers: free. Price comparison, voice help, pools and tracking.')}</div><div>🏢 ${L('FPOs and cooperatives: software subscription plus a small fee on settled sales.')}</div><div>🚚 ${L('Bulk buyers: membership for bid access plus a small transaction fee.')}</div></div></div></div>
+<p className="text-xs mut mt-3">${L('These figures are assumptions to test in a pilot. MandiLens does not guarantee prices or outcomes.')}</p><//>`}
+
+const synth=()=>window.speechSynthesis&&window.SpeechSynthesisUtterance?window.speechSynthesis:null;
+function useSpeaker(lang){const[on,setOn]=S(''),[msg,setMsg]=S(''),[slow,setSlow]=S(true),run=React.useRef(0),keep=React.useRef([]),voices=React.useRef([]);
+const stop=()=>{run.current++;const y=synth();y&&y.cancel();setOn('')};
+React.useEffect(()=>{const y=synth();if(!y)return;const load=()=>{voices.current=y.getVoices()};load();y.addEventListener&&y.addEventListener('voiceschanged',load);return()=>{y.removeEventListener&&y.removeEventListener('voiceschanged',load);y.cancel()}},[]);
+React.useEffect(()=>{stop();setMsg('')},[lang]);
+const say=(id,lines)=>{const y=synth();stop();setMsg('');if(!y){setMsg('This browser cannot speak. Try Chrome, or ask a helper to read.');return}
+const all=y.getVoices().length?y.getVoices():voices.current,find=c=>{const m=all.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===c);return m.find(v=>/[-_]in$/i.test(v.lang))||m[0]};
+let v=find(lang),vl=SPEECH[lang];
+if(!v&&lang==='mr'&&find('hi')){v=find('hi');vl='hi-IN';setMsg('No Marathi voice found, so a Hindi voice is reading the Marathi text. Some words may sound different.')}
+if(!v&&all.length&&lang!=='en'){setMsg('This device has no voice for this language. Add the voice in device settings, or choose another language.');return}
+const mine=run.current;setOn(id);
+keep.current=lines.map((text,i)=>{const u=new window.SpeechSynthesisUtterance(text);if(v)u.voice=v;u.lang=v?v.lang:vl;u.rate=slow?.8:1;
+u.onend=()=>{if(run.current===mine&&i===lines.length-1)setOn('')};
+u.onerror=()=>{if(run.current!==mine)return;stop();setMsg('The voice did not play. Check the sound and try again.')};return u});
+keep.current.forEach(u=>y.speak(u))};
+return{on,msg,say,stop,slow,setSlow}}
+
+function Listen({sp,st,pools,deal,tk,s}){const[last,setLast]=S([]);
+React.useEffect(()=>setLast([]),[LG]);
+const market=()=>{const{crop,gr,q,o}=st,B=calc(crop,gr,q,o).reduce((x,y)=>y.net>x.net?y:x);return[L('For {0} quintals of {1}, {2}, you keep the most money at {3}.',q,L(crop),L(gr),B.n),L('After transport, loading and mandi fee, you get about {0} rupees.',kg(Math.round(B.net))),L('These are sample prices. Check the price today before you sell.')]};
+const group=()=>{const p=pools['Grade A'];return[L('In the Grade A onion group, {0} of {1} quintals are collected. Farmers in the group: {2}.',p.f,CAP,p.n),deal?L('The buyer {0} is accepted at {1} rupees per quintal.',deal.buyer,kg(deal.price)):L('No buyer is accepted yet. The highest price is from {0}, but this buyer pays slowly.',BIDS[0][0]),L('This is demo information.')]};
+const order=()=>!deal?[L('There is no order yet.'),L('The order starts after the group admin accepts a buyer.')]:[L('The current step is: {0}.',L(ST[s])),...(s===0&&tk<2?[L(tk===0?'Trucks are not booked yet.':'Waiting for the transporter to accept.')]:[]),L('Sale money after truck cost is {0} rupees. This is for all {1} farmers together, before other charges.',kg(deal.qty*deal.price-FRT(deal.qty)),deal.n),L('This is a demo. No real money has been paid.')];
+const help=()=>['Tap a picture to hear information.','The money bag tells you the best market.','The handshake tells you about group selling.','The truck tells you about your order and money.','The red button stops the voice.','To change the language, tap a language name at the top.','Ask a trusted helper before you sell.'].map(x=>L(x));
+const cards=[['market','💰','Best market',market],['group','🤝','Group selling',group],['order','🚚','My order and money',order],['help','❓','How to use',help]];
+return h`<${Sec} id="listen" title=${'🔊 '+L('Listen: no reading needed')}><div className="cd"><p className="mut mb-3 text-lg">${L('Tap a picture. The app will speak to you.')}</p>
+<div className="grid grid-cols-2 md:grid-cols-4 gap-3">${cards.map(([id,icon,name,make])=>h`<button key=${id} data-say=${id} className="cd cursor-pointer text-center" style=${sp.on===id?{borderColor:'#E68A00',borderWidth:3,background:'var(--soft)'}:{borderWidth:3}} aria-pressed=${sp.on===id} onClick=${()=>{const x=make();setLast(x);sp.say(id,x)}}><div aria-hidden="true" style=${{fontSize:56,lineHeight:1.2}}>${icon}</div><div className="font-bold text-lg">${L(name)}</div><div aria-hidden="true" className="text-2xl">${sp.on===id?'🔊':'▶️'}</div></button>`)}</div>
+<div className="flex flex-wrap items-center gap-3 mt-4"><button className="btn text-lg" style=${{background:'#b8452f',color:'#fff'}} onClick=${sp.stop}>⏹ ${L('Stop voice')}</button><label className="font-semibold cursor-pointer"><input type="checkbox" checked=${sp.slow} onChange=${e=>sp.setSlow(e.target.checked)}/> 🐢 ${L('Slow voice (from the next tap)')}</label></div>
+${sp.msg?h`<div role="alert" className="mt-3 rounded-lg p-3 font-semibold" style=${{background:'#FFF3D6',color:'#5a3a00'}}>⚠ ${L(sp.msg)}</div>`:null}
+${last.length?h`<div className="mt-3 rounded-lg p-3" style=${{background:'var(--soft)'}}><div className="text-xs mut">${L('Words being spoken')}</div>${last.map((x,i)=>h`<p key=${i}>${x}</p>`)}</div>`:null}</div><//>`}
+
+function parseQuery(x){x=x.toLowerCase().replace(/[०-९૦-૯୦-୯]/g,d=>{const c=d.charCodeAt(0);return c-(c>=0x0B66?0x0B66:c>=0x0AE6?0x0AE6:0x0966)});
+const c=CK.find(a=>a[1].test(x)),n=x.match(/(\d+)\s*(quintal|qtl|क्विंटल|ક્વિન્ટલ|କ୍ୱିଣ୍ଟାଲ)/)||x.match(/(\d+)/);
+return{crop:c&&c[0],q:n?Math.min(300,Math.max(5,+n[1])):null,
+gr:/grade[- ]?b\b|(ग्रेड|ગ્રેડ|ଗ୍ରେଡ୍)[- ]?(b\b|बी|બી|ବି)/.test(x)?'Grade B':/\bfaq\b|एफ़?एक्यू|એફએક્યુ|ଏଫଏକ୍ୟୁ/.test(x)?'FAQ':'Grade A',
+o:/baramati|\bsupa\b|बारामती|બારામતી|ବାରାମତୀ/.test(x)?1:/mulshi|pirangut|मुळशी|मुलशी|पिरंगुट|મુળશી|મુલશી|પિરંગુટ|ମୁଳଶୀ|ମୁଲଶୀ|ପିରଙ୍ଗୁଟ/.test(x)?2:0}}
+
+function App(){const[lang,setL]=S('en'),[role,setR]=S(0),[crop,setC]=S('Onion'),[gr,setG]=S('Grade A'),[q,setQ]=S(40),[o,setO]=S(0),[pools,setPools]=S(POOLS),[pg,setPg]=S('Grade A'),[bid,setBid]=S(false),[deal,setDeal]=S(null),[tk,setTk]=S(0),[s,setS]=S(0);
+LG=lang;const sp=useSpeaker(lang);const t=T[lang],st={crop,gr,q,o,setC,setG,setQ,setO};
+React.useEffect(()=>{document.documentElement.lang=lang},[lang]);
+const ask=x=>{const p=parseQuery(x);if(p.crop)setC(p.crop);if(p.q)setQ(p.q);setG(p.gr);setO(p.o);if(role!==0&&role!==1)setR(0);setTimeout(()=>{const e=document.getElementById('cmp');e&&e.scrollIntoView({behavior:'smooth'})},120)};
+const accept=i=>{setDeal({i,buyer:BIDS[i][0],price:BIDS[i][1],qty:pools['Grade A'].f,n:pools['Grade A'].n});setTk(0);setS(0)};
+const reset=()=>{setDeal(null);setTk(0);setS(0);setBid(false);setPools(POOLS);setPg('Grade A')};
+const pool=h`<${Pool} key="p" t=${t} role=${role} pools=${pools} setPools=${setPools} pg=${pg} setPg=${setPg} bid=${bid} setBid=${setBid} deal=${deal} accept=${accept} tk=${tk} setTk=${setTk}/>`,cmp=h`<${Compare} key="c" t=${t} st=${st}/>`,doc=h`<${Doctor} key="d" lang=${lang} sp=${sp}/>`,fleet=h`<${Fleet} key="f" deal=${deal} tk=${tk} setTk=${setTk}/>`,trust=h`<${Trust} key="t" role=${role}/>`;
+return h`<div><nav className="sticky z-20 text-white flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2" style=${{background:'#143D2B',top:'env(safe-area-inset-top,0px)'}}>
+<b className="fr text-xl mr-auto">🌾 Mandi<span style=${{color:'#E68A00'}}>Lens</span></b>
+<div className="flex flex-wrap rounded-lg overflow-hidden border border-white/30" role="group" aria-label=${L('Role')}>${[...t.r,TR[lang]].map((n,i)=>h`<button key=${i} data-role=${i} className="px-3 py-1 text-sm" aria-pressed=${role===i} style=${{background:role===i?'#E68A00':'transparent',color:role===i?'#1A202C':'#fff',fontWeight:600}} onClick=${()=>setR(i)}>${n}</button>`)}</div>
+<div className="flex flex-wrap gap-1 text-sm" role="group" aria-label=${L('Language')}>${[['en','English'],['hi','हिंदी'],['mr','मराठी'],['gu','ગુજરાતી'],['or','ଓଡ଼ିଆ']].map(([k,n])=>h`<button key=${k} data-lang=${k} className="px-2 py-1 rounded" aria-pressed=${lang===k} style=${{background:lang===k?'#fff':'transparent',color:lang===k?'#143D2B':'#fff',fontWeight:700}} onClick=${()=>setL(k)}>${n}</button>`)}</div></nav>
+<${Hero} t=${t} ask=${ask} lang=${lang}/>
+<${Listen} sp=${sp} st=${st} pools=${pools} deal=${deal} tk=${tk} s=${s}/>
+${role===0?[cmp,doc,pool,trust]:role===1?[pool,trust,doc,cmp]:role===2?[pool,trust]:[fleet]}
+<${Track} deal=${deal} tk=${tk} s=${s} setS=${setS} quick=${()=>accept(1)} reset=${reset}/><${Impact} t=${t}/>
+<button className="btn fixed" style=${{right:16,bottom:'calc(16px + env(safe-area-inset-bottom,0px))',zIndex:30,width:64,height:64,borderRadius:99,fontSize:28,padding:0,position:'fixed',background:sp.on?'#b8452f':'#E68A00',boxShadow:'0 4px 14px rgba(0,0,0,.35)'}} aria-label=${L(sp.on?'Stop voice':'Listen: no reading needed')} onClick=${()=>{if(sp.on)sp.stop();else document.getElementById('listen').scrollIntoView({behavior:'smooth'})}}>${sp.on?'⏹':'🔊'}</button>
+<footer className="text-center text-sm mut px-4" style=${{paddingBottom:96}}>MandiLens • PS 04 Farmers, Markets and Fair Income • ${L('Prototype with sample data')}</footer></div>`}
+ReactDOM.createRoot(document.getElementById('root')).render(h`<${App}/>`);
+</script></body></html>
