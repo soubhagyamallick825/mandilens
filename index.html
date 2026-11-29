@@ -208,6 +208,9 @@ h1,h2,.fr{font-family:Fraunces,'Noto Sans Devanagari','Noto Sans Gujarati','Noto
 .role-strip{background:var(--soft);border-bottom:1px solid var(--line)}
 .map-lnk{color:var(--g);text-decoration:none;transition:opacity .15s}
 .map-lnk:hover{text-decoration:underline;opacity:.85}
+.space-y-3>:not(:last-child){margin-bottom:calc(var(--spacing)*3)}
+.font-normal{font-weight:400}
+.pt-4{padding-top:calc(var(--spacing)*4)}
 .fab-listen{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:56px;height:56px;border-radius:99px;font-size:24px;padding:0;position:fixed;box-shadow:0 4px 14px rgba(0,0,0,.35);display:grid;place-items:center}
 @media(max-width:640px){.fab-listen{width:48px;height:48px;font-size:21px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
 .wv span{display:inline-block;width:4px;border-radius:2px;background:#E68A00;margin:0 2px;animation:w .9s ease-in-out infinite}
@@ -740,7 +743,25 @@ const D={"10 t trucks needed: {0} • {1} km • total freight {2} ({3} per quin
 "Likely cause: Early or mild stress, soil background, or mixed lighting in the frame.": ["संभावित कारण: शुरुआती या हल्का तनाव, मिट्टी की पृष्ठभूमि या मिली-जुली रोशनी हो सकती है।", "संभाव्य कारण: सुरुवातीचा किंवा सौम्य ताण, मातीची पार्श्वभूमी किंवा मिश्र प्रकाश असू शकतो.", "સંભવિત કારણ: પ્રારંભિક કે હળવો તણાવ, માટીનું બેકગ્રાઉન્ડ કે મિશ્ર પ્રકાશ હોઈ શકે.", "ସମ୍ଭାବ୍ୟ କାରଣ: ପ୍ରାରମ୍ଭିକ ବା ହାଲୁକା ଚାପ, ମାଟି ପୃଷ୍ଠଭୂମି ବା ମିଶ୍ରିତ ଆଲୋକ ହୋଇପାରେ।"],
 "Low-cost prevention: Check 4–5 plants across the plot in morning light, remove any damaged leaves early, and avoid spraying mixes without guidance.": ["सस्ता बचाव: सुबह की रोशनी में खेत के 4–5 पौधे जाँचें, खराब पत्ते समय पर हटाएँ और बिना सलाह के मिश्रित छिड़काव न करें।", "स्वस्त उपाय: सकाळच्या प्रकाशात शेतातील 4–5 झाडे तपासा, खराब पाने लवकर काढा आणि मार्गदर्शनाशिवाय मिश्र फवारणी टाळा.", "સસ્તો ઉપાય: સવારના પ્રકાશમાં ખેતરના 4–5 છોડ તપાસો, ખરાબ પાન વહેલા દૂર કરો અને સલાહ વિના મિશ્ર છંટકાવ ટાળો.", "ସସ୍ତା ପ୍ରତିରୋଧ: ସକାଳ ଆଲୋକରେ ଜମିର 4–5 ଗଛ ଯାଞ୍ଚ କରନ୍ତୁ, ଖରାପ ପତ୍ର ଶୀଘ୍ର ହଟାନ୍ତୁ ଓ ପରାମର୍ଶ ବିନା ମିଶ୍ରିତ ସ୍ପ୍ରେ କରନ୍ତୁ ନାହିଁ।"],
 "Effect on grade and price: Sorting damaged or undersized produce at the farm keeps your pooled Grade A lot protected from deductions.": ["ग्रेड और भाव पर असर: खेत पर ही खराब या छोटे दाने अलग करने से आपका सामूहिक ग्रेड A लॉट कटौती से बचा रहता है।", "ग्रेड व भावावर परिणाम: शेतातच खराब किंवा लहान माल वेगळा केल्यास तुमचा एकत्रित ग्रेड A लॉट कपातीपासून वाचतो.", "ગ્રેડ અને ભાવ પર અસર: ખેતરમાં જ ખરાબ કે નાનો માલ અલગ કરવાથી તમારો સામૂહિક ગ્રેડ A લોટ કપાતથી બચે છે.", "ଗ୍ରେଡ୍ ଓ ଦର ଉପରେ ପ୍ରଭାବ: ଜମିରେ ହିଁ ଖରାପ ବା ସାନ ଉତ୍ପାଦ ଅଲଗା କଲେ ଆପଣଙ୍କ ସାମୂହିକ ଗ୍ରେଡ୍ A ଲଟ୍ କଟାଯିବାରୁ ରକ୍ଷା ପାଏ।"],
-"When to get help: Contact your local Krishi Vigyan Kendra or agriculture officer if spots spread over 2–3 days, and ask them before using chemical sprays.": ["कब मदद लें: 2–3 दिन में धब्बे बढ़ें तो नज़दीकी कृषि विज्ञान केंद्र या कृषि अधिकारी से संपर्क करें, और रासायनिक छिड़काव से पहले उनसे पूछें।", "मदत कधी घ्यावी: 2–3 दिवसांत डाग वाढल्यास जवळच्या कृषी विज्ञान केंद्राशी किंवा कृषी अधिकाऱ्याशी संपर्क साधा आणि रासायनिक फवारणीपूर्वी त्यांना विचारा.", "મદદ ક્યારે લેવી: 2–3 દિવસમાં ડાઘ વધે તો નજીકના કૃષિ વિજ્ઞાન કેન્દ્ર કે કૃષિ અધિકારીનો સંપર્ક કરો અને રાસાયણિક છંટકાવ પહેલાં તેમને પૂછો.", "କେବେ ସାହାଯ୍ୟ ନେବେ: 2–3 ଦିନରେ ଦାଗ ବଢ଼ିଲେ ନିକଟସ୍ଥ କୃଷି ବିଜ୍ଞାନ କେନ୍ଦ୍ର ବା କୃષି ଅଧିକାରୀଙ୍କୁ ଯୋଗାଯୋଗ କରନ୍ତୁ ଓ ରାସାୟନିକ ସ୍ପ୍ରେ ପୂର୍ବରୁ ପଚାରନ୍ତୁ।"]};
+"When to get help: Contact your local Krishi Vigyan Kendra or agriculture officer if spots spread over 2–3 days, and ask them before using chemical sprays.": ["कब मदद लें: 2–3 दिन में धब्बे बढ़ें तो नज़दीकी कृषि विज्ञान केंद्र या कृषि अधिकारी से संपर्क करें, और रासायनिक छिड़काव से पहले उनसे पूछें।", "मदत कधी घ्यावी: 2–3 दिवसांत डाग वाढल्यास जवळच्या कृषी विज्ञान केंद्राशी किंवा कृषी अधिकाऱ्याशी संपर्क साधा आणि रासायनिक फवारणीपूर्वी त्यांना विचारा.", "મદદ ક્યારે લેવી: 2–3 દિવસમાં ડાઘ વધે તો નજીકના કૃષિ વિજ્ઞાન કેન્દ્ર કે કૃષિ અધિકારીનો સંપર્ક કરો અને રાસાયણિક છંટકાવ પહેલાં તેમને પૂછો.", "କେବେ ସାହାଯ୍ୟ ନେବେ: 2–3 ଦିନରେ ଦାଗ ବଢ଼ିଲେ ନିକଟସ୍ଥ କୃଷି ବିଜ୍ଞାନ କେନ୍ଦ୍ର ବା କୃષି ଅଧିକାରୀଙ୍କୁ ଯୋଗାଯୋଗ କରନ୍ତୁ ଓ ରାସାୟନିକ ସ୍ପ୍ରେ ପୂର୍ବରୁ ପଚାରନ୍ତୁ।"],
+"Sign in": ["साइन इन करें", "साइन इन करा", "સાઇન ઇન કરો", "ସାଇନ୍ ଇନ୍ କରନ୍ତୁ"],
+"Create account": ["नया खाता बनाएँ", "नवीन खाते तयार करा", "નવું ખાતું બનાવો", "ନୂଆ ଖାତା ଖୋଲନ୍ତୁ"],
+"Sign out": ["साइन आउट", "साइन आउट", "સાઇન આઉટ", "ସାଇନ୍ ଆଉଟ୍"],
+"Full name": ["पूरा नाम", "पूर्ण नाव", "પૂરું નામ", "ସମ୍ପୂର୍ଣ୍ଣ ନାମ"],
+"Phone or email": ["फ़ोन नंबर या ईमेल", "फोन नंबर किंवा ईमेल", "ફોન નંબર અથવા ઇમેઇલ", "ଫୋନ୍ ନମ୍ବର ବା ଇମେଲ୍"],
+"Password": ["पासवर्ड", "पासवर्ड", "પાસવર્ડ", "ପାସୱାର୍ଡ"],
+"Village or town (optional)": ["गाँव या शहर (वैकल्पिक)", "गाव किंवा शहर (ऐच्छिक)", "ગામ કે શહેર (વૈકલ્પિક)", "ଗାଁ ବା ସହର (ଇଚ୍ଛାଧୀନ)"],
+"Sign in to MandiLens": ["MandiLens में साइन इन करें", "MandiLens मध्ये साइन इन करा", "MandiLens માં સાઇન ઇન કરો", "MandiLens ରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ"],
+"Access your Farmer, FPO Admin, Buyer, or Transporter workspace with saved pools, bids, and order milestones.": ["किसान, एफ़पीओ एडमिन, खरीदार या ट्रांसपोर्टर कार्यक्षेत्र खोलें जहाँ पूल, बोलियाँ और ऑर्डर डेटाबेस में सुरक्षित रहते हैं।", "शेतकरी, एफपीओ अॅडमिन, खरेदीदार किंवा ट्रान्सपोर्टर कार्यक्षेत्र वापरा आणि पूल, बोली व ऑर्डर डेटाबेसमध्ये जतन ठेवा.", "ખેડૂત, FPO એડમિન, ખરીદદાર કે ટ્રાન્સપોર્ટર વર્કસ્પેસ ખોલો જ્યાં પૂલ, બોલી અને ઓર્ડર ડેટાબેઝમાં સચવાય છે.", "କୃଷକ, FPO ଆଡମିନ୍, କ୍ରେତା ବା ଟ୍ରାନ୍ସପୋର୍ଟର ୱାର୍କସ୍ପେସ୍ ଖୋଲନ୍ତୁ ଯେଉଁଠି ପୁଲ, ଡାକ ଓ ଅର୍ଡର ଡାଟାବେସରେ ସୁରକ୍ଷିତ ରହେ।"],
+"Backend & Database connected": ["बैकएंड और डेटाबेस जुड़ा है", "बॅकएंड आणि डेटाबेस जोडलेला आहे", "બેકએન્ડ અને ડેટાબેઝ જોડાયેલ છે", "ବ୍ୟାକଏଣ୍ଡ ଓ ଡାଟାବେସ୍ ସଂଯୁକ୍ତ ଅଛି"],
+"Backend ready • Database setup needed": ["बैकएंड तैयार • डेटाबेस सेटअप बाकी", "बॅकएंड तयार • डेटाबेस सेटअप बाकी", "બેકએન્ડ તૈયાર • ડેટાબેઝ સેટઅપ બાકી", "ବ୍ୟାକଏଣ୍ଡ ପ୍ରସ୍ତୁତ • ଡାଟାବେସ୍ ସେଟଅପ୍ ବାକି"],
+"Checking backend…": ["बैकएंड जाँच रहा है…", "बॅकएंड तपासत आहे…", "બેકએન્ડ તપાસી રહ્યું છે…", "ବ୍ୟାକଏଣ୍ଡ ଯାଞ୍ଚ ହେଉଛି…"],
+"Connect Neon Postgres (DATABASE_URL) in Vercel to save user accounts and pool records across sessions.": ["उपयोगकर्ता खाते और पूल रिकॉर्ड सहेजने के लिए Vercel में Neon Postgres (DATABASE_URL) जोड़ें।", "वापरकर्ता खाती आणि पूल नोंदी जतन करण्यासाठी Vercel मध्ये Neon Postgres (DATABASE_URL) जोडा.", "વપરાશકર્તા ખાતાં અને પૂલ રેકોર્ડ સાચવવા Vercel માં Neon Postgres (DATABASE_URL) જોડો.", "ୟୁଜର୍ ଖାତା ଓ ପୁଲ ରେକର୍ଡ ସଞ୍ଚୟ କରିବାକୁ Vercel ରେ Neon Postgres (DATABASE_URL) ଯୋଡ଼ନ୍ତୁ।"],
+"Continue in Demo Mode": ["डेमो मोड में आगे बढ़ें", "डेमो मोडमध्ये पुढे जा", "ડેમો મોડમાં આગળ વધો", "ଡେମୋ ମୋଡରେ ଆଗକୁ ବଢ଼ନ୍ତୁ"],
+"Or explore instantly without signing in:": ["या बिना साइन इन किए तुरंत देखें:", "किंवा साइन इन न करता लगेच पाहा:", "અથવા સાઇન ઇન કર્યા વિના તરત જુઓ:", "କିମ୍ବା ସାଇନ୍ ଇନ୍ ନ କରି ତୁରନ୍ତ ଦେଖନ୍ତୁ:"],
+"Demo guest": ["डेमो अतिथि", "डेमो पाहुणे", "ડેમો મહેમાન", "ଡେମୋ ଅତିଥି"],
+"Saved database activity": ["डेटाबेस में दर्ज गतिविधि", "डेटाबेसमध्ये जतन केलेल्या नोंदी", "ડેટાબેઝમાં સચવાયેલી પ્રવૃત્તિ", "ଡାଟାବେସରେ ସଞ୍ଚିତ କାର୍ଯ୍ୟକଳାପ"],
+"Working…": ["प्रक्रिया जारी…", "प्रक्रिया सुरू…", "પ્રક્રિયા ચાલુ…", "ପ୍ରକ୍ରିୟା ଚାଲିଛି…"]};
 let LG='en';
 const L=(s,...a)=>{let r=s;if(LG!=='en'){const e=D[s];if(e)r=e[['hi','mr','gu','or'].indexOf(LG)];else if(window.__miss)window.__miss.add(s)}return String(r).replace(/\{(\d)\}/g,(m,i)=>a[i])};
 const Sec=({id,title,children})=>h`<section id=${id} className="max-w-6xl mx-auto px-4 py-8"><h2 className="hd text-2xl md:text-3xl font-extrabold mb-4">${title}</h2>${children}</section>`;
@@ -828,10 +849,10 @@ const TR={en:'Transporter',hi:'ट्रांसपोर्टर',mr:'ट्�
 const KM=24,FRT=f=>Math.ceil(f/100)*Math.max(900,38*KM),REF=2380;
 const TRUCKS=[['MH-12-QR-4471','Dilip More'],['MH-12-LP-3306','Sunil Gaikwad']];
 const loads=q=>{const n=Math.ceil(q/100),base=Math.floor(q/n);return Array.from({length:n},(_,i)=>base+(i<q-base*n?1:0))};
-function Fleet({deal,tk,setTk,goRole,goSec}){const fr=deal?FRT(deal.qty):0,need=deal?loads(deal.qty).length:0;
+function Fleet({deal,tk,onAcceptLoad,goRole,goSec}){const fr=deal?FRT(deal.qty):0,need=deal?loads(deal.qty).length:0;
 return h`<${Sec} id="flt" title=${L('Transporter desk')}><div className="grid md:grid-cols-2 gap-3">
 <div className="cd"><b className="fr text-lg">${L('Freight request')}</b>
-${tk===0?h`<div className="mt-2 text-sm space-y-2"><p className="mut">${deal?L('Deal agreed with {0}. Waiting for FPO Admin to book trucks.',deal.buyer):L('No open requests. When the FPO books trucks for a pool, the request appears here.')}</p><button className="btn text-sm" onClick=${()=>goRole(1,'pool')}>${L('Switch to FPO Admin')}</button></div>`:h`<div className="mt-2 text-sm space-y-1"><div>${L('Grade A Onion Pool to {0} hub, Pune',deal.buyer)}</div><div>${L('{0} quintals ({1} t) • {2} km • trucks needed: {3}',deal.qty,(deal.qty/10).toFixed(1),KM,need)}</div><div>${L('Freight on offer: {0} ({1} per quintal)',inr(fr),inr(fr/deal.qty))}</div><div className="flex flex-wrap gap-2 mt-2"><button className="btn" disabled=${tk>1} onClick=${()=>setTk(2)}>${L(tk===1?'Accept this load':'Accepted. Pickup 7:30 AM')}</button>${tk>1?h`<button className="in text-sm font-semibold" style=${{width:'auto',cursor:'pointer'}} onClick=${()=>goSec('trk')}>${L('View order tracker')}</button>`:null}</div></div>`}</div>
+${tk===0?h`<div className="mt-2 text-sm space-y-2"><p className="mut">${deal?L('Deal agreed with {0}. Waiting for FPO Admin to book trucks.',deal.buyer):L('No open requests. When the FPO books trucks for a pool, the request appears here.')}</p><button className="btn text-sm" onClick=${()=>goRole(1,'pool')}>${L('Switch to FPO Admin')}</button></div>`:h`<div className="mt-2 text-sm space-y-1"><div>${L('Grade A Onion Pool to {0} hub, Pune',deal.buyer)}</div><div>${L('{0} quintals ({1} t) • {2} km • trucks needed: {3}',deal.qty,(deal.qty/10).toFixed(1),KM,need)}</div><div>${L('Freight on offer: {0} ({1} per quintal)',inr(fr),inr(fr/deal.qty))}</div><div className="flex flex-wrap gap-2 mt-2"><button className="btn" disabled=${tk>1} onClick=${onAcceptLoad}>${L(tk===1?'Accept this load':'Accepted. Pickup 7:30 AM')}</button>${tk>1?h`<button className="in text-sm font-semibold" style=${{width:'auto',cursor:'pointer'}} onClick=${()=>goSec('trk')}>${L('View order tracker')}</button>`:null}</div></div>`}</div>
 <div className="cd"><b className="fr text-lg">${L('My fleet')}</b>${[[TRUCKS[0][0],'10 t',38],[TRUCKS[1][0],'10 t',38],['MH-14-GH-2290','5 t',34]].map(([v,c,r],i)=>{const s=i===2?'On trip':tk===2&&i<need?'Assigned':'Available';return h`<div key=${v} className="flex justify-between py-1.5 border-b text-sm" style=${{borderColor:'var(--line)'}}><span>${v} • ${c} • ₹${r}/km</span><b style=${{color:s==='Available'?'#2F7A55':'var(--mut)'}}>${L(s)}</b></div>`})}</div></div>
 <p className="text-xs mut mt-2">${L('Vehicles, drivers and rates are sample data.')}</p><//>`}
 
@@ -888,7 +909,7 @@ const NAMED={'Grade A':[['Santosh Jadhav',22],['Meena Pawar',18],['Vikas More',3
 const POOLS={'Grade A':{f:185,n:14,mine:0},'Grade B':{f:30,n:1,mine:0},FAQ:{f:0,n:0,mine:0}};
 const CAP=200;
 const addTo=(p,a)=>({f:p.f+a,n:p.n+(a>0&&p.mine===0?1:0),mine:p.mine+a});
-function Pool({t,role,pools,setPools,pg,setPg,bid,setBid,deal,accept,tk,setTk,goRole}){const[open,setOpen]=S(0),[pq,setPq]=S(10),[mg,setMg]=S('Grade A');
+function Pool({t,role,pools,onContribute,pg,setPg,bid,onConfirmBid,deal,accept,tk,onBookTrucks,goRole}){const[open,setOpen]=S(0),[pq,setPq]=S(10),[mg,setMg]=S('Grade A');
 const A=pg==='Grade A',P=pools[pg],left=CAP-P.f,locked=A&&!!deal,mp=pools[mg],mleft=mg==='Grade A'&&deal?0:CAP-mp.f,add=Math.max(0,Math.min(pq,mleft)),fr=P.f?FRT(P.f):0;
 const hi=BIDS[0],top=Math.max(...BIDS.map(b=>sc(BT[b[0]])));
 const members=[...NAMED[pg],...(P.mine?[['You',P.mine]]:[])];
@@ -908,7 +929,7 @@ ${A?h`<div className="mt-4"><b>${L('Demo buyer bids for Grade A')}</b>
 <div className="text-sm font-semibold mt-1" style=${{color:'#b8452f'}}>${L('The highest bid ({0}, {1}/qtl) comes from the slowest payer: {2} hours to pay. Compare payment speed before you accept.',hi[0],inr(hi[1]),BT[hi[0]].h)}</div>
 ${BIDS.map(([n,p],i)=>h`<div key=${n} className="flex flex-wrap justify-between items-center gap-2 py-2 border-b" style=${{borderColor:'var(--line)'}}><div><b>${n}</b> <${Badge} b=${BT[n]}/><div className="text-xs mut">${stats(n)}</div></div><span className="flex items-center gap-3"><b>${inr(p)}/qtl</b>
 ${role===1&&!deal?h`<button className="btn text-sm" onClick=${()=>accept(i)}>${L('Accept bid')}</button>`:null}
-${role===2&&n==='GreenCart Foods'&&!deal?h`<button className="btn text-sm" disabled=${bid} onClick=${()=>setBid(true)}>${L(bid?'Bid confirmed':'Confirm my bid')}</button>`:null}
+${role===2&&n==='GreenCart Foods'&&!deal?h`<button className="btn text-sm" disabled=${bid} onClick=${onConfirmBid}>${L(bid?'Bid confirmed':'Confirm my bid')}</button>`:null}
 ${deal&&deal.i===i?h`<b className="hd">✓ ${L('Accepted')}</b>`:null}</span></div>`)}
 ${deal?h`<div className="mt-2 text-sm font-semibold hd">${L('Bid accepted. The Grade A pool is now closed at {0} quintals.',deal.qty)}</div>`:role===1?h`<div className="mt-2 text-xs mut">${L('Accepting a bid closes the Grade A pool and starts the order tracker.')}</div>`:h`<div className="mt-2 flex flex-wrap items-center gap-2 text-xs mut"><span>${L('Next step: switch to the FPO Admin role and accept a bid.')}</span><button className="in text-xs font-bold" style=${{width:'auto',cursor:'pointer',padding:'4px 10px'}} onClick=${()=>goRole(1,'pool')}>${L('Switch to FPO Admin')}</button></div>`}</div>`:null}
 ${role===1?h`<div className="mt-4 text-sm"><b>${L('Member lots (FPO admin)')}</b><div className="grid md:grid-cols-2 gap-x-6">${split.map(m=>h`<div key=${m[0]} className="flex justify-between py-1"><span>${L(m[0],m[2])}</span><span>${m[1]} qtl • ${L(pg)}</span></div>`)}</div><div className="mut">${L('Total {0} qtl from {1} farmers.',P.f,P.n)}</div></div>`:null}
@@ -917,29 +938,30 @@ ${A&&role<2?h`<div className="mt-4 rounded-lg p-3" style=${{background:'var(--so
 <div className="text-sm mt-1">${L('A solo 40 quintal trip costs {0} per quintal. Sharing saves about {1} on 40 quintals.',inr(solo),inr((solo-fr/P.f)*40))}</div>
 <div className="text-sm mt-2 grid md:grid-cols-2 gap-x-6">${split.map(m=>h`<div key=${m[0]} className="flex justify-between py-0.5"><span>${L(m[0],m[2])} (${m[1]} qtl)</span><b>${inr(fr*m[1]/P.f)}</b></div>`)}</div>
 <div className="text-xs mut">${L('Each farmer pays freight in proportion to quintals sent.')}</div>
-<div className="flex flex-wrap items-center gap-2 mt-3"><button className="btn" disabled=${!deal||tk>0} onClick=${()=>setTk(1)}>${L(!deal?'Accept a bid before booking trucks':tk===0?'Book trucks for this pool':tk===1?'Request sent':'Trucks booked. Pickup 7:30 AM')}</button>${tk===1?h`<button className="btn" style=${{background:'#143D2B',color:'#fff'}} onClick=${()=>goRole(3,'flt')}>${L('Open Transporter desk')}</button>`:null}</div></div>`:null}
+<div className="flex flex-wrap items-center gap-2 mt-3"><button className="btn" disabled=${!deal||tk>0} onClick=${onBookTrucks}>${L(!deal?'Accept a bid before booking trucks':tk===0?'Book trucks for this pool':tk===1?'Request sent':'Trucks booked. Pickup 7:30 AM')}</button>${tk===1?h`<button className="btn" style=${{background:'#143D2B',color:'#fff'}} onClick=${()=>goRole(3,'flt')}>${L('Open Transporter desk')}</button>`:null}</div></div>`:null}
 ${role<2?h`<button className="btn mt-4" disabled=${left<=0||locked} onClick=${()=>{setMg(pg);setPq(Math.min(10,left));setOpen(1)}}>${locked?L('Pool closed'):t.contrib}</button>`:null}</div>
 ${open?h`<div className="fixed inset-0 flex items-center justify-center p-4" style=${{background:'rgba(0,0,0,.55)',zIndex:40}} onClick=${()=>setOpen(0)}><div className="cd w-full max-w-sm" onClick=${e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label=${t.contrib}><b className="fr text-xl">${t.contrib}</b>
 <label className="text-sm font-semibold mt-2 block">${L('Grade')}<${Sel} v=${mg} set=${setMg} o=${Object.keys(POOLS)}/></label>
 <div className="text-sm mut my-2">${mg==='Grade A'&&deal?L('Pool closed'):L('{0} quintals still open in this pool.',mleft)}</div>
 <label className="text-sm font-semibold">${L('Quintals')}<${Num} v=${pq} set=${setPq} min=${1} max=${CAP}/></label>
 <div className="text-sm mt-3">${L('This adds {0} quintals to the {1} pool.',add,L(mg))}</div>
-<div className="flex gap-2 mt-4"><button className="btn" disabled=${add<=0} onClick=${()=>{setPools(s=>({...s,[mg]:addTo(s[mg],add)}));setPg(mg);setOpen(0)}}>${L('Add to pool')}</button><button className="in" style=${{width:'auto',cursor:'pointer'}} onClick=${()=>setOpen(0)}>${L('Cancel')}</button></div></div></div>`:null}<//>`}
+<div className="flex gap-2 mt-4"><button className="btn" disabled=${add<=0} onClick=${()=>{onContribute(mg,add);setPg(mg);setOpen(0)}}>${L('Add to pool')}</button><button className="in" style=${{width:'auto',cursor:'pointer'}} onClick=${()=>setOpen(0)}>${L('Cancel')}</button></div></div></div>`:null}<//>`}
 
 const ST=['Lot aggregated and quality graded','Weighing record for each truck','Dispatch and transit','Buyer delivery accepted','Direct payment (simulated)'];
 const kg=n=>n.toLocaleString('en-IN');
-function Track({deal,tk,s,setS,quick,reset,role,goRole,goSec}){
-if(!deal)return h`<${Sec} id="trk" title=${L('Order, weighing and payment tracker')}><div className="cd"><p>${L('No order yet. The tracker starts when the FPO admin accepts a bid.')}</p><div className="flex flex-wrap gap-2 mt-3"><button className="btn" onClick=${quick}>${L('Quick demo: accept the GreenCart Foods bid')}</button>${role!==1?h`<button className="in text-sm font-semibold" style=${{width:'auto',cursor:'pointer'}} onClick=${()=>goRole(1,'pool')}>${L('Switch to FPO Admin')}</button>`:null}</div></div><//>`;
+function Track({deal,tk,s,onAdvance,quick,reset,role,goRole,goSec,activity}){
+const actBox=activity&&activity.length?h`<div className="mt-4 rounded-lg p-3 text-xs" style=${{background:'var(--soft)'}}><b>${L('Saved database activity')}</b><div className="mt-1 space-y-1">${activity.slice(0,4).map(a=>h`<div key=${a.id} className="flex justify-between gap-2"><span><b>${a.user_name}</b> • ${a.action}</span><span className="mut">${new Date(a.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span></div>`)}</div></div>`:null;
+if(!deal)return h`<${Sec} id="trk" title=${L('Order, weighing and payment tracker')}><div className="cd"><p>${L('No order yet. The tracker starts when the FPO admin accepts a bid.')}</p><div className="flex flex-wrap gap-2 mt-3"><button className="btn" onClick=${quick}>${L('Quick demo: accept the GreenCart Foods bid')}</button>${role!==1?h`<button className="in text-sm font-semibold" style=${{width:'auto',cursor:'pointer'}} onClick=${()=>goRole(1,'pool')}>${L('Switch to FPO Admin')}</button>`:null}</div>${actBox}</div><//>`;
 const ld=loads(deal.qty),sale=deal.qty*deal.price,fr=FRT(deal.qty),need=tk<2&&s===0;
 const detail=i=>i===0?h`<div>${L('Grade A pool • {0} quintals • {1} farmers • {2} at {3}/qtl',deal.qty,deal.n,deal.buyer,inr(deal.price))}<div className="inline-block mt-1 text-xs rounded border px-2 py-1" style=${{borderColor:'var(--line)'}}>📄 ${L('Sample Grade A certificate')}</div></div>`
 :i===1?h`<div>${ld.map((q,j)=>h`<div key=${j}>${TRUCKS[j][0]}: ${L('Gross {0} kg − Tare {1} kg = Net {2} kg',kg(q*100+3460),kg(3460),kg(q*100))}</div>`)}<b>${L('Total net: {0} kg',kg(deal.qty*100))}</b></div>`
 :i===2?h`<div>${ld.map((q,j)=>h`<div key=${j}>${TRUCKS[j][0]} • ${TRUCKS[j][1]} • ${q} qtl</div>`)}</div>`
 :i===3?h`<div>${L('{0} accepted {1} kg, 0 kg rejected',deal.buyer,kg(deal.qty*100))}</div>`
 :h`<div>${L('Sale value {0} − freight {1} = {2} to {3} farmers, before any other charges',inr(sale),inr(fr),inr(sale-fr),deal.n)}<div>${L('Demo reference DEMO-1129. No real money has moved. This buyer usually pays in {0} hours.',BT[deal.buyer].h)}</div></div>`;
-return h`<${Sec} id="trk" title=${L('Order, weighing and payment tracker')}><div className="cd"><div className="flex flex-wrap justify-between items-center gap-2 mb-4"><span className="mut">${L('Demo batch MLB-1129')}</span><button className="btn" disabled=${need} onClick=${()=>s>=4?reset():setS(s+1)}>${L(s>=4?'Restart demo':'Simulate next milestone')}</button></div>
+return h`<${Sec} id="trk" title=${L('Order, weighing and payment tracker')}><div className="cd"><div className="flex flex-wrap justify-between items-center gap-2 mb-4"><span className="mut">${L('Demo batch MLB-1129')}</span><button className="btn" disabled=${need} onClick=${()=>s>=4?reset():onAdvance()}>${L(s>=4?'Restart demo':'Simulate next milestone')}</button></div>
 ${need?h`<div className="mb-3 flex flex-wrap items-center gap-2 text-sm font-semibold" style=${{color:'#b8452f'}}><span>${L(tk===0?'Next: book trucks in the pool section (Farmer or FPO Admin role).':role===3?'Accept the load in Transporter desk above.':'Next: accept the load in the Transporter role.')}</span>${tk===0?h`<button className="btn text-xs" style=${{padding:'5px 10px'}} onClick=${()=>goRole(role===0?0:1,'pool')}>${L('Go to Pool')}</button>`:role===3?h`<button className="btn text-xs" style=${{padding:'5px 10px'}} onClick=${()=>goSec('flt')}>${L('Go to Transporter desk')}</button>`:h`<button className="btn text-xs" style=${{padding:'5px 10px'}} onClick=${()=>goRole(3,'flt')}>${L('Switch to Transporter')}</button>`}</div>`:null}
 ${ST.map((x,i)=>{const done=i<s||(i===4&&s===4),cur=i===s&&!done;return h`<div key=${i} className="flex gap-3" style=${{opacity:i<=s?1:.45}}><div className="flex flex-col items-center"><div style=${{width:30,height:30,borderRadius:99,display:'grid',placeItems:'center',fontWeight:700,background:done?'#2F7A55':cur?'#E68A00':'var(--soft)',color:done?'#fff':cur?'#1A202C':'var(--mut)',animation:cur?'pl 1.6s infinite':'none'}}>${done?'✓':i+1}</div>${i<4?h`<div style=${{width:2,flex:1,minHeight:28,background:i<s?'#2F7A55':'var(--line)'}}/>`:null}</div>
-<div className="pb-5"><b>${L(x)}</b>${i<=s?h`<div className="text-sm mut">${detail(i)}</div>`:null}</div></div>`})}</div><//>`}
+<div className="pb-5"><b>${L(x)}</b>${i<=s?h`<div className="text-sm mut">${detail(i)}</div>`:null}</div></div>`})}${actBox}</div><//>`}
 
 function Impact({t}){return h`<${Sec} id="imp" title=${t.impact}>
 <div className="mb-2 text-sm font-bold">${L('Illustrative scenario, not measured results')}</div>
@@ -997,20 +1019,86 @@ return h`<div className="role-strip" role="region" aria-live="polite" aria-label
 <div className="flex flex-wrap gap-1">${info.links.map(([id,lb])=>h`<button key=${id} className="in text-xs font-semibold" style=${{width:'auto',cursor:'pointer',padding:'4px 10px'}} onClick=${()=>goSec(id)}>${L(lb)}</button>`)}</div>
 </div></div>`}
 
-function App(){const[lang,setL]=S('en'),[role,setR]=S(0),[crop,setC]=S('Onion'),[gr,setG]=S('Grade A'),[q,setQ]=S(40),[o,setO]=S(0),[pools,setPools]=S(POOLS),[pg,setPg]=S('Grade A'),[bid,setBid]=S(false),[deal,setDeal]=S(null),[tk,setTk]=S(0),[s,setS]=S(0);
+const LangBar=({lang,setL})=>h`<div className="flex flex-wrap gap-1 text-sm" role="group" aria-label=${L('Language')}>${[['en','English'],['hi','हिंदी'],['mr','मराठी'],['gu','ગુજરાતી'],['or','ଓଡ଼ିଆ']].map(([k,n])=>h`<button key=${k} data-lang=${k} className="px-2 py-1 rounded" aria-pressed=${lang===k} style=${{background:lang===k?'#fff':'transparent',color:lang===k?'#143D2B':'#fff',fontWeight:700}} onClick=${()=>setL(k)}>${n}</button>`)}</div>`;
+
+function AuthPage({lang,setL,roles,dbStatus,onSuccess,onDemo}){
+const[mode,setMode]=S('login'),[name,setName]=S(''),[identifier,setId]=S(''),[password,setPw]=S(''),[authRole,setAuthRole]=S(0),[village,setVillage]=S(''),[busy,setBusy]=S(false),[err,setErr]=S('');
+const submit=async e=>{e.preventDefault();setErr('');setBusy(true);
+try{const res=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:mode,name,identifier,password,role:authRole,village})});
+const data=await res.json().catch(()=>({}));
+if(!res.ok){setErr(data.error||'Request failed.');}
+else if(data.user){onSuccess(data.user);}}
+catch(ex){setErr('Unable to reach backend server.')}
+finally{setBusy(false)}};
+return h`<div><nav className="sticky z-20 text-white flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2" style=${{background:'#143D2B',top:'env(safe-area-inset-top,0px)'}}>
+<b className="fr text-xl mr-auto">🌾 Mandi<span style=${{color:'#E68A00'}}>Lens</span></b>
+<${LangBar} lang=${lang} setL=${setL}/></nav>
+<main className="max-w-6xl mx-auto px-4 py-8 grid md:grid-cols-2 gap-4 items-start">
+<div className="cd" style=${{background:'linear-gradient(160deg,#143D2B,#1d5a3e)',color:'#fff',borderColor:'#143D2B'}}>
+<h1 className="fr text-3xl font-extrabold leading-tight">${L('Sign in to MandiLens')}</h1>
+<p className="mt-3 text-sm" style=${{color:'rgba(255,255,255,.85)'}}>${L('Access your Farmer, FPO Admin, Buyer, or Transporter workspace with saved pools, bids, and order milestones.')}</p>
+<div className="mt-4 rounded-lg p-3 text-xs font-semibold" style=${{background:'rgba(0,0,0,.22)'}}>
+${!dbStatus.checked?L('Checking backend…'):dbStatus.connected?'🟢 '+L('Backend & Database connected'):'🟡 '+L('Backend ready • Database setup needed')}
+${dbStatus.checked&&!dbStatus.connected?h`<div className="mt-1 font-normal" style=${{color:'rgba(255,255,255,.8)'}}>${L('Connect Neon Postgres (DATABASE_URL) in Vercel to save user accounts and pool records across sessions.')}</div>`:null}
+</div>
+<div className="mt-6 pt-4 border-t" style=${{borderColor:'rgba(255,255,255,.2)'}}>
+<div className="text-sm font-semibold mb-2">${L('Or explore instantly without signing in:')}</div>
+<div className="flex flex-wrap gap-2 mb-3">${roles.map((r,i)=>h`<button key=${i} type="button" className="role-btn" style=${{background:authRole===i?'#E68A00':'rgba(255,255,255,.15)',color:authRole===i?'#1A202C':'#fff'}} onClick=${()=>setAuthRole(i)}>${r}</button>`)}</div>
+<button type="button" className="btn w-full" onClick=${()=>onDemo(authRole)}>${L('Continue in Demo Mode')}</button>
+</div>
+</div>
+<form className="cd space-y-3" onSubmit=${submit}>
+<div className="flex gap-2 mb-2" role="tablist">
+<button type="button" role="tab" aria-selected=${mode==='login'} className=${mode==='login'?'btn':'in'} style=${mode==='login'?{width:'auto'}:{width:'auto',cursor:'pointer'}} onClick=${()=>{setMode('login');setErr('')}}>${L('Sign in')}</button>
+<button type="button" role="tab" aria-selected=${mode==='register'} className=${mode==='register'?'btn':'in'} style=${mode==='register'?{width:'auto'}:{width:'auto',cursor:'pointer'}} onClick=${()=>{setMode('register');setErr('')}}>${L('Create account')}</button>
+</div>
+${mode==='register'?h`<label className="block text-sm font-semibold">${L('Full name')}<input required className="in mt-1" value=${name} onChange=${e=>setName(e.target.value)} placeholder="Suresh Patwardhan"/></label>`:null}
+<label className="block text-sm font-semibold">${L('Phone or email')}<input required className="in mt-1" value=${identifier} onChange=${e=>setId(e.target.value)} placeholder="9876543210 / name@example.com"/></label>
+<label className="block text-sm font-semibold">${L('Password')}<input required type="password" minLength=${6} className="in mt-1" value=${password} onChange=${e=>setPw(e.target.value)} placeholder="••••••"/></label>
+${mode==='register'?h`<label className="block text-sm font-semibold">${L('Role')}<select className="in mt-1" value=${authRole} onChange=${e=>setAuthRole(+e.target.value)}>${roles.map((r,i)=>h`<option key=${i} value=${i}>${r}</option>`)}</select></label>
+<label className="block text-sm font-semibold">${L('Village or town (optional)')}<input className="in mt-1" value=${village} onChange=${e=>setVillage(e.target.value)} placeholder="Haveli, Pune"/></label>`:null}
+${err?h`<div role="alert" className="rounded-lg p-2 text-sm font-semibold" style=${{background:'#FFF3D6',color:'#5a3a00'}}>⚠ ${err}</div>`:null}
+<button type="submit" className="btn w-full" disabled=${busy}>${busy?L('Working…'):L(mode==='login'?'Sign in':'Create account')}</button>
+</form>
+</main></div>`}
+
+function App(){const[lang,setL]=S('en'),[authView,setAuthView]=S('login'),[user,setUser]=S(null),[dbStatus,setDbStatus]=S({checked:false,configured:false,connected:false}),[activity,setActivity]=S([]),[role,setR]=S(0),[crop,setC]=S('Onion'),[gr,setG]=S('Grade A'),[q,setQ]=S(40),[o,setO]=S(0),[pools,setPools]=S(POOLS),[pg,setPg]=S('Grade A'),[bid,setBid]=S(false),[deal,setDeal]=S(null),[tk,setTk]=S(0),[s,setS]=S(0);
 LG=lang;const sp=useSpeaker(lang);const t=T[lang],st={crop,gr,q,o,setC,setG,setQ,setO};
 const roles=[...t.r,TR[lang]];
 React.useEffect(()=>{document.documentElement.lang=lang},[lang]);
+const applyRemote=data=>{if(data?.state){const st=data.state;if(st.pools)setPools(st.pools);setDeal(st.deal||null);setTk(st.tk||0);setS(st.milestone!==undefined?st.milestone:(st.s||0));setBid(Boolean(st.bid))}if(Array.isArray(data?.activity))setActivity(data.activity)};
+React.useEffect(()=>{let live=true;(async()=>{try{const[hRes,aRes,sRes]=await Promise.all([fetch('/api/health'),fetch('/api/auth'),fetch('/api/state')]);
+const[hData,aData,sData]=await Promise.all([hRes.json().catch(()=>({})),aRes.json().catch(()=>({})),sRes.json().catch(()=>({}))]);
+if(!live)return;
+setDbStatus({checked:true,configured:Boolean(hData.dbConfigured),connected:Boolean(hData.dbConnected)});
+if(sData?.state)applyRemote(sData);
+if(aData?.user){setUser(aData.user);setR(aData.user.role||0);setAuthView('app')}}
+catch(e){if(live)setDbStatus({checked:true,configured:false,connected:false})}})();return()=>{live=false}},[]);
+const syncAction=async(action,payload,localFn)=>{localFn();
+if(!dbStatus.connected)return;
+try{const res=await fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...payload})});
+if(res.ok){const data=await res.json();applyRemote(data)}}catch(e){}};
 const goSec=id=>{const e=document.getElementById(id);e&&e.scrollIntoView({behavior:'smooth'})};
-const goRole=(nextRole,sectionId)=>{setR(nextRole);if(sectionId){requestAnimationFrame(()=>setTimeout(()=>goSec(sectionId),60))}else{window.scrollTo({top:0,behavior:'smooth'})}};
+const goRole=(nextRole,sectionId)=>{setR(nextRole);if(user&&dbStatus.connected){fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'role',role:nextRole})}).then(r=>r.ok?r.json():null).then(d=>{if(d?.user)setUser(d.user)}).catch(()=>{})}if(sectionId){requestAnimationFrame(()=>setTimeout(()=>goSec(sectionId),60))}else{window.scrollTo({top:0,behavior:'smooth'})}};
 const ask=x=>{const p=parseQuery(x);if(p.crop)setC(p.crop);if(p.q)setQ(p.q);setG(p.gr);setO(p.o);if(role!==0&&role!==1)setR(0);setTimeout(()=>goSec('cmp'),120)};
-const accept=i=>{setDeal({i,buyer:BIDS[i][0],price:BIDS[i][1],qty:pools['Grade A'].f,n:pools['Grade A'].n});setTk(0);setS(0)};
-const reset=()=>{setDeal(null);setTk(0);setS(0);setBid(false);setPools(POOLS);setPg('Grade A')};
-const pool=h`<${Pool} key="p" t=${t} role=${role} pools=${pools} setPools=${setPools} pg=${pg} setPg=${setPg} bid=${bid} setBid=${setBid} deal=${deal} accept=${accept} tk=${tk} setTk=${setTk} goRole=${goRole}/>`,cmp=h`<${Compare} key="c" t=${t} st=${st}/>`,doc=h`<${Doctor} key="d" lang=${lang} sp=${sp}/>`,fleet=h`<${Fleet} key="f" deal=${deal} tk=${tk} setTk=${setTk} goRole=${goRole} goSec=${goSec}/>`,trust=h`<${Trust} key="t" role=${role}/>`,hero=h`<${Hero} key="h" t=${t} ask=${ask} lang=${lang}/>`,listen=h`<${Listen} key="l" sp=${sp} st=${st} pools=${pools} deal=${deal} tk=${tk} s=${s}/>`,track=h`<${Track} key="k" deal=${deal} tk=${tk} s=${s} setS=${setS} quick=${()=>accept(1)} reset=${reset} role=${role} goRole=${goRole} goSec=${goSec}/>`,impact=h`<${Impact} key="i" t=${t}/>`;
+const onContribute=(grade,qty)=>syncAction('contribute',{grade,qty},()=>setPools(prev=>({...prev,[grade]:addTo(prev[grade],qty)})));
+const onConfirmBid=()=>syncAction('confirm_bid',{},()=>setBid(true));
+const accept=i=>syncAction('accept_bid',{index:i},()=>{setDeal({i,buyer:BIDS[i][0],price:BIDS[i][1],qty:pools['Grade A'].f,n:pools['Grade A'].n});setTk(0);setS(0)});
+const onBookTrucks=()=>syncAction('book_trucks',{},()=>setTk(1));
+const onAcceptLoad=()=>syncAction('accept_load',{},()=>setTk(2));
+const onAdvance=()=>syncAction('advance_milestone',{},()=>setS(x=>Math.min(4,x+1)));
+const reset=()=>syncAction('reset_demo',{},()=>{setDeal(null);setTk(0);setS(0);setBid(false);setPools(POOLS);setPg('Grade A')});
+const logout=async()=>{try{await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})})}catch(e){}setUser(null);setAuthView('login')};
+if(authView!=='app')return h`<${AuthPage} lang=${lang} setL=${setL} roles=${roles} dbStatus=${dbStatus} onSuccess=${u=>{setUser(u);setR(u.role||0);setAuthView('app')}} onDemo=${r=>{setUser(null);setR(r);setAuthView('app')}}/>`;
+const pool=h`<${Pool} key="p" t=${t} role=${role} pools=${pools} onContribute=${onContribute} pg=${pg} setPg=${setPg} bid=${bid} onConfirmBid=${onConfirmBid} deal=${deal} accept=${accept} tk=${tk} onBookTrucks=${onBookTrucks} goRole=${goRole}/>`,cmp=h`<${Compare} key="c" t=${t} st=${st}/>`,doc=h`<${Doctor} key="d" lang=${lang} sp=${sp}/>`,fleet=h`<${Fleet} key="f" deal=${deal} tk=${tk} onAcceptLoad=${onAcceptLoad} goRole=${goRole} goSec=${goSec}/>`,trust=h`<${Trust} key="t" role=${role}/>`,hero=h`<${Hero} key="h" t=${t} ask=${ask} lang=${lang}/>`,listen=h`<${Listen} key="l" sp=${sp} st=${st} pools=${pools} deal=${deal} tk=${tk} s=${s}/>`,track=h`<${Track} key="k" deal=${deal} tk=${tk} s=${s} onAdvance=${onAdvance} quick=${()=>accept(1)} reset=${reset} role=${role} goRole=${goRole} goSec=${goSec} activity=${activity}/>`,impact=h`<${Impact} key="i" t=${t}/>`;
 return h`<div><nav className="sticky z-20 text-white flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2" style=${{background:'#143D2B',top:'env(safe-area-inset-top,0px)'}}>
 <b className="fr text-xl mr-auto">🌾 Mandi<span style=${{color:'#E68A00'}}>Lens</span></b>
 <div className="role-bar" role="group" aria-label=${L('Role')}>${roles.map((n,i)=>h`<button key=${i} data-role=${i} className="role-btn" aria-pressed=${role===i} style=${{background:role===i?'#E68A00':'transparent',color:role===i?'#1A202C':'#fff'}} onClick=${()=>goRole(i)}>${n}</button>`)}</div>
-<div className="flex flex-wrap gap-1 text-sm" role="group" aria-label=${L('Language')}>${[['en','English'],['hi','हिंदी'],['mr','मराठी'],['gu','ગુજરાતી'],['or','ଓଡ଼ିଆ']].map(([k,n])=>h`<button key=${k} data-lang=${k} className="px-2 py-1 rounded" aria-pressed=${lang===k} style=${{background:lang===k?'#fff':'transparent',color:lang===k?'#143D2B':'#fff',fontWeight:700}} onClick=${()=>setL(k)}>${n}</button>`)}</div></nav>
+<${LangBar} lang=${lang} setL=${setL}/>
+<div className="flex items-center gap-2 text-xs">
+<span className="px-2 py-1 rounded" style=${{background:'rgba(255,255,255,.12)'}}>${user?'👤 '+user.name:L('Demo guest')}</span>
+${user?h`<button type="button" className="role-btn" style=${{background:'rgba(255,255,255,.18)',color:'#fff'}} onClick=${logout}>${L('Sign out')}</button>`:h`<button type="button" className="role-btn" style=${{background:'#E68A00',color:'#1A202C'}} onClick=${()=>setAuthView('login')}>${L('Sign in')}</button>`}
+</div></nav>
 <${RoleBanner} role=${role} roles=${roles} goSec=${goSec}/>
 ${role===0?[hero,listen,cmp,doc,pool,trust,track,impact]:role===1?[pool,trust,track,doc,cmp,listen,impact]:role===2?[pool,trust,track,listen,impact]:[fleet,track,listen,impact]}
 <button className="btn fixed fab-listen" style=${{background:sp.on?'#b8452f':'#E68A00'}} aria-label=${L(sp.on?'Stop voice':'Listen: no reading needed')} onClick=${()=>{if(sp.on)sp.stop();else goSec('listen')}}>${sp.on?'⏹':'🔊'}</button>
