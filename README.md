@@ -11,7 +11,7 @@ A prototype that helps farmers compare take-home earnings, sell together and fol
 ## Note
 Prices, buyers, vehicles and payments are sample data.
 Voice features depend on the browser and device.
-AI crop photo analysis does not work on GitHub Pages; a sample report is available.
+Crop photo analysis runs locally on-device in the browser; a sample report is also available.
 
 ## Built with
 HTML, JavaScript, React, htm and Tailwind CSS
